@@ -31,9 +31,10 @@ To reflect an edit to a mapped game, refresh that game's Pages asset snapshot an
 
 ### Reconciliation on 2026-11-30
 
-- Removed 77 duplicate game-folder routes from the Pages map to match the duplicate cleanup in `hummingbird-9/games`.
-- The map now contains 600 top-level entries. `20 Minutes Till Dawn` is intentionally not mapped, so its latest `index.html` is served from GitHub `main`.
+- Removed 82 duplicate game-folder routes from the Pages map to match the duplicate cleanup in `hummingbird-9/games`. This includes exact folder-name variants, identical imported trees, `Legacy` copies, and five additional title-confirmed alternate builds.
+- The map now contains 595 top-level game routes. `20 Minutes Till Dawn` is intentionally not mapped, so its latest `index.html` is served from GitHub `main`.
 - The 55 large-file fragment entries were left unchanged.
+- Additional alternate-name folders removed from the repo and map: `Cheese Chompers`, `Sandtrix`, `Lobotomy Dash Funkin`, `Crazy Cattle`, and `World's Hardest Game`. The earlier titles/builds remain.
 - The GTA San Andreas origin and the ranked PolyTrack exclusion were left unchanged.
 
 Removing a route from the Worker map prevents the primary CDN endpoint from reaching that old Pages copy; it does not physically delete the file from the underlying Pages deployment.
