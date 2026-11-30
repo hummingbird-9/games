@@ -220,7 +220,7 @@
           };
 
           setLoaderStatus("Starting game runtime...");
-          await loadScript("index.js");
+          await loadScript("index.js?v=20261130-null-guard");
           setLoaderStatus("Loading game runtime...");
           await loadScript("runner.js?v=20261130-progress-fix");
       }).catch(showLoadError);
