@@ -3554,8 +3554,26 @@ var ce = (a, b) => {
             e = a.ck(d, e);
             return "webgl" == d == e instanceof WebGLRenderingContext ? e : null
         });
-        var c = 1 < b.Pj ? a.getContext("webgl2", b) : a.getContext("webgl", b);
-        return c ? Ue(c, b) : 0
+        var c = null;
+        try {
+            c = 1 < b.Pj ? a.getContext("webgl2", b) : a.getContext("webgl", b);
+        } catch (e) {
+            console.warn("Undertale: requested WebGL context failed:", e);
+        }
+        if (!c && 1 < b.Pj) {
+            console.warn("Undertale: WebGL 2 unavailable; falling back to WebGL 1.");
+            b = Object.assign({}, b, { Pj: 1 });
+            try {
+                c = a.getContext("webgl", b);
+            } catch (e) {
+                console.warn("Undertale: WebGL 1 fallback failed:", e);
+            }
+        }
+        if (!c) {
+            console.error("Undertale: unable to create a WebGL context. WebGL may be disabled, blocked, or unavailable in this browser.");
+            return 0;
+        }
+        return Ue(c, b)
     },
     Ue = (a, b) => {
         var c = Re(de),
