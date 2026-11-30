@@ -817,7 +817,7 @@ resizeObserver.observe(document.body);
 if (/Android|iPhone|iPod/i.test(navigator.userAgent)) {
   bodyElement.className = "scrollingDisabled";
   canvasElement.classList.add("animatedSizeTransitions");
-  outputContainerElement.hidden = true;
+  if (outputContainerElement) outputContainerElement.hidden = true;
 }
 
 window.addEventListener("load", (event) => {
