@@ -1,6 +1,6 @@
 # Hummingbird games CDN Worker
 
-Source for the `hummingbird-games-cdn` Cloudflare Worker.
+Deployment notes for the `hummingbird-games-cdn` Cloudflare Worker.
 
 ## Routing
 
@@ -8,9 +8,12 @@ Source for the `hummingbird-games-cdn` Cloudflare Worker.
   - `/GTA-San-Andreas/` maps to that repository's `index.html`.
   - `/GTA-San-Andreas/game/game-index.json` maps to `game/game-index.json`.
   - Split data paths under `game/.parts/` are passed through unchanged after the prefix is removed.
-- Every other path is served from `hummingbird-9/games` on `main`.
+- Most other top-level game folders are routed through a bundled `CONFIG.games` map to one of four Cloudflare Pages Direct Upload projects: `games-assets-01` through `games-assets-04`.
+- Large files listed in `CONFIG.largeFiles` are reassembled from `*.cfpages-part-*` fragments hosted by those Pages projects. The Worker supports byte-range requests for these files.
+- Paths not present in the Pages maps fall back to the raw-content origin for `hummingbird-9/games` on `main`.
+- The top-level folder `PolyTrack  0.6.3 Ranked` (two spaces before `0.6.3`) is deliberately blocked by the Worker and returns 404.
 
-The Worker preserves the existing MIME overrides, GET/HEAD/OPTIONS support, CORS and range request forwarding, and cache policy. It does not copy the San Andreas files into the games repository.
+The Worker preserves the existing MIME overrides, GET/HEAD/OPTIONS support, CORS, range forwarding, and cache policy.
 
 ## Production endpoint
 
@@ -20,6 +23,17 @@ Example San Andreas entry:
 
 `https://hummingbird-games-cdn.humming6ird-9.workers.dev/GTA-San-Andreas/index.html`
 
-## Storage note
+## Sync model and maintenance
 
-This revision reads files from GitHub's raw-content origin. It has no R2 binding. The dedicated San Andreas origin is intentional so its multi-gigabyte data does not need to be duplicated into `hummingbird-9/games`. A later R2 migration can replace the GitHub origin for either repository without changing the public URL structure.
+The four `games-assets-*` Pages projects are Direct Upload snapshots. Their latest deployments were uploaded on 2026-11-27 with no Git commit hash attached, so pushing a change to `hummingbird-9/games` does **not** automatically refresh a folder that is still in `CONFIG.games`.
+
+To reflect an edit to a mapped game, refresh that game's Pages asset snapshot and keep its mapping current. For a small changed folder that should always use the latest repository content, remove its entry from `CONFIG.games`; the Worker will then fall back to `hummingbird-9/games/main`. Keep large-file fragment entries in sync with their Pages uploads.
+
+### Reconciliation on 2026-11-30
+
+- Removed 77 duplicate game-folder routes from the Pages map to match the duplicate cleanup in `hummingbird-9/games`.
+- The map now contains 600 top-level entries. `20 Minutes Till Dawn` is intentionally not mapped, so its latest `index.html` is served from GitHub `main`.
+- The 55 large-file fragment entries were left unchanged.
+- The GTA San Andreas origin and the ranked PolyTrack exclusion were left unchanged.
+
+Removing a route from the Worker map prevents the primary CDN endpoint from reaching that old Pages copy; it does not physically delete the file from the underlying Pages deployment.
