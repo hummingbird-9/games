@@ -61,6 +61,14 @@
           return (bytes / (1024 * 1024)).toFixed(1) + " MB";
       }
 
+      function getParts(file, start, end) {
+          const parts = [];
+          for (let i = start; i <= end; i++) {
+              parts.push(file + ".part" + i);
+          }
+          return parts;
+      }
+
       async function mergeFiles(fileParts) {
           const buffers = [];
           const timeoutMs = 120000;
