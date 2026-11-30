@@ -28,7 +28,7 @@ k.ENVIRONMENT_IS_PTHREAD || k.$ww || function(a) {
                         y++
                     }
                     r = Math.ceil(r * k.hk / y);
-                    k.setStatus && k.setStatus(`Downloading data... (/)`)
+                    k.setStatus && k.setStatus(`Downloading data... (${B}/${r})`)
                 } else !k.Aj && k.setStatus && k.setStatus("Downloading data...")
             };
             w.onerror = function() {
