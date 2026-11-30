@@ -16,6 +16,11 @@
       oncontextmenu="event.preventDefault()"
       tabindex="-1">
     </canvas>
+
+    <!-- Backward-compatible hidden console elements used by older runner builds. -->
+    <div id="output-container" hidden>
+      <textarea id="output" aria-label="Game console output" readonly></textarea>
+    </div>
     <div id="pauseMenuContainer" hidden>
       <div id="pauseMenuBorder">
         <div id="pauseMenu">
@@ -220,7 +225,7 @@
           };
 
           setLoaderStatus("Starting game runtime...");
-          await loadScript("index.js?v=20261130-null-guard");
+          await loadScript("index.js?v=20261130-null-guard-2");
           setLoaderStatus("Loading game runtime...");
           await loadScript("runner.js?v=20261130-progress-fix");
       }).catch(showLoadError);
