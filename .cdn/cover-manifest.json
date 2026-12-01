@@ -391,5 +391,7 @@
     "Pokemon": "cover.png",
     "Pokey Ball": "cover.png",
     "PolyTrack  0.6.3 Ranked": "cover.jpg"
-  }
+  },
+  "complete": false,
+  "note": "Partial manifest from the available Git tree response; unmapped folders still use the fallback extension lookup."
 }
