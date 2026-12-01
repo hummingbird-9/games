@@ -42,9 +42,7 @@
             font-size: ${isTouch ? '20px' : '11px'};
             background: rgba(255, 0, 255, 0.3);
             border: 2px solid #ff00ff;
-            border-radius: 50%;
             color: #ff00ff;
-            font-size: 20px;
             font-weight: bold;
             z-index: 9999;
             align-items: center;
@@ -412,6 +410,7 @@
             color: #aaa !important;
             padding-inline: 5px !important;
         }
+        .vc-cheat-warning { color: #d4a06b; }
         .vc-cheat-meta,
         .vc-cheat-hint {
             color: #8f8f8f;
@@ -551,6 +550,7 @@
                     </select>
                 </div>
                 <div class="vc-cheat-meta">58 classic PC commands · 4 Definitive Edition-only codes shown as unavailable</div>
+                <div class="vc-cheat-meta vc-cheat-warning">Keep a cheat-free save. Some cheats can disrupt missions or persist for the rest of the session.</div>
                 <div id="vc-cheat-list" class="vc-cheat-list"></div>
                 <div id="vc-cheat-hint" class="vc-cheat-hint">Choose TYPE to enter a command, or BIND to run it from a key. Commands can be queued before starting the game.</div>
             </div>
