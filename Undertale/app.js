@@ -32,9 +32,9 @@ const report = text => { $(started ? 'play-status' : 'status').textContent = tex
 function failRuntime(reason) {
   if(fatal)return;
   fatal=true;
-  const message=reason ? String(reason) : 'Раннер аварийно завершился';
-  report('Ошибка игры: '+message);
-  $('error-message').textContent='Ошибка игры: '+message;
+  const message=reason ? String(reason) : 'The game runner terminated unexpectedly';
+  report('Game error: '+message);
+  $('error-message').textContent='Game error: '+message;
   $('error-log').textContent=logLines.join('\n');
   $('error-panel').hidden=false;
   clearInterval(saveTimer);
@@ -68,7 +68,7 @@ function store(mode, callback) {
     const request = callback(transaction.objectStore('snapshots'));
     transaction.oncomplete = () => resolve(request?.result);
     transaction.onerror = () => reject(transaction.error);
-    transaction.onabort = () => reject(transaction.error || Error('Сохранение прервано'));
+    transaction.onabort = () => reject(transaction.error || Error('Save interrupted'));
   });
 }
 function snapshot() {
@@ -87,15 +87,15 @@ async function syncSaves() {
   // Capture all files in one transaction so deletions are mirrored as well.
   await store('readwrite', target => {target.put(files,'current');return target.put({updatedAt},'meta');});
   lastSaves = serialized;
-  saveStatus(files,'Сохранено в браузере');
+  saveStatus(files,'Saved in this browser');
 }
 function backupSaves(files,updatedAt) {
   // Synchronous journal survives page shutdown even if the IDB transaction is interrupted.
   try{localStorage.setItem(SAVE_JOURNAL,JSON.stringify({format:'undertale-web-save-v1',files,updatedAt}));}
-  catch(error){log('Резервная запись недоступна: '+error.message);}
+  catch(error){log('Backup save unavailable: '+error.message);}
 }
 function saveStatus(files,message) {
-  $('save-state').textContent=files?.file0?.length ? message+' · продолжение через CONTINUE' : 'Пока нет сейва со звезды';
+  $('save-state').textContent=files?.file0?.length ? message+' · continue from the CONTINUE menu' : 'No save point data yet';
 }
 async function restoreSaves() {
   let files=await store('readonly',target=>target.get('current'));
@@ -103,8 +103,8 @@ async function restoreSaves() {
   let journal;
   try{
     journal=JSON.parse(localStorage.getItem(SAVE_JOURNAL));
-    if(journal){validateSave(journal);if(!Number.isFinite(journal.updatedAt)||journal.updatedAt<0)throw Error('Неверная дата сейва');}
-  }catch(error){log('Резервный сейв пропущен: '+error.message);journal=null;}
+    if(journal){validateSave(journal);if(!Number.isFinite(journal.updatedAt)||journal.updatedAt<0)throw Error('Invalid save timestamp');}
+  }catch(error){log('Skipped backup save: '+error.message);journal=null;}
   if(journal&&(!files||journal.updatedAt>=(meta?.updatedAt||0))){
     files=journal.files;
     await store('readwrite',target=>{target.put(files,'current');return target.put({updatedAt:journal.updatedAt},'meta');});
@@ -114,34 +114,34 @@ async function restoreSaves() {
     for(const [name,bytes] of Object.entries(files))runner.FS.writeFile('/saves/'+name,new Uint8Array(bytes));
   }
   lastSaves=JSON.stringify(snapshot());
-  saveStatus(files,'Сейв со звезды восстановлен');
+  saveStatus(files,'Save restored');
 }
 function validateSave(value) {
-  if (!value || value.format !== 'undertale-web-save-v1' || !value.files || typeof value.files !== 'object' || Array.isArray(value.files)) throw Error('Неверный формат сейва');
+  if (!value || value.format !== 'undertale-web-save-v1' || !value.files || typeof value.files !== 'object' || Array.isArray(value.files)) throw Error('Invalid save format');
   const entries = Object.entries(value.files);
-  if (entries.length > 32) throw Error('Слишком много файлов');
+  if (entries.length > 32) throw Error('Too many files');
   for (const [name,bytes] of entries) {
-    if (!saveNames.test(name) || !Array.isArray(bytes) || bytes.length > 1024*1024 || !bytes.every(n => Number.isInteger(n) && n >= 0 && n <= 255)) throw Error('Повреждённый сейв: ' + name);
+    if (!saveNames.test(name) || !Array.isArray(bytes) || bytes.length > 1024*1024 || !bytes.every(n => Number.isInteger(n) && n >= 0 && n <= 255)) throw Error('Corrupted save: ' + name);
   }
   return value.files;
 }
 async function prepareWorker() {
-  if (!('serviceWorker' in navigator)) throw Error('Для офлайн-режима нужен браузер с Service Worker и HTTPS');
+  if (!('serviceWorker' in navigator)) throw Error('Offline mode requires a browser with Service Worker support over HTTPS');
   await navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'});
   await navigator.serviceWorker.ready;
   if (!navigator.serviceWorker.controller) await new Promise((resolve,reject) => {
-    const timeout = setTimeout(() => reject(Error('Service Worker не получил управление. Обновите страницу.')),15000);
+    const timeout = setTimeout(() => reject(Error('The Service Worker did not take control. Refresh the page.')),15000);
     navigator.serviceWorker.addEventListener('controllerchange',() => {clearTimeout(timeout);resolve();},{once:true});
   });
 }
 async function download(file, onBytes, game = true) {
-  if (!(game ? /^game\/[\w.-]+$/ : /^runtime\/butterscotch\.wasm$/).test(file.path) || !Number.isSafeInteger(file.size) || file.size < 1) throw Error('Неверный манифест ресурсов');
+  if (!(game ? /^game\/[\w.-]+$/ : /^runtime\/butterscotch\.wasm$/).test(file.path) || !Number.isSafeInteger(file.size) || file.size < 1) throw Error('Invalid resource manifest');
   const url = new URL(file.path,location.href);
   const cache = await caches.open(CACHE);
   let response = await cache.match(url.href);
   const cached = !!response;
   response ||= await fetch(url);
-  if (!response.ok || !response.body) throw Error(`Не удалось загрузить ${file.path}: HTTP ${response.status}`);
+  if (!response.ok || !response.body) throw Error(`Failed to load ${file.path}: HTTP ${response.status}`);
   const bytes = new Uint8Array(file.size);
   const reader = response.body.getReader();
   let offset = 0;
@@ -149,11 +149,11 @@ async function download(file, onBytes, game = true) {
     while (true) {
       const {done,value} = await reader.read();
       if (done) break;
-      if (offset + value.length > bytes.length) throw Error('Размер ресурса не совпадает: ' + file.path);
+      if (offset + value.length > bytes.length) throw Error('Resource size mismatch: ' + file.path);
       bytes.set(value,offset);offset += value.length;onBytes(value.length);
     }
   } finally { reader.releaseLock(); }
-  if (offset !== file.size) throw Error('Ресурс загружен не полностью: ' + file.path);
+  if (offset !== file.size) throw Error('Resource download incomplete: ' + file.path);
   if (!cached) await cache.put(url.href,new Response(bytes,{headers:{'Content-Type':file.path.endsWith('.ogg')?'audio/ogg':'application/octet-stream'}}));
   if(game)runner.FS.writeFile('/' + file.path,bytes);
   return bytes;
@@ -163,9 +163,9 @@ async function prepare() {
   try {
     $('device-info').textContent=`Browser · ${navigator.hardwareConcurrency || '?'} logical cores · ${DOWNLOAD_WORKERS} downloads · Cache First`;
     const manifestResponse = await fetch('./assets.json');
-    if (!manifestResponse.ok) throw Error('Манифест ресурсов недоступен');
+    if (!manifestResponse.ok) throw Error('Resource manifest is unavailable');
     const manifest = await manifestResponse.json();
-    if (!Array.isArray(manifest.files) || !manifest.files.some(file => file.path === 'game/data.win')) throw Error('В манифесте нет data.win');
+    if (!Array.isArray(manifest.files) || !manifest.files.some(file => file.path === 'game/data.win')) throw Error('The manifest does not contain data.win');
     progressRow('memory',0,manifest.files.find(file=>file.path==='game/data.win').size);
     progressRow('archives',0,manifest.files.filter(file=>file.path!=='game/data.win').reduce((sum,file)=>sum+file.size,0));
     progressRow('chunks',0,manifest.files.length);
@@ -173,7 +173,7 @@ async function prepare() {
     progressRow('boot',1);
     database ||= await openDatabase();
     progressRow('boot',2);
-    report('Загрузка WebAssembly');
+    report('Loading WebAssembly');
     const wasmBytes = await download({path:'runtime/butterscotch.wasm',size:resourceState.module.total},amount=>progressRow('module',resourceState.module.loaded+amount),false);
     const compiled = await WebAssembly.compile(wasmBytes);
     const {default:createRunner} = await import('./runtime/butterscotch.mjs');
@@ -191,8 +191,8 @@ async function prepare() {
       loaded += amount;
       const group = file.path==='game/data.win'?'memory':'archives';
       progressRow(group,resourceState[group].loaded+amount);
-      $('status').textContent = 'Загрузка игровых ресурсов';
-      $('detail').textContent = `${(loaded/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} МБ · ${manifest.files.length} файлов`;
+      $('status').textContent = 'Loading game assets';
+      $('detail').textContent = `${(loaded/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB · ${manifest.files.length} files`;
     };
     await Promise.all(Array.from({length:DOWNLOAD_WORKERS},async () => {
       while(cursor < manifest.files.length){
@@ -205,12 +205,12 @@ async function prepare() {
     await restoreSaves();
     runner.FS.chdir('/game');
     ready = true;progressRow('boot',5);
-    report('Запуск игры…');
-    $('cache-state').textContent = 'ИГРА СОХРАНЕНА В КЭШ';
+    report('Starting game…');
+    $('cache-state').textContent = 'GAME CACHED';
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     startGame();
   } catch(error) {
-    report(error.message);$('retry').hidden = false;$('cache-state').textContent = 'ОШИБКА ЗАГРУЗКИ';console.error(error);
+    report(error.message);$('retry').hidden = false;$('cache-state').textContent = 'LOAD ERROR';console.error(error);
   }
 }
 function resumeAudio() {
@@ -224,7 +224,7 @@ function resumeAudio() {
 async function fullscreen() {
   resumeAudio();
   if(document.fullscreenElement){
-    try{await document.exitFullscreen();}catch{report('Не удалось выйти из полноэкранного режима.');}
+    try{await document.exitFullscreen();}catch{report('Could not exit fullscreen mode.');}
     return;
   }
   try{
@@ -232,7 +232,7 @@ async function fullscreen() {
     await document.body.requestFullscreen();
     $('controls').hidden=true;$('settings').setAttribute('aria-expanded','false');
   }catch{
-    report('Полноэкранный режим недоступен. Поверните телефон горизонтально.');
+    report('Fullscreen is unavailable. Rotate your phone to landscape.');
     $('orientation-hint').hidden=!matchMedia('(orientation: portrait)').matches;
     return;
   }
@@ -263,9 +263,9 @@ function drawStick(point,dx=0,dy=0) {
 function releaseAll() { for(const point of points.values())clearTimeout(point.holdTimer);for(const source of [...held.keys()]) setKeys(source,[]);points.clear();relativeX=relativeY=0;drawStick(null);document.querySelectorAll('[data-key].pressed').forEach(button=>button.classList.remove('pressed')); }
 function tap(code) {setKeys('tap',[code]);setTimeout(() => setKeys('tap',[]),90);}
 function switchMode(value) {
-  releaseAll();battle=value;$('mode').textContent='РЕЖИМ: '+(battle?'БОЙ':'МИР');$('mode').setAttribute('aria-pressed',String(battle));
+  releaseAll();battle=value;$('mode').textContent='MODE: '+(battle?'BATTLE':'WORLD');$('mode').setAttribute('aria-pressed',String(battle));
   document.body.classList.toggle('battle',battle);
-  report(battle?'Води пальцем в любой части экрана, в том числе по чёрным полям. Справа удержание — X.':'Слева — стик. Справа — тап Z, удержание X.');
+  report(battle?'Drag anywhere on the screen, including the black bars. Hold X on the right.':'Left: move. Right: tap Z or hold X.');
 }
 // The stock runner exposes keyboard input, not soul position or HP. An instrumented build can report these events.
 window.UndertaleShell = {setBattle:switchMode,damage:() => navigator.vibrate?.(25)};
@@ -321,7 +321,8 @@ requestAnimationFrame(animate);
 window.addEventListener('keydown',event => {
   if(!started || ![37,38,39,40,90,88,67,13,16,17,27].includes(event.keyCode))return;
   document.body.classList.remove('touch-controls-visible');
-  releaseAll();
+  // Do not release held keys on key-repeat events: the runner expects one keydown
+  // followed by one keyup, so releasing here made movement stop after a short step.
   event.preventDefault();if(!event.repeat)setKeys('keyboard-'+event.code,[event.keyCode]);resumeAudio();
 });
 window.addEventListener('keyup',event=>setKeys('keyboard-'+event.code,[]));
@@ -339,13 +340,13 @@ function startGame() {
   const args=['--save-folder','/saves','--load-type','load-per-chunk','--lazy-rooms','--lazy-textures','--lazy-audio','/game/data.win'];
   const pointers=args.map(value=>runner.stringToNewUTF8(value));
   const argv=runner._malloc(pointers.length*4);pointers.forEach((pointer,index)=>runner.setValue(argv+index*4,pointer,'i32'));
-  runner.ccall('startRunner','number',['number','number'],[pointers.length,argv],{async:true}).then(()=>report('Игра завершена. Обновите страницу для нового запуска.')).catch(failRuntime).finally(()=>{if(!fatal){pointers.forEach(pointer=>runner._free(pointer));runner._free(argv);}});
+  runner.ccall('startRunner','number',['number','number'],[pointers.length,argv],{async:true}).then(()=>report('Game ended. Refresh the page to start again.')).catch(failRuntime).finally(()=>{if(!fatal){pointers.forEach(pointer=>runner._free(pointer));runner._free(argv);}});
   beginSaveSync();
   $('canvas').focus();
 }
 function beginSaveSync(){
   clearInterval(saveTimer);
-  saveTimer=setInterval(()=>syncSaves().catch(error=>report('Не удалось сохранить: '+error.message)),500);
+  saveTimer=setInterval(()=>syncSaves().catch(error=>report('Could not save: '+error.message)),500);
 }
 let persistentRequested=false;
 function unlockOnGesture(){
@@ -361,11 +362,11 @@ $('settings').onclick=()=>{
   $('settings').setAttribute('aria-expanded',String(!$('controls').hidden));
   resumeAudio();
 };
-$('sound').onclick=()=>{resumeAudio();report('Звук включён, если разрешён браузером.');};
+$('sound').onclick=()=>{resumeAudio();report('Audio is enabled if your browser allows it.');};
 $('fullscreen').onclick=fullscreen;
 document.addEventListener('fullscreenchange',()=>{
   const active=!!document.fullscreenElement;
-  $('fullscreen').textContent=active?'ВЫЙТИ ИЗ ПОЛНОГО ЭКРАНА':'НА ВЕСЬ ЭКРАН';
+  $('fullscreen').textContent=active?'EXIT FULLSCREEN':'FULLSCREEN';
   if(!active){
     try{screen.orientation?.unlock?.();}catch{}
     $('orientation-hint').hidden=true;
@@ -387,7 +388,7 @@ $('export').onclick=async()=>{
 };
 $('import').onchange=async event=>{
   try{
-    const file=event.target.files[0];if(!file)return;if(file.size>8*1024*1024)throw Error('Сейв слишком большой');
+    const file=event.target.files[0];if(!file)return;if(file.size>8*1024*1024)throw Error('Save file is too large');
     const files=validateSave(JSON.parse(await file.text()));
     // Apply on reload so the running game's in-memory state cannot overwrite imported data.
     saveImporting=true;clearInterval(saveTimer);releaseAll();
