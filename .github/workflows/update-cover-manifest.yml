@@ -15,6 +15,10 @@ on:
       - 'scripts/generate-cover-manifest.mjs'
       - '.github/workflows/update-cover-manifest.yml'
 
+concurrency:
+  group: cover-manifest-main
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -22,22 +26,91 @@ jobs:
   update-manifest:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Scan game-folder listings and update the manifest
+        uses: actions/github-script@v7
         with:
-          node-version: 22
-      - name: Generate manifest
-        run: node scripts/generate-cover-manifest.mjs
-      - name: Commit manifest
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .cdn/cover-manifest.json
-          if git diff --cached --quiet; then
-            echo "Cover manifest is already up to date."
-            exit 0
-          fi
-          git commit -m "Update game cover manifest"
-          git push
+          script: |
+            const { owner, repo } = context.repo;
+            const branch = context.ref.replace('refs/heads/', '');
+            const ignored = new Set([
+              '.github',
+              '.cdn',
+              'repair-reports',
+              'scripts',
+              'third-party-licenses'
+            ]);
+            const priorities = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp'];
+            const pattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp)$/i;
+
+            const root = await github.rest.repos.getContent({
+              owner, repo, path: '', ref: branch
+            });
+            if (!Array.isArray(root.data)) {
+              throw new Error('GitHub did not return a repository root directory listing.');
+            }
+            const folders = root.data.filter(entry =>
+              entry.type === 'dir' &&
+              !entry.name.startsWith('.') &&
+              !ignored.has(entry.name)
+            );
+
+            const covers = {};
+            let cursor = 0;
+            const workers = Array.from({ length: 8 }, async () => {
+              while (cursor < folders.length) {
+                const folder = folders[cursor++];
+                try {
+                  const response = await github.rest.repos.getContent({
+                    owner, repo, path: folder.path, ref: branch
+                  });
+                  if (!Array.isArray(response.data)) continue;
+                  const candidates = response.data
+                    .filter(entry => entry.type === 'file' && pattern.test(entry.name))
+                    .sort((a, b) => {
+                      const extA = a.name.split('.').pop().toLowerCase();
+                      const extB = b.name.split('.').pop().toLowerCase();
+                      return priorities.indexOf(extA) - priorities.indexOf(extB) ||
+                        a.name.localeCompare(b.name);
+                    });
+                  if (candidates.length) covers[folder.name] = candidates[0].name;
+                } catch (error) {
+                  if (error.status === 404) {
+                    core.warning(`Folder disappeared during scan: ${folder.path}`);
+                    continue;
+                  }
+                  throw error;
+                }
+              }
+            });
+            await Promise.all(workers);
+
+            const manifest = {
+              version: 1,
+              generatedAt: new Date().toISOString(),
+              complete: true,
+              covers
+            };
+            const path = '.cdn/cover-manifest.json';
+            let sha;
+            try {
+              const current = await github.rest.repos.getContent({
+                owner, repo, path, ref: branch
+              });
+              if (Array.isArray(current.data)) {
+                throw new Error('Cover manifest path unexpectedly points to a directory.');
+              }
+              sha = current.data.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            await github.rest.repos.createOrUpdateFileContents({
+              owner,
+              repo,
+              path,
+              branch,
+              message: 'Update game cover manifest',
+              content: Buffer.from(JSON.stringify(manifest, null, 2) + '\n').toString('base64'),
+              ...(sha ? { sha } : {})
+            });
+            core.info(`Indexed ${Object.keys(covers).length} exact cover paths across ${folders.length} game folders.`);
