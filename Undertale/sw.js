@@ -1,9 +1,25 @@
-const SHELL = 'undertale-shell-v16';
+const SHELL = 'undertale-shell-v17';
 const DATA = 'undertale-cache-v1';
 const ROOT = new URL('./', self.location).href;
 const STATIC = ['./', './index.html', './style.css', './app.js', './assets.json', './runtime/butterscotch.mjs', './runtime/audio-buffer.mjs', './runtime/butterscotch.wasm'];
 self.addEventListener('install', event => event.waitUntil((async () => {
-  await (await caches.open(SHELL)).addAll(STATIC.map(path => new Request(new URL(path, ROOT).href,{cache:'reload'})));
+  const cache = await caches.open(SHELL);
+  // Pre-cache shell files in parallel, but do not let one failed CDN request
+  // leave the registration stuck in the installing state forever.
+  await Promise.all(STATIC.map(async path => {
+    const request = new Request(new URL(path, ROOT).href, {cache:'reload'});
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(request, {signal:controller.signal});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      await cache.put(request, response);
+    } catch (error) {
+      console.warn('Offline precache skipped:', path, error);
+    } finally {
+      clearTimeout(timer);
+    }
+  }));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
