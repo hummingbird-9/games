@@ -1,1 +1,1 @@
-Play quick two-player mini-games.
+a collection of 12 quick two-player mini-games

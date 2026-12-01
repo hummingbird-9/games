@@ -1,1 +1,1 @@
-Build and battle in 1v1 matches.
+a third-person shooter with building and 1v1 battles

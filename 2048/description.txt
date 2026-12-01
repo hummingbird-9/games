@@ -1,1 +1,1 @@
-Merge tiles to reach 2048.
+merge numbered tiles to reach 2048

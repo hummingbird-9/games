@@ -1,1 +1,1 @@
-Play a cupcake-merging puzzle.
+a cupcake-themed twist on the 2048 puzzle
