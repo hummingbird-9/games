@@ -2,36 +2,34 @@ const $ = id => document.getElementById(id);
 const CACHE = 'undertale-cache-v1';
 const DOWNLOAD_WORKERS = navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches ? 1 : 3;
 
-// Show the touch controls only when genuine touch input is detected.
-// Mouse input always hides them, including browser-generated pointer/click sequences.
-const hasTouchscreen = Number(navigator.maxTouchPoints || 0) > 0;
-let lastTouchInputAt = 0;
-document.body.classList.toggle('touch-controls-visible', hasTouchscreen);
+// Touch controls start hidden on every device. They appear only after an
+// actual touchscreen input, not merely because a touchscreen is available.
+document.body.classList.remove('touch-controls-visible');
 function showTouchControls() {
-  if (hasTouchscreen) document.body.classList.add('touch-controls-visible');
+  document.body.classList.add('touch-controls-visible');
 }
 function hideTouchControls() {
   document.body.classList.remove('touch-controls-visible');
 }
-window.addEventListener('pointerdown', event => {
-  if (event.pointerType === 'touch' && event.isPrimary) {
-    lastTouchInputAt = Date.now();
-    showTouchControls();
-  } else if (event.pointerType === 'mouse') {
+if ('PointerEvent' in window) {
+  window.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') {
+      showTouchControls();
+    } else {
+      hideTouchControls();
+      if (event.pointerType === 'mouse') releaseAll();
+    }
+  }, {capture:true,passive:true});
+} else {
+  // Legacy fallback: touchstart is genuine touch input; mouse input hides the UI.
+  window.addEventListener('touchstart', event => {
+    if (event.changedTouches?.length) showTouchControls();
+  }, {capture:true,passive:true});
+  window.addEventListener('mousedown', () => {
     hideTouchControls();
     releaseAll();
-  }
-}, {capture:true,passive:true});
-// Some browsers dispatch compatibility mouse events after a touch. Ignore only
-// those events; a real mouse press/click always keeps the touch UI hidden.
-function onMouseInput(event) {
-  if (event.sourceCapabilities?.firesTouchEvents === true) return;
-  if (!event.sourceCapabilities && Date.now() - lastTouchInputAt < 800) return;
-  hideTouchControls();
-  releaseAll();
+  }, {capture:true,passive:true});
 }
-window.addEventListener('mousedown', onMouseInput, {capture:true,passive:true});
-window.addEventListener('click', onMouseInput, {capture:true,passive:true});
 let runner, database, battle = false, started = false, ready = false;
 let lastSaves = '', saveTimer, relativeX = 0, relativeY = 0;
 const SAVE_JOURNAL = 'undertale-star-save-v1';
