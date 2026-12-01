@@ -1170,38 +1170,9 @@
         updateStatus(`Snapshot: ${updated} values captured`);
     }
 
-    // Intercept game events
-    const originalRegister = JSEvents.registerOrRemoveHandler;
-    JSEvents.registerOrRemoveHandler = function(h) {
-        if (h.handlerFunc && !h._wrapped) {
-            const originalHandler = h.handlerFunc;
-            h.handlerFunc = function(e) {
-                if (menuOpen && !e._isCheat && (h.eventTypeString.startsWith('key') || h.eventTypeString.startsWith('mouse') || h.eventTypeString.startsWith('touch'))) {
-                    if (e && e.key === 'F3') return originalHandler.apply(this, arguments);
-                    return;
-                }
-                return originalHandler.apply(this, arguments);
-            };
-            h._wrapped = true;
-        }
-        return originalRegister.apply(this, arguments);
-    };
-
-    if (JSEvents.eventHandlers) {
-        JSEvents.eventHandlers.forEach(h => {
-            if (h.handlerFunc && !h._wrapped) {
-                const originalHandler = h.handlerFunc;
-                h.handlerFunc = function(e) {
-                    if (menuOpen && !e._isCheat && (h.eventTypeString.startsWith('key') || h.eventTypeString.startsWith('mouse') || h.eventTypeString.startsWith('touch'))) {
-                        if (e && e.key === 'F3') return originalHandler.apply(this, arguments);
-                        return;
-                    }
-                    return originalHandler.apply(this, arguments);
-                };
-                h._wrapped = true;
-            }
-        });
-    }
+    // Do not pause or swallow the game's input while the cheat panel is open.
+    // The menu is a normal overlay: clicks on its controls stay with the menu,
+    // while clicks and keyboard input on the game canvas continue to work.
 
     function toggleMenu() {
         menuOpen = !menuOpen;
@@ -1337,29 +1308,18 @@
         }
     }
 
-    window.addEventListener('keydown', (e) => {
-        if (menuOpen && e.target.tagName === 'INPUT') e.stopPropagation();
-    }, true);
-    window.addEventListener('keyup', (e) => {
-        if (menuOpen && e.target.tagName === 'INPUT') e.stopPropagation();
-    }, true);
-    window.addEventListener('keypress', (e) => {
-        if (menuOpen && e.target.tagName === 'INPUT') e.stopPropagation();
-    }, true);
-    window.addEventListener('mousedown', (e) => {
-        if (menuOpen && ui.contains(e.target)) e.stopPropagation();
-    }, true);
-    
-    // Touch event handling for menu
-    window.addEventListener('touchstart', (e) => {
-        if (menuOpen && ui.contains(e.target)) e.stopPropagation();
-    }, true);
-    window.addEventListener('touchmove', (e) => {
-        if (menuOpen && ui.contains(e.target)) e.stopPropagation();
-    }, true);
-    window.addEventListener('touchend', (e) => {
-        if (menuOpen && ui.contains(e.target)) e.stopPropagation();
-    }, true);
+    function keepMenuTypingOutOfGame(e) {
+        const target = e.target;
+        if (menuOpen && target instanceof Element &&
+            target.closest('#cheat-engine-ui input, #cheat-engine-ui select, #cheat-engine-ui button')) {
+            e.stopPropagation();
+        }
+    }
+    window.addEventListener('keydown', keepMenuTypingOutOfGame, true);
+    window.addEventListener('keyup', keepMenuTypingOutOfGame, true);
+    window.addEventListener('keypress', keepMenuTypingOutOfGame, true);
+    // Do not stop mouse/touch events at window capture. Doing so prevented
+    // menu buttons from receiving clicks and made the game canvas feel blocked.
 
     function updateStatus(text) {
         document.getElementById('ce-status').textContent = text;
