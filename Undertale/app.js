@@ -125,14 +125,31 @@ function validateSave(value) {
   }
   return value.files;
 }
+function waitForServiceWorker(promise, milliseconds, message) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => { timer = setTimeout(() => reject(Error(message)), milliseconds); })
+  ]).finally(() => clearTimeout(timer));
+}
 async function prepareWorker() {
   if (!('serviceWorker' in navigator)) throw Error('Offline mode requires a browser with Service Worker support over HTTPS');
+  report('Registering offline support…');
   await navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'});
-  await navigator.serviceWorker.ready;
-  if (!navigator.serviceWorker.controller) await new Promise((resolve,reject) => {
-    const timeout = setTimeout(() => reject(Error('The Service Worker did not take control. Refresh the page.')),15000);
-    navigator.serviceWorker.addEventListener('controllerchange',() => {clearTimeout(timeout);resolve();},{once:true});
-  });
+  report('Activating offline support…');
+  await waitForServiceWorker(
+    navigator.serviceWorker.ready,
+    20000,
+    'Offline support did not activate within 20 seconds. Reload to retry.'
+  );
+  if (!navigator.serviceWorker.controller) {
+    await waitForServiceWorker(
+      new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, {once:true})),
+      10000,
+      'Offline support activated but did not take control. Reload to retry.'
+    );
+  }
+  if (!navigator.serviceWorker.controller) throw Error('Offline support is not controlling this page. Reload to retry.');
 }
 async function download(file, onBytes, game = true) {
   if (!(game ? /^game\/[\w.-]+$/ : /^runtime\/butterscotch\.wasm$/).test(file.path) || !Number.isSafeInteger(file.size) || file.size < 1) throw Error('Invalid resource manifest');
