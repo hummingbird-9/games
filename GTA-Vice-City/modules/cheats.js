@@ -30,12 +30,16 @@
         
         /* Touch toggle button */
         #cheat-toggle-btn {
-            display: ${isTouch ? 'flex' : 'none'};
+            display: flex;
             position: fixed;
             top: 10px;
             right: 10px;
-            width: 50px;
-            height: 50px;
+            width: ${isTouch ? '50px' : '104px'};
+            height: ${isTouch ? '50px' : '38px'};
+            padding: 0 9px;
+            box-sizing: border-box;
+            border-radius: ${isTouch ? '50%' : '4px'};
+            font-size: ${isTouch ? '20px' : '11px'};
             background: rgba(255, 0, 255, 0.3);
             border: 2px solid #ff00ff;
             border-radius: 50%;
@@ -214,7 +218,7 @@
         
         /* Close button for touch */
         #cheat-close-btn {
-            display: ${isTouch ? 'flex' : 'none'};
+            display: flex;
             position: absolute;
             top: 15px;
             right: 15px;
@@ -310,14 +314,123 @@
         .money-btn:active {
             background: rgba(255, 215, 0, 0.3) !important;
         }
+        /* San Andreas-style searchable cheat command list */
+        .vc-cheat-tools {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+        .vc-cheat-tools input,
+        .vc-cheat-tools select {
+            width: 100%;
+            min-height: 34px;
+            box-sizing: border-box;
+            background: rgba(255,255,255,.07) !important;
+            border: 1px solid #444 !important;
+            color: #fff !important;
+            padding: 8px 10px !important;
+        }
+        .vc-cheat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: ${isTouch ? '42vh' : '330px'};
+            min-height: 90px;
+            overflow: auto;
+            padding: 2px 3px 2px 0;
+            overscroll-behavior: contain;
+        }
+        .vc-cheat-group {
+            padding: 7px 5px 3px;
+            color: #79dce0;
+            border-bottom: 1px solid #343434;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+        .vc-cheat-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 5px;
+            background: rgba(255,255,255,.035);
+            border: 1px solid #282828;
+        }
+        .vc-cheat-info { min-width: 0; }
+        .vc-cheat-name {
+            display: block;
+            color: #eee;
+            font-size: 11px;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+        .vc-cheat-code {
+            display: block;
+            margin-top: 2px;
+            color: #9c9c9c;
+            font-size: 9px;
+            letter-spacing: .055em;
+        }
+        .vc-cheat-note {
+            display: block;
+            margin-top: 3px;
+            color: #a59a78;
+            font-size: 9px;
+            line-height: 1.35;
+        }
+        .vc-cheat-note.warn { color: #e3a36b; }
+        .vc-cheat-action,
+        .vc-cheat-bind,
+        .vc-cheat-clear {
+            min-width: 44px;
+            min-height: 32px;
+            padding: 5px 7px !important;
+            border: 1px solid #57503a !important;
+            background: #211e17 !important;
+            color: #f0d68c !important;
+            font-size: 9px !important;
+            font-weight: 700;
+        }
+        .vc-cheat-action:hover,
+        .vc-cheat-bind:hover,
+        .vc-cheat-clear:hover {
+            border-color: #9c864c !important;
+            background: #39301b !important;
+            color: #fff0b2 !important;
+        }
+        .vc-cheat-action:disabled,
+        .vc-cheat-bind:disabled { opacity: .35; cursor: not-allowed !important; }
+        .vc-cheat-bind.is-waiting {
+            border-color: #f0cd67 !important;
+            color: #ffe28a !important;
+            animation: vc-cheat-pulse 1s ease-in-out infinite alternate;
+        }
+        .vc-cheat-clear {
+            min-width: 24px;
+            color: #aaa !important;
+            padding-inline: 5px !important;
+        }
+        .vc-cheat-meta,
+        .vc-cheat-hint {
+            color: #8f8f8f;
+            font-size: 9px;
+            line-height: 1.4;
+        }
+        .vc-cheat-hint { min-height: 22px; color: #b1a77f; }
+        .vc-cheat-empty { padding: 12px 5px; color: #999; font-size: 11px; }
+        @keyframes vc-cheat-pulse { from { opacity: .65; } to { opacity: 1; } }
     `;
     document.head.appendChild(style);
 
-    // Create touch toggle button
-    const toggleBtn = document.createElement('div');
+    // Persistent cheat menu access on desktop and touch devices.
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
     toggleBtn.id = 'cheat-toggle-btn';
-    toggleBtn.innerHTML = '⚙';
-    toggleBtn.title = 'Open Cheat Menu';
+    toggleBtn.textContent = isTouch ? '⚙' : '⚙ CHEATS';
+    toggleBtn.setAttribute('aria-label', 'Open Vice City cheat menu');
+    toggleBtn.title = 'Open Cheat Menu (F3)';
     document.body.appendChild(toggleBtn);
 
     // Create airbreak touch controls
@@ -351,7 +464,7 @@
     ui.id = 'cheat-engine-ui';
     ui.innerHTML = `
         <div id="cheat-close-btn">✕</div>
-        <h1>Cheat Engine</h1>
+        <h1>Vice City Cheat Menu</h1>
         
         <div class="ce-section">
             <div class="ce-label">Scanner</div>
@@ -419,91 +532,327 @@
         </div>
 
         <div class="ce-section">
-            <div class="ce-label">Cheats</div>
-            
-            <div class="cheat-cat">Weapons & Health</div>
-            <div class="cheat-grid">
-                <button class="cheat-btn" onclick="typeCheat('THUGSTOOLS')">Thug Tools</button>
-                <button class="cheat-btn" onclick="typeCheat('PROFESSIONALTOOLS')">Pro Tools</button>
-                <button class="cheat-btn" onclick="typeCheat('NUTTERTOOLS')">Nutter Tools</button>
-                <button class="cheat-btn" onclick="typeCheat('ASPIRINE')">Health</button>
-                <button class="cheat-btn" onclick="typeCheat('PRECIOUSPROTECTION')">Armor</button>
+            <div class="ce-section vc-cheat-section">
+                <div class="ce-label">Vice City cheat commands</div>
+                <div class="vc-cheat-tools">
+                    <input id="vc-cheat-search" type="search" placeholder="Search commands or codes…" autocomplete="off" spellcheck="false" aria-label="Search cheat commands">
+                    <select id="vc-cheat-category" aria-label="Filter cheat category">
+                        <option value="all">All categories</option>
+                        <option>Health &amp; Armor</option>
+                        <option>Weapons</option>
+                        <option>Wanted &amp; Media</option>
+                        <option>Vehicles</option>
+                        <option>Vehicle &amp; Traffic</option>
+                        <option>Pedestrians</option>
+                        <option>Characters</option>
+                        <option>Weather &amp; Time</option>
+                        <option>Player</option>
+                        <option>Definitive Edition only</option>
+                    </select>
+                </div>
+                <div class="vc-cheat-meta">58 classic PC commands · 4 Definitive Edition-only codes shown as unavailable</div>
+                <div id="vc-cheat-list" class="vc-cheat-list"></div>
+                <div id="vc-cheat-hint" class="vc-cheat-hint">Choose TYPE to enter a command, or BIND to run it from a key. Commands can be queued before starting the game.</div>
             </div>
-
-            <div class="cheat-cat">Gameplay</div>
-            <div class="cheat-grid">
-                <button class="cheat-btn" onclick="typeCheat('LEAVEMEALONE')">No Wanted</button>
-                <button class="cheat-btn" onclick="typeCheat('YOUWONTTAKEMEALIVE')">Wanted +2</button>
-                <button class="cheat-btn" onclick="typeCheat('ONSPEED')">Fast Game</button>
-                <button class="cheat-btn" onclick="typeCheat('BOOOOOORING')">Slow Game</button>
-                <button class="cheat-btn" onclick="typeCheat('LIFEISPASSINGMEBY')">Fast Time</button>
-                <button class="cheat-btn" onclick="typeCheat('BIGBANG')">Explode All</button>
-                <button class="cheat-btn" onclick="typeCheat('FIGHTFIGHTFIGHT')">Peds Riot</button>
-                <button class="cheat-btn" onclick="typeCheat('NOBODYLIKESME')">Peds Attack</button>
-                <button class="cheat-btn" onclick="typeCheat('OURGODGIVENRIGHTTOBEARARMS')">Peds Armed</button>
-                <button class="cheat-btn" onclick="typeCheat('CHICKSWITHGUNS')">Armed Girls</button>
-                <button class="cheat-btn" onclick="typeCheat('FANNYMAGNET')">Ladies Man</button>
-                <button class="cheat-btn" onclick="typeCheat('HOPINGIRL')">Get in Car</button>
-                <button class="cheat-btn" onclick="typeCheat('GREENLIGHT')">Green Lights</button>
-                <button class="cheat-btn" onclick="typeCheat('MIAMITRAFFIC')">Fast Traffic</button>
-                <button class="cheat-btn" onclick="typeCheat('ICANTTAKEITANYMORE')">Suicide</button>
-            </div>
-
-            <div class="cheat-cat">Skins</div>
-            <div class="cheat-grid">
-                <button class="cheat-btn" onclick="typeCheat('STILLLIKEDRESSINGUP')">Random Skin</button>
-                <button class="cheat-btn" onclick="typeCheat('IDONTHAVETHEMONEYSONNY')">Sonny</button>
-                <button class="cheat-btn" onclick="typeCheat('LOOKLIKELANCE')">Lance</button>
-                <button class="cheat-btn" onclick="typeCheat('ILOOKLIKEHILARY')">Hilary</button>
-                <button class="cheat-btn" onclick="typeCheat('ROCKANDROLLMAN')">Jezz</button>
-                <button class="cheat-btn" onclick="typeCheat('WELOVEOURDICK')">Dick</button>
-                <button class="cheat-btn" onclick="typeCheat('MYSONISALAWYER')">Ken</button>
-                <button class="cheat-btn" onclick="typeCheat('ONEARMEDBANDIT')">Phil</button>
-                <button class="cheat-btn" onclick="typeCheat('FOXYLITTLETHING')">Mercedes</button>
-                <button class="cheat-btn" onclick="typeCheat('CHEATSHAVEBEENCRACKED')">Diaz</button>
-                <button class="cheat-btn" onclick="typeCheat('IWANTBIGTITS')">Candy</button>
-                <button class="cheat-btn" onclick="typeCheat('CERTAINDEATH')">Cigarette</button>
-                <button class="cheat-btn" onclick="typeCheat('DEEPFRIEDMARSBARS')">Fat Tommy</button>
-                <button class="cheat-btn" onclick="typeCheat('PROGRAMMER')">Thin Tommy</button>
-            </div>
-
-            <div class="cheat-cat">Vehicles</div>
-            <div class="cheat-grid">
-                <button class="cheat-btn" onclick="typeCheat('PANZER')">Tank</button>
-                <button class="cheat-btn" onclick="typeCheat('GETTHEREFAST')">Sabre Turbo</button>
-                <button class="cheat-btn" onclick="typeCheat('GETTHEREQUICKLY')">Bloodring A</button>
-                <button class="cheat-btn" onclick="typeCheat('TRAVELINSTYLE')">Bloodring B</button>
-                <button class="cheat-btn" onclick="typeCheat('GETTHEREVERYFASTINDEED')">Hotring A</button>
-                <button class="cheat-btn" onclick="typeCheat('GETTHEREAMAZINGLYFAST')">Hotring B</button>
-                <button class="cheat-btn" onclick="typeCheat('THELASTRIDE')">Hearse</button>
-                <button class="cheat-btn" onclick="typeCheat('ROCKANDROLLCAR')">Limo</button>
-                <button class="cheat-btn" onclick="typeCheat('BETTERTHANWALKING')">Caddy</button>
-                <button class="cheat-btn" onclick="typeCheat('RUBBISHCAR')">Trashmaster</button>
-            </div>
-
-            <div class="cheat-cat">Vehicle Effects</div>
-            <div class="cheat-grid">
-                <button class="cheat-btn" onclick="typeCheat('COMEFLYWITHME')">Flying Cars</button>
-                <button class="cheat-btn" onclick="typeCheat('AIRSHIP')">Flying Boats</button>
-                <button class="cheat-btn" onclick="typeCheat('SEAWAYS')">Water Drive</button>
-                <button class="cheat-btn" onclick="typeCheat('WHEELSAREALLINEED')">Only Wheels</button>
-                <button class="cheat-btn" onclick="typeCheat('GRIPISEVERYTHING')">Perfect Handling</button>
-                <button class="cheat-btn" onclick="typeCheat('IWANTITPAINTEDBLACK')">Black Cars</button>
-                <button class="cheat-btn" onclick="typeCheat('AHAIRDRESSERSCAR')">Pink Cars</button>
-                <button class="cheat-btn" onclick="typeCheat('LOADSOFLITTLETHINGS')">Small Wheels</button>
-            </div>
-
-            <div class="cheat-cat">Weather</div>
-            <div class="cheat-grid">
-                <button class="cheat-btn" onclick="typeCheat('ALOVELYDAY')">Sunny</button>
-                <button class="cheat-btn" onclick="typeCheat('APLEASANTDAY')">Cloudy</button>
-                <button class="cheat-btn" onclick="typeCheat('ABITDRIEG')">Very Cloudy</button>
-                <button class="cheat-btn" onclick="typeCheat('CATSANDDOGS')">Rainy</button>
-                <button class="cheat-btn" onclick="typeCheat('CANTSEEATHING')">Foggy</button>
-            </div>
-        </div>
     `;
     document.body.appendChild(ui);
+
+    // ---------------------------------------------------------------- Vice City cheat manager ---
+    // The classic PC port uses typed keyboard phrases, so this manager sends the
+    // game's real codes instead of using San Andreas' unrelated engine cheat IDs.
+    const VC_CHEAT_ROWS = [
+        { name: "Full health and vehicle repair", code: "ASPIRINE", category: "Health & Armor", note: "", available: true },
+        { name: "Full armor", code: "PRECIOUSPROTECTION", category: "Health & Armor", note: "", available: true },
+        { name: "Weapon set 1 — Thug tools", code: "THUGSTOOLS", category: "Weapons", note: "", available: true },
+        { name: "Weapon set 2 — Professional tools", code: "PROFESSIONALTOOLS", category: "Weapons", note: "", available: true },
+        { name: "Weapon set 3 — Heavy weapons", code: "NUTTERTOOLS", category: "Weapons", note: "", available: true },
+        { name: "Clear wanted level", code: "LEAVEMEALONE", category: "Wanted & Media", note: "", available: true },
+        { name: "Add two wanted stars", code: "YOUWONTTAKEMEALIVE", category: "Wanted & Media", note: "", available: true },
+        { name: "Show media attention / chase stat", code: "CHASESTAT", category: "Wanted & Media", note: "The counter only appears when the game's HUD conditions are met.", available: true },
+        { name: "Spawn Rhino tank", code: "PANZER", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Bloodring Banger A", code: "TRAVELINSTYLE", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Bloodring Banger B", code: "GETTHEREQUICKLY", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Caddy", code: "BETTERTHANWALKING", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Hotring Racer A", code: "GETTHEREVERYFASTINDEED", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Hotring Racer B", code: "GETTHEREAMAZINGLYFAST", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Romero's hearse", code: "THELASTRIDE", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Sabre Turbo", code: "GETTHEREFAST", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Trashmaster", code: "RUBBISHCAR", category: "Vehicles", note: "", available: true },
+        { name: "Spawn Love Fist limousine", code: "ROCKANDROLLCAR", category: "Vehicles", note: "", available: true },
+        { name: "Destroy all loaded vehicles", code: "BIGBANG", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Better vehicle handling and grip", code: "GRIPISEVERYTHING", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Cars drive over water", code: "SEAWAYS", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Flying cars", code: "COMEFLYWITHME", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Flying boats", code: "AIRSHIP", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Change wheel size and vehicle performance", code: "LOADSOFLITTLETHINGS", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Aggressive traffic", code: "MIAMITRAFFIC", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Black traffic", code: "IWANTITPAINTEDBLACK", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Pink traffic", code: "AHAIRDRESSERSCAR", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Always green traffic lights", code: "GREENLIGHT", category: "Vehicle & Traffic", note: "", available: true },
+        { name: "Invisible car bodies (classic PC only)", code: "WHEELSAREALLINEED", category: "Vehicle & Traffic", note: "Classic PC only; not present in the Definitive Edition.", available: true },
+        { name: "Women follow Tommy", code: "FANNYMAGNET", category: "Pedestrians", note: "", available: true },
+        { name: "Bikini-clad Vercetti gang with guns", code: "CHICKSWITHGUNS", category: "Pedestrians", note: "", available: true },
+        { name: "Pedestrians carry weapons", code: "OURGODGIVENRIGHTTOBEARARMS", category: "Pedestrians", note: "", available: true },
+        { name: "Pedestrians attack Tommy", code: "NOBODYLIKESME", category: "Pedestrians", note: "Cannot be reversed by entering the code again. Avoid saving after activation.", available: true },
+        { name: "Pedestrian riot", code: "FIGHTFIGHTFIGHT", category: "Pedestrians", note: "Cannot be reversed by entering the code again. Avoid saving after activation.", available: true },
+        { name: "Pedestrian enters your vehicle", code: "HOPINGIRL", category: "Pedestrians", note: "Classic PC only; does not work in every vehicle.", available: true },
+        { name: "Random pedestrian character model", code: "STILLLIKEDRESSINGUP", category: "Characters", note: "", available: true },
+        { name: "Play as Candy Suxxx", code: "IWANTBIGTITS", category: "Characters", note: "", available: true },
+        { name: "Play as Hilary King", code: "ILOOKLIKEHILARY", category: "Characters", note: "", available: true },
+        { name: "Play as Lance Vance", code: "LOOKLIKELANCE", category: "Characters", note: "", available: true },
+        { name: "Play as Dick from Love Fist", code: "WELOVEOURDICK", category: "Characters", note: "", available: true },
+        { name: "Play as Ken Rosenberg", code: "MYSONISALAWYER", category: "Characters", note: "", available: true },
+        { name: "Play as Jezz Torrent", code: "ROCKANDROLLMAN", category: "Characters", note: "", available: true },
+        { name: "Play as Mercedes Cortez", code: "FOXYLITTLETHING", category: "Characters", note: "", available: true },
+        { name: "Play as Phil Cassidy", code: "ONEARMEDBANDIT", category: "Characters", note: "", available: true },
+        { name: "Play as Ricardo Diaz", code: "CHEATSHAVEBEENCRACKED", category: "Characters", note: "", available: true },
+        { name: "Play as Sonny Forelli", code: "IDONTHAVETHEMONEYSONNY", category: "Characters", note: "", available: true },
+        { name: "Tommy smokes a cigarette", code: "CERTAINDEATH", category: "Characters", note: "Classic PC only; not available in the Definitive Edition.", available: true },
+        { name: "Thicker arms and legs", code: "DEEPFRIEDMARSBARS", category: "Characters", note: "Classic PC only; not available in the Definitive Edition.", available: true },
+        { name: "Thinner arms and legs", code: "PROGRAMMER", category: "Characters", note: "Classic PC only; not available in the Definitive Edition.", available: true },
+        { name: "Extra-sunny weather", code: "ALOVELYDAY", category: "Weather & Time", note: "", available: true },
+        { name: "Sunny / lightly cloudy weather", code: "APLEASANTDAY", category: "Weather & Time", note: "", available: true },
+        { name: "Cloudy / overcast weather", code: "ABITDRIEG", category: "Weather & Time", note: "", available: true },
+        { name: "Foggy weather", code: "CANTSEEATHING", category: "Weather & Time", note: "", available: true },
+        { name: "Rainy / stormy weather", code: "CATSANDDOGS", category: "Weather & Time", note: "", available: true },
+        { name: "Faster in-game clock", code: "LIFEISPASSINGMEBY", category: "Weather & Time", note: "", available: true },
+        { name: "Faster gameplay", code: "ONSPEED", category: "Weather & Time", note: "Repeated entries increase the speed effect.", available: true },
+        { name: "Slower gameplay", code: "BOOOOOORING", category: "Weather & Time", note: "Repeated entries increase the slow-motion effect.", available: true },
+        { name: "Attempt suicide", code: "ICANTTAKEITANYMORE", category: "Player", note: "", available: true },
+        { name: "Invincibility — Definitive Edition only", code: "YOUCANTLEAVEMEALONE", category: "Definitive Edition only", note: "Not supported by the classic PC engine used by this port.", available: false },
+        { name: "Big Head Mode — Definitive Edition only", code: "EXPANDDOME", category: "Definitive Edition only", note: "Not supported by the classic PC engine used by this port.", available: false },
+        { name: "Spawn Skimmer — Definitive Edition only", code: "FLYINGWAYS", category: "Definitive Edition only", note: "Not supported by the classic PC engine used by this port.", available: false },
+        { name: "Spawn Hunter — Definitive Edition only", code: "AMERICAHELICOPTER", category: "Definitive Edition only", note: "Not supported by the classic PC engine used by this port.", available: false }
+    ];
+    const vcCheatList = document.getElementById('vc-cheat-list');
+    const vcCheatSearch = document.getElementById('vc-cheat-search');
+    const vcCheatCategory = document.getElementById('vc-cheat-category');
+    const vcCheatHint = document.getElementById('vc-cheat-hint');
+    const VC_CHEAT_BINDINGS_KEY = 'vcsky.cheatBindings';
+    let vcCheatBindings = {};
+    let vcCheatBindingIndex = null;
+    const vcPendingCheats = [];
+    let vcPendingCheatTimer = null;
+    let vcPendingCheatBusy = false;
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(VC_CHEAT_BINDINGS_KEY) || '{}');
+        if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+            vcCheatBindings = Object.fromEntries(Object.entries(saved).filter(([id, code]) =>
+                VC_CHEAT_ROWS[Number(id)] && VC_CHEAT_ROWS[Number(id)].available &&
+                typeof code === 'string' && code.length < 40));
+        }
+    } catch {}
+
+    function saveVCCheatBindings() {
+        try { localStorage.setItem(VC_CHEAT_BINDINGS_KEY, JSON.stringify(vcCheatBindings)); } catch {}
+    }
+
+    function vcCheatKeyLabel(code) {
+        if (!code) return 'BIND';
+        if (code.startsWith('Key')) return code.slice(3);
+        if (code.startsWith('Digit')) return code.slice(5);
+        return ({
+            Space: 'SPACE', ShiftLeft: 'L-SHIFT', ShiftRight: 'R-SHIFT',
+            ControlLeft: 'L-CTRL', ControlRight: 'R-CTRL',
+            AltLeft: 'L-ALT', AltRight: 'R-ALT',
+            ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→',
+            Enter: 'ENTER', Backspace: 'BACKSPACE', NumpadEnter: 'NUM ENTER',
+            Tab: 'TAB', CapsLock: 'CAPS'
+        })[code] || code.replace('Numpad', 'NUM ');
+    }
+
+    function renderVCCheats() {
+        if (!vcCheatList) return;
+        vcCheatList.replaceChildren();
+        const query = vcCheatSearch.value.trim().toLowerCase();
+        const category = vcCheatCategory.value;
+        let lastCategory = '';
+
+        VC_CHEAT_ROWS.forEach((item, index) => {
+            if (category !== 'all' && item.category !== category) return;
+            if (query && !`${item.name} ${item.code} ${item.category} ${item.note}`.toLowerCase().includes(query)) return;
+
+            if (item.category !== lastCategory) {
+                const heading = document.createElement('div');
+                heading.className = 'vc-cheat-group';
+                heading.textContent = item.category;
+                vcCheatList.appendChild(heading);
+                lastCategory = item.category;
+            }
+
+            const row = document.createElement('div');
+            row.className = 'vc-cheat-row';
+            const info = document.createElement('div');
+            info.className = 'vc-cheat-info';
+
+            const name = document.createElement('span');
+            name.className = 'vc-cheat-name';
+            name.textContent = item.name;
+            info.appendChild(name);
+
+            const code = document.createElement('code');
+            code.className = 'vc-cheat-code';
+            code.textContent = item.code;
+            info.appendChild(code);
+
+            if (item.note) {
+                const note = document.createElement('span');
+                note.className = 'vc-cheat-note' + (item.note.includes('Cannot be reversed') || item.note.includes('Avoid saving') ? ' warn' : '');
+                note.textContent = item.note;
+                info.appendChild(note);
+            }
+            row.appendChild(info);
+
+            const use = document.createElement('button');
+            use.type = 'button';
+            use.className = 'vc-cheat-action';
+            use.textContent = item.available ? 'TYPE' : 'N/A';
+            use.disabled = !item.available;
+            use.title = item.available ? `Enter ${item.code}` : item.note;
+            use.addEventListener('click', () => executeVCCheat(item));
+            row.appendChild(use);
+
+            const binding = document.createElement('button');
+            binding.type = 'button';
+            binding.className = 'vc-cheat-bind' + (vcCheatBindingIndex === index ? ' is-waiting' : '');
+            binding.textContent = vcCheatBindingIndex === index ? 'PRESS KEY' : vcCheatKeyLabel(vcCheatBindings[index]);
+            binding.title = vcCheatBindings[index] ? `Change key binding (${vcCheatKeyLabel(vcCheatBindings[index])})` : 'Bind a key to this command';
+            binding.disabled = !item.available;
+            binding.addEventListener('click', () => {
+                vcCheatBindingIndex = index;
+                vcCheatHint.textContent = `Press a key for ${item.code}. Escape cancels; F3 is reserved for the menu.`;
+                renderVCCheats();
+            });
+            row.appendChild(binding);
+
+            if (vcCheatBindings[index]) {
+                const clear = document.createElement('button');
+                clear.type = 'button';
+                clear.className = 'vc-cheat-clear';
+                clear.textContent = '×';
+                clear.title = 'Remove key binding';
+                clear.addEventListener('click', () => {
+                    delete vcCheatBindings[index];
+                    saveVCCheatBindings();
+                    renderVCCheats();
+                });
+                row.appendChild(clear);
+            }
+
+            vcCheatList.appendChild(row);
+        });
+
+        if (!vcCheatList.children.length) {
+            const empty = document.createElement('div');
+            empty.className = 'vc-cheat-empty';
+            empty.textContent = 'No matching cheat commands.';
+            vcCheatList.appendChild(empty);
+        }
+    }
+
+    function vcCheatRuntimeReady() {
+        return typeof JSEvents !== 'undefined' &&
+            Array.isArray(JSEvents.eventHandlers) &&
+            JSEvents.eventHandlers.length > 0 &&
+            typeof _malloc === 'function' &&
+            typeof getWasmTableEntry === 'function';
+    }
+
+    function startPendingVCCheatPump() {
+        if (vcPendingCheatTimer) return;
+        vcPendingCheatTimer = setInterval(async () => {
+            if (!vcPendingCheats.length) {
+                clearInterval(vcPendingCheatTimer);
+                vcPendingCheatTimer = null;
+                return;
+            }
+            if (!vcCheatRuntimeReady() || vcPendingCheatBusy || typeof window.typeCheat !== 'function') return;
+
+            vcPendingCheatBusy = true;
+            const code = vcPendingCheats.shift();
+            try {
+                await window.typeCheat(code);
+                vcCheatHint.textContent = `Queued command entered: ${code}`;
+            } catch (error) {
+                console.error('[Vice City cheats]', error);
+                vcCheatHint.textContent = `Could not enter ${code}: ${error.message || error}`;
+            } finally {
+                vcPendingCheatBusy = false;
+            }
+        }, 300);
+    }
+
+    async function executeVCCheat(item) {
+        if (!item.available) {
+            vcCheatHint.textContent = item.note || 'This code is not available in the classic PC engine.';
+            return;
+        }
+        if (!vcCheatRuntimeReady() || typeof window.typeCheat !== 'function') {
+            vcPendingCheats.push(item.code);
+            vcCheatHint.textContent = `${item.code} queued. It will be entered when the game starts.`;
+            updateStatus(`Queued cheat: ${item.code}`);
+            startPendingVCCheatPump();
+            return;
+        }
+        vcCheatHint.textContent = `Entering ${item.code}…`;
+        try {
+            await window.typeCheat(item.code);
+            vcCheatHint.textContent = `Command entered: ${item.code}`;
+        } catch (error) {
+            console.error('[Vice City cheats]', error);
+            vcCheatHint.textContent = `Could not enter ${item.code}: ${error.message || error}`;
+        }
+    }
+
+    window.addEventListener('keydown', (event) => {
+        if (vcCheatBindingIndex !== null) {
+            if (event.code === 'Escape') {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                vcCheatBindingIndex = null;
+                vcCheatHint.textContent = 'Key binding cancelled.';
+                renderVCCheats();
+                return;
+            }
+            if (event.code === 'F3') {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                vcCheatHint.textContent = 'F3 is reserved for opening and closing the cheat menu.';
+                vcCheatBindingIndex = null;
+                renderVCCheats();
+                return;
+            }
+            if (event.code && !event.repeat) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                const duplicate = Object.entries(vcCheatBindings).find(([id, code]) => Number(id) !== vcCheatBindingIndex && code === event.code);
+                if (duplicate) delete vcCheatBindings[duplicate[0]];
+                vcCheatBindings[vcCheatBindingIndex] = event.code;
+                saveVCCheatBindings();
+                vcCheatHint.textContent = `${VC_CHEAT_ROWS[vcCheatBindingIndex].code} bound to ${vcCheatKeyLabel(event.code)}.`;
+                vcCheatBindingIndex = null;
+                renderVCCheats();
+            }
+            return;
+        }
+
+        if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+        const target = event.target;
+        if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+        const found = Object.entries(vcCheatBindings).find(([, code]) => code === event.code);
+        if (!found) return;
+        const item = VC_CHEAT_ROWS[Number(found[0])];
+        if (!item || !item.available) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        executeVCCheat(item);
+    }, true);
+
+    vcCheatSearch.addEventListener('input', renderVCCheats);
+    vcCheatCategory.addEventListener('change', renderVCCheats);
+    renderVCCheats();
+
 
     let results = [];
     let isSearching = false;
@@ -1065,7 +1414,10 @@
         console.log("Typing cheat:", code);
         updateStatus("Entering cheat...");
         
-        if (typeof JSEvents === 'undefined' || !JSEvents.eventHandlers) return;
+        if (typeof JSEvents === 'undefined' || !JSEvents.eventHandlers || !JSEvents.eventHandlers.length) {
+            updateStatus("Start the game before entering cheat codes, or choose TYPE to queue one.");
+            return false;
+        }
 
         const handlers = JSEvents.eventHandlers.filter(h => 
             h.eventTypeString === 'keydown' || h.eventTypeString === 'keypress' || h.eventTypeString === 'keyup'
@@ -1109,6 +1461,7 @@
         
         _free(eventDataPtr);
         updateStatus("Cheat entered: " + code);
+        return true;
     };
 
     // ========== AIRBREAK FUNCTIONALITY ==========
