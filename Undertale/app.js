@@ -2,14 +2,12 @@ const $ = id => document.getElementById(id);
 const CACHE = 'undertale-cache-v1';
 const DOWNLOAD_WORKERS = navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches ? 1 : 3;
 
-// Touch controls are shown by default on phones/tablets, and switch dynamically
-// when the user changes between touch, mouse, and keyboard input.
-const mobileTouchAtStartup = matchMedia('(pointer: coarse)').matches ||
-  /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
-  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-document.body.classList.toggle('touch-controls-visible', mobileTouchAtStartup);
+// Only enable touchscreen controls when the browser reports actual touch hardware.
+// Screen size, mobile user-agent strings, and coarse-pointer emulation alone do not count.
+const hasTouchscreen = Number(navigator.maxTouchPoints || 0) > 0;
+document.body.classList.toggle('touch-controls-visible', hasTouchscreen);
 window.addEventListener('pointerdown', event => {
-  if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+  if (event.pointerType === 'touch') {
     document.body.classList.add('touch-controls-visible');
   } else if (event.pointerType === 'mouse') {
     document.body.classList.remove('touch-controls-visible');
