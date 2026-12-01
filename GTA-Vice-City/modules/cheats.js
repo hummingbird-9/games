@@ -314,9 +314,11 @@
         }
         /* San Andreas-style searchable cheat command list */
         .vc-cheat-tools {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 6px;
+            display: flex;
+            align-items: stretch;
+            gap: 7px;
+            padding: 9px;
+            border-bottom: 1px solid rgba(239, 112, 181, .22);
         }
         .vc-cheat-tools input,
         .vc-cheat-tools select {
@@ -420,6 +422,262 @@
         .vc-cheat-hint { min-height: 22px; color: #b1a77f; }
         .vc-cheat-empty { padding: 12px 5px; color: #999; font-size: 11px; }
         @keyframes vc-cheat-pulse { from { opacity: .65; } to { opacity: 1; } }
+
+        /* San Andreas-style compact cheat manager, recolored for Vice City. */
+        #cheat-engine-ui {
+            top: 58px !important;
+            left: 14px !important;
+            right: auto !important;
+            width: min(420px, calc(100vw - 28px)) !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: calc(100dvh - 74px) !important;
+            padding: 0 !important;
+            gap: 0 !important;
+            overflow: hidden !important;
+            border: 1px solid rgba(239, 112, 181, .78) !important;
+            border-radius: 2px !important;
+            background: rgba(19, 13, 19, .97) !important;
+            color: #f4e8ef !important;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, .72) !important;
+            text-shadow: none !important;
+            font: 13px/1.35 system-ui, sans-serif !important;
+            user-select: text !important;
+        }
+        #cheat-engine-ui > .ce-section:not(.vc-cheat-shell) {
+            display: none !important;
+        }
+        #cheat-engine-ui .vc-cheat-shell {
+            display: flex !important;
+            flex: 1 1 auto;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            gap: 0;
+        }
+        #cheat-engine-ui .vc-cheat-section {
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+            gap: 0;
+        }
+        .vc-cheats-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 13px;
+            border-bottom: 1px solid rgba(239, 112, 181, .34);
+            background: #261824;
+            flex: 0 0 auto;
+        }
+        .vc-cheats-head strong {
+            color: #ff9dcc;
+            font-size: 13px;
+            letter-spacing: .14em;
+        }
+        .vc-cheats-head span {
+            color: #b995aa;
+            font-size: 11px;
+        }
+        #cheat-close-btn {
+            position: static !important;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            width: 30px !important;
+            min-width: 30px !important;
+            height: 28px !important;
+            padding: 0 7px !important;
+            border: 1px solid #784561 !important;
+            border-radius: 2px !important;
+            background: #382236 !important;
+            color: #ffe3f0 !important;
+            font: 18px/1 system-ui, sans-serif !important;
+            cursor: pointer;
+        }
+        #cheat-close-btn:hover,
+        #cheat-close-btn:active {
+            border-color: #ff9dcc !important;
+            background: #60334e !important;
+            color: #fff !important;
+        }
+        #cheat-toggle-btn {
+            top: 14px !important;
+            left: 14px !important;
+            right: auto !important;
+            width: auto !important;
+            min-width: 142px !important;
+            height: auto !important;
+            padding: 9px 13px !important;
+            border: 1px solid rgba(239, 112, 181, .85) !important;
+            border-radius: 2px !important;
+            background: rgba(25, 15, 24, .92) !important;
+            color: #ff9dcc !important;
+            font: 800 12px/1.2 system-ui, sans-serif !important;
+            letter-spacing: .1em;
+            text-shadow: 1px 1px #000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+            cursor: pointer;
+            backdrop-filter: none;
+        }
+        #cheat-toggle-btn:hover,
+        #cheat-toggle-btn:active,
+        #cheat-toggle-btn.active {
+            border-color: #ffb6d8 !important;
+            background: rgba(75, 35, 61, .98) !important;
+            color: #ffe5f1 !important;
+        }
+        .vc-cheat-tools input {
+            min-width: 0;
+            flex: 1 1 auto;
+            padding: 7px 9px !important;
+            border: 1px solid #65445a !important;
+            border-radius: 2px !important;
+            outline: none;
+            background: #100d11 !important;
+            color: #ffeaf4 !important;
+            font: inherit !important;
+        }
+        .vc-cheat-tools input:focus {
+            border-color: #ec72b5 !important;
+            box-shadow: 0 0 0 1px rgba(236, 114, 181, .18);
+        }
+        .vc-cheat-tools select {
+            width: 130px;
+            max-width: 42%;
+            min-width: 0;
+            padding: 6px !important;
+            border: 1px solid #65445a !important;
+            border-radius: 2px !important;
+            background: #100d11 !important;
+            color: #f8e6ef !important;
+            font: inherit !important;
+        }
+        .vc-cheat-list {
+            flex: 1 1 auto;
+            min-height: 100px;
+            max-height: none;
+            overflow: auto;
+            overscroll-behavior: contain;
+            padding: 2px 9px 9px;
+            gap: 0;
+        }
+        .vc-cheat-group {
+            margin: 10px 2px 5px;
+            padding: 0;
+            border: 0;
+            color: #ef8abb;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .13em;
+        }
+        .vc-cheat-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto auto auto;
+            align-items: center;
+            gap: 7px;
+            min-height: 39px;
+            padding: 5px 2px;
+            border: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .065);
+            background: transparent;
+        }
+        .vc-cheat-name {
+            color: #f4e8ef;
+            font-size: 12px;
+            line-height: 1.25;
+        }
+        .vc-cheat-code {
+            margin-top: 2px;
+            color: #b58da4;
+            font-size: 9px;
+            letter-spacing: .055em;
+        }
+        .vc-cheat-note {
+            color: #b99eaf;
+            font-size: 10px;
+        }
+        .vc-cheat-note.warn,
+        .vc-cheat-warning {
+            color: #f0a1a8;
+        }
+        .vc-cheat-meta {
+            padding: 0 10px 4px;
+            color: #ad91a2;
+            font-size: 10px;
+        }
+        .vc-cheat-action,
+        .vc-cheat-bind,
+        .vc-cheat-clear {
+            min-width: 48px;
+            min-height: 28px;
+            padding: 5px 7px !important;
+            border: 1px solid #784561 !important;
+            border-radius: 2px !important;
+            background: #2b1c29 !important;
+            color: #f5c5dc !important;
+            font: 800 10px/1.2 system-ui, sans-serif !important;
+            letter-spacing: .04em;
+        }
+        .vc-cheat-action {
+            min-width: 54px;
+            border-color: #9b5578 !important;
+            background: #3b2033 !important;
+            color: #ffc5df !important;
+        }
+        .vc-cheat-action:hover,
+        .vc-cheat-bind:hover,
+        .vc-cheat-clear:hover {
+            border-color: #ff9dcc !important;
+            background: #59304a !important;
+            color: #fff0f7 !important;
+        }
+        .vc-cheat-action:disabled,
+        .vc-cheat-bind:disabled { opacity: .38; cursor: not-allowed !important; }
+        .vc-cheat-bind.is-waiting {
+            border-color: #ff9dcc !important;
+            color: #ffd5e8 !important;
+            animation: vc-cheat-pulse 1s ease-in-out infinite alternate;
+        }
+        .vc-cheat-clear {
+            min-width: 23px;
+            padding-inline: 5px !important;
+            color: #c7aebe !important;
+        }
+        .vc-cheat-hint {
+            min-height: 29px;
+            padding: 7px 11px;
+            border-top: 1px solid rgba(239, 112, 181, .22);
+            background: #1d141d;
+            color: #c2a5b6;
+            font-size: 10px;
+            flex: 0 0 auto;
+        }
+        .vc-cheat-empty {
+            padding: 12px 5px;
+            color: #b99eaf;
+            font-size: 11px;
+        }
+        @media (max-width: 520px) {
+            #cheat-toggle-btn {
+                top: 10px !important;
+                left: 10px !important;
+                min-width: 126px !important;
+                padding: 8px 10px !important;
+                font-size: 11px !important;
+            }
+            #cheat-engine-ui {
+                top: 52px !important;
+                left: 10px !important;
+                width: calc(100vw - 20px) !important;
+                max-height: calc(100dvh - 62px) !important;
+            }
+            .vc-cheat-row { grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 5px; }
+            .vc-cheat-tools select { width: 130px; }
+        }
     `;
     document.head.appendChild(style);
 
@@ -427,7 +685,7 @@
     const toggleBtn = document.createElement('button');
     toggleBtn.type = 'button';
     toggleBtn.id = 'cheat-toggle-btn';
-    toggleBtn.textContent = isTouch ? '⚙' : '⚙ CHEATS';
+    toggleBtn.textContent = 'SHOW CHEATS';
     toggleBtn.setAttribute('aria-label', 'Open Vice City cheat menu');
     toggleBtn.title = 'Open Cheat Menu (F3)';
     document.body.appendChild(toggleBtn);
@@ -462,8 +720,10 @@
     const ui = document.createElement('div');
     ui.id = 'cheat-engine-ui';
     ui.innerHTML = `
-        <div id="cheat-close-btn">✕</div>
-        <h1>Vice City Cheat Menu</h1>
+        <header class="vc-cheats-head">
+            <div><strong>CHEATS</strong> <span>Vice City</span></div>
+            <button id="cheat-close-btn" type="button" aria-label="Close cheat manager">×</button>
+        </header>
         
         <div class="ce-section">
             <div class="ce-label">Scanner</div>
@@ -530,7 +790,7 @@
             <div id="ce-pos-display" style="font-size: 9px; color: #666;"></div>
         </div>
 
-        <div class="ce-section">
+        <div class="ce-section vc-cheat-shell">
             <div class="ce-section vc-cheat-section">
                 <div class="ce-label">Vice City cheat commands</div>
                 <div class="vc-cheat-tools">
@@ -552,7 +812,7 @@
                 <div class="vc-cheat-meta">58 classic PC commands · 4 Definitive Edition-only codes shown as unavailable</div>
                 <div class="vc-cheat-meta vc-cheat-warning">Keep a cheat-free save. Some cheats can disrupt missions or persist for the rest of the session.</div>
                 <div id="vc-cheat-list" class="vc-cheat-list"></div>
-                <div id="vc-cheat-hint" class="vc-cheat-hint">Choose TYPE to enter a command, or BIND to run it from a key. Commands can be queued before starting the game.</div>
+                <div id="vc-cheat-hint" class="vc-cheat-hint">USE to enter a Vice City code, or bind a key. Codes selected before the game starts are queued.</div>
             </div>
     `;
     document.body.appendChild(ui);
@@ -707,9 +967,9 @@
             const use = document.createElement('button');
             use.type = 'button';
             use.className = 'vc-cheat-action';
-            use.textContent = item.available ? 'TYPE' : 'N/A';
+            use.textContent = item.available ? 'USE' : '—';
             use.disabled = !item.available;
-            use.title = item.available ? `Enter ${item.code}` : item.note;
+            use.title = item.available ? `Enter Vice City code: ${item.code}` : item.note;
             use.addEventListener('click', () => executeVCCheat(item));
             row.appendChild(use);
 
