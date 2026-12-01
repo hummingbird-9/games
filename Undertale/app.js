@@ -125,31 +125,30 @@ function validateSave(value) {
   }
   return value.files;
 }
-function waitForServiceWorker(promise, milliseconds, message) {
-  let timer;
-  return Promise.race([
-    promise,
-    new Promise((_, reject) => { timer = setTimeout(() => reject(Error(message)), milliseconds); })
-  ]).finally(() => clearTimeout(timer));
-}
 async function prepareWorker() {
-  if (!('serviceWorker' in navigator)) throw Error('Offline mode requires a browser with Service Worker support over HTTPS');
-  report('Registering offline support…');
-  await navigator.serviceWorker.register('./sw.js', {scope:'./',updateViaCache:'none'});
-  report('Activating offline support…');
-  await waitForServiceWorker(
-    navigator.serviceWorker.ready,
-    20000,
-    'Offline support did not activate within 20 seconds. Reload to retry.'
-  );
-  if (!navigator.serviceWorker.controller) {
-    await waitForServiceWorker(
-      new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, {once:true})),
-      10000,
-      'Offline support activated but did not take control. Reload to retry.'
-    );
+  if (!('serviceWorker' in navigator)) {
+    log('Service Workers are unavailable; continuing with direct asset downloads.');
+    return;
   }
-  if (!navigator.serviceWorker.controller) throw Error('Offline support is not controlling this page. Reload to retry.');
+  report('Registering offline support…');
+  try {
+    // The first visit is often not controlled by the newly installed worker yet.
+    // Do not block the game boot on controllerchange: game assets are also cached
+    // directly by download(), and the worker can take control after activation.
+    await navigator.serviceWorker.register('./sw.js', {
+      scope: new URL('./', location.href).pathname,
+      updateViaCache: 'none'
+    });
+    navigator.serviceWorker.ready.then(() => {
+      log('Offline support is active.');
+    }).catch(error => log('Offline support activation notice: ' + error.message));
+    if (!navigator.serviceWorker.controller) {
+      log('This page is not controlled by the service worker yet; continuing with direct asset downloads.');
+    }
+  } catch (error) {
+    log('Offline support registration failed: ' + error.message);
+    report('Offline support unavailable; continuing with direct downloads…');
+  }
 }
 async function download(file, onBytes, game = true) {
   if (!(game ? /^game\/[\w.-]+$/ : /^runtime\/butterscotch\.wasm$/).test(file.path) || !Number.isSafeInteger(file.size) || file.size < 1) throw Error('Invalid resource manifest');
