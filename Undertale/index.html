@@ -1,234 +1,33 @@
-<!DOCTYPE html>
-<html lang="en-us">
-  <head>
-  <base href="./"> 
-    <meta charset="utf-8" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
-    <link rel="icon" type="x-icon" href="favicon.png">
-    <title>UNDERTALE</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <canvas
-      class="emscripten"
-      id="canvas"
-      oncontextmenu="event.preventDefault()"
-      tabindex="-1">
-    </canvas>
-
-    <!-- Backward-compatible hidden console elements used by older runner builds. -->
-    <div id="output-container" hidden>
-      <textarea id="output" aria-label="Game console output" readonly></textarea>
-    </div>
-    <div id="pauseMenuContainer" hidden>
-      <div id="pauseMenuBorder">
-        <div id="pauseMenu">
-          <button id="resumeButton" onclick="resume()">
-            Resume
-          </button>
-          <button id="quitButton" onclick="quitIfSupported()">
-            Back
-          </button>
-        </div>
-        </div>
-    </div>
-    <div class="loading">
-      <div class="spinner" id="spinner"></div>
-      <div class="emscripten" id="status">Downloading...</div>
-      <progress value="0" max="100" id="progress" hidden="1"></progress>
-    </div>
-    <div id="message-container">
-      <div id="messages">
-      </div>
-    </div>
-    <script src="savesync.js"></script>
-    <script>
-      const statusElement = document.getElementById("status");
-      const spinnerElement = document.getElementById("spinner");
-      const progressElement = document.getElementById("progress");
-
-      function setLoaderStatus(message, value, max) {
-          statusElement.textContent = message;
-          spinnerElement.hidden = false;
-          spinnerElement.style.display = "";
-          if (typeof max === "number") {
-              progressElement.max = max;
-              progressElement.value = value || 0;
-              progressElement.hidden = false;
-          } else {
-              progressElement.hidden = true;
-          }
-      }
-
-      function formatBytes(bytes) {
-          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
-          return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-      }
-
-      function getParts(file, start, end) {
-          const parts = [];
-          for (let i = start; i <= end; i++) {
-              parts.push(file + ".part" + i);
-          }
-          return parts;
-      }
-
-      async function mergeFiles(fileParts) {
-          const buffers = [];
-          const timeoutMs = 120000;
-          let downloadedTotal = 0;
-
-          for (let i = 0; i < fileParts.length; i++) {
-              let attempt = 0;
-              let complete = false;
-
-              while (!complete) {
-                  attempt++;
-                  const controller = new AbortController();
-                  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
-                  try {
-                      setLoaderStatus(
-                          `Downloading game data (${i + 1}/${fileParts.length})...`,
-                          i,
-                          fileParts.length
-                      );
-
-                      const partUrl = new URL(fileParts[i], document.baseURI).href;
-                      const response = await fetch(partUrl, { signal: controller.signal });
-
-                      if (!response.ok) {
-                          throw new Error(`Missing split part: ${fileParts[i]} (HTTP ${response.status})`);
-                      }
-
-                      const headerLength = Number(response.headers.get("content-length"));
-                      const partLength = Number.isFinite(headerLength) && headerLength > 0 ? headerLength : 0;
-                      let partLoaded = 0;
-                      const chunks = [];
-
-                      if (response.body && response.body.getReader) {
-                          const reader = response.body.getReader();
-
-                          while (true) {
-                              const result = await reader.read();
-                              if (result.done) break;
-
-                              chunks.push(result.value);
-                              partLoaded += result.value.byteLength;
-
-                              const fraction = partLength
-                                  ? Math.min(partLoaded / partLength, 0.999)
-                                  : 0;
-                              const detail = partLength
-                                  ? `${formatBytes(partLoaded)} / ${formatBytes(partLength)}`
-                                  : `${formatBytes(partLoaded)} downloaded`;
-
-                              setLoaderStatus(
-                                  `Downloading game data (${i + 1}/${fileParts.length}) — ${detail}`,
-                                  i + fraction,
-                                  fileParts.length
-                              );
-                          }
-
-                          if (partLoaded > 0) buffers.push(new Blob(chunks));
-                      } else {
-                          const data = await response.arrayBuffer();
-                          partLoaded = data.byteLength;
-                          if (partLoaded > 0) buffers.push(data);
-                      }
-
-                      if (!partLoaded) {
-                          throw new Error(`Empty split part: ${fileParts[i]}`);
-                      }
-
-                      downloadedTotal += partLoaded;
-                      setLoaderStatus(
-                          `Downloaded game data (${i + 1}/${fileParts.length}) — ${formatBytes(downloadedTotal)} total`,
-                          i + 1,
-                          fileParts.length
-                      );
-                      complete = true;
-                  } catch (error) {
-                      const retryable = error.name === "AbortError" ||
-                          error instanceof TypeError ||
-                          /HTTP 5\d\d/.test(error.message);
-
-                      if (attempt < 2 && retryable) {
-                          setLoaderStatus(
-                              `Connection stalled on part ${i + 1}; retrying...`,
-                              i,
-                              fileParts.length
-                          );
-                      } else if (error.name === "AbortError") {
-                          throw new Error(`Timed out after ${timeoutMs / 1000} seconds downloading ${fileParts[i]}`);
-                      } else {
-                          throw error;
-                      }
-                  } finally {
-                      clearTimeout(timeoutId);
-                  }
-              }
-          }
-
-          return URL.createObjectURL(new Blob(buffers));
-      }
-
-      function loadScript(src) {
-          return new Promise((resolve, reject) => {
-              const script = document.createElement("script");
-              script.src = src;
-              script.onload = resolve;
-              script.onerror = () => reject(new Error(`Failed to load ${src}`));
-              document.body.appendChild(script);
-          });
-      }
-
-      function showLoadError(error) {
-          console.error("Undertale loading failed:", error);
-          spinnerElement.hidden = true;
-          spinnerElement.style.display = "none";
-          progressElement.hidden = true;
-          statusElement.textContent = `Unable to load Undertale: ${error.message}`;
-
-          const retryButton = document.createElement("button");
-          retryButton.type = "button";
-          retryButton.textContent = "Retry";
-          retryButton.addEventListener("click", () => window.location.reload());
-          statusElement.appendChild(document.createTextNode(" "));
-          statusElement.appendChild(retryButton);
-      }
-
-      mergeFiles(getParts("game.unx", 1, 5)).then(async url => {
-          window.gameUnxUrl = url;
-
-          const originalFetch = window.fetch;
-          window.fetch = async function (...args) {
-              let [url, options] = args;
-              if (typeof url === "string" && url.includes("game.unx")) {
-                  console.log("fetch:", url);
-                  url = window.gameUnxUrl;
-              } else if (url instanceof Request && url.url.includes("game.unx")) {
-                  console.log("fetch request:", url.url);
-                  url = new Request(window.gameUnxUrl, url);
-              }
-              return originalFetch.call(this, url, options);
-          };
-
-          const originalOpen = XMLHttpRequest.prototype.open;
-          XMLHttpRequest.prototype.open = function (method, url, ...rest) {
-              if (url.includes("game.unx")) {
-                  console.log("XHR:", url);
-                  url = window.gameUnxUrl;
-              }
-              return originalOpen.call(this, method, url, ...rest);
-          };
-
-          setLoaderStatus("Starting game runtime...");
-          await loadScript("index.js?v=20261130-null-guard-2");
-          setLoaderStatus("Loading game runtime...");
-          await loadScript("runner.js?v=20261130-webgl-fallback");
-      }).catch(showLoadError);
-    </script>      
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0;url=https://xreamm1.github.io/undertale-web/">
+  <title>Opening Undertale…</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: #080808;
+      color: #fff;
+      font: 16px system-ui, sans-serif;
+    }
+    main { padding: 2rem; text-align: center; }
+    a { color: #fff; }
+  </style>
+  <script>
+    window.location.replace("https://xreamm1.github.io/undertale-web/");
+  </script>
+</head>
+<body>
+  <main>
+    <p>Opening Undertale…</p>
+    <p><a href="https://xreamm1.github.io/undertale-web/">Click here if you are not redirected.</a></p>
+  </main>
+</body>
 </html>
