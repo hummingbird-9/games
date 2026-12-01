@@ -10,7 +10,7 @@ const params = new URLSearchParams(window.location.search);
 // worker uses the same scope, so this works both on localhost and GitHub Pages.
 const APP_BASE = new URL("./", document.currentScript?.src || window.location.href).pathname;
 const replaceFetch = (str) => str.replace(/^https?:\/\/[^/]+\/vcsky\//, `${APP_BASE}vcsky/`);
-const replaceBR = `${APP_BASE}vcbr/`;
+const replaceBR = `${APP_BASE}game-data/vcbr/`;
 
 // Configurable mode - show settings UI before play
 const configurableMode = params.get('configurable') === "1";
