@@ -23,6 +23,10 @@ let cheatsEnabled = params.get('cheats') === "1" || configurableMode || (() => {
     try { return localStorage.getItem(CHEATS_KEY) === '1'; } catch { return false; }
 })();
 let maxFPS = parseInt(params.get('max_fps')) || 0;
+const PERFORMANCE_KEY = 'vcsky.performanceMode';
+let performanceMode = (() => {
+    try { return localStorage.getItem(PERFORMANCE_KEY) === '1'; } catch { return false; }
+})();
 
 const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 let isTouch = isMobile && window.matchMedia('(pointer: coarse)').matches;
@@ -158,7 +162,35 @@ function setStatus(text) {
 async function loadGame(data) {
     // Only a fresh ini gets the pad-friendly control method; a saved one keeps the player's choice.
     const useClassicControls = revc_ini === revc_iniDefault && window.vcController?.connected;
-    const gameIni = useClassicControls ? revc_ini.replace(/^Method=\d+$/m, 'Method=1') : revc_ini;
+    let gameIni = useClassicControls ? revc_ini.replace(/^Method=\d+$/m, 'Method=1') : revc_ini;
+    if (performanceMode) {
+        // Lower rendering/audio workload without changing the saved video mode or FPS limit.
+        const performanceSettings = {
+            DrawDistance: '1.200000',
+            PedDensity: '0.800000',
+            CarDensity: '0.800000',
+            Trails: '0',
+            MultiSampling: '0',
+            MotionBlur: '0',
+            VehiclePipeline: '0',
+            NeoRimLight: '0',
+            NeoLightMaps: '0',
+            NeoRoadGloss: '0',
+            DynamicAcoustics: '0',
+            NoMovies: '1',
+            BackfaceCulling: '1',
+            PostFXIntensity: '0.000000',
+            NeoVehicleShininess: '0.000000',
+            NeoVehicleSpecularity: '0.000000',
+            RimlightMult: '0.000000',
+            LightmapMult: '0.000000',
+            GlossMult: '0.000000',
+        };
+        for (const [key, value] of Object.entries(performanceSettings)) {
+            const setting = new RegExp('^' + key + '=.*$', 'm');
+            if (setting.test(gameIni)) gameIni = gameIni.replace(setting, () => key + '=' + value);
+        }
+    }
     var Module = {
         mainCalled: () => {
             try {
@@ -540,5 +572,13 @@ if (configurableMode) {
         configMaxFps.addEventListener('input', (e) => {
             maxFPS = parseInt(e.target.value) || 0;
         });
+        const configPerformance = document.getElementById('config-performance-mode');
+        if (configPerformance) {
+            configPerformance.checked = performanceMode;
+            configPerformance.addEventListener('change', (e) => {
+                performanceMode = e.target.checked;
+                try { localStorage.setItem(PERFORMANCE_KEY, performanceMode ? '1' : '0'); } catch {}
+            });
+        }
     }
 }
