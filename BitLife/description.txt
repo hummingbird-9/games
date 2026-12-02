@@ -1,0 +1,1 @@
+a text-based life simulator where choices shape a character's life from birth onward
