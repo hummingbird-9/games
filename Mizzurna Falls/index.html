@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Mizzurna Falls</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161b22'/%3E%3Ctext x='16' y='23' font-size='22' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      color: #e7e7e7;
+      font-family: system-ui, sans-serif;
+    }
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      background: #000;
+    }
+    #topbar {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 42px;
+      padding: 6px 12px;
+      background: #151515;
+      border-bottom: 1px solid #303030;
+      font-size: 13px;
+    }
+    #brand { flex: 0 0 auto; font-weight: 650; letter-spacing: .02em; }
+    #status {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      color: #bdbdbd;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #controls {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    #controls label { display: inline-flex; align-items: center; gap: 5px; }
+    #controls button {
+      min-height: 28px;
+      padding: 3px 10px;
+      color: #eee;
+      background: #303030;
+      border: 1px solid #555;
+      border-radius: 5px;
+      font: inherit;
+      cursor: pointer;
+    }
+    #progress-wrap { flex: 0 0 3px; height: 3px; background: #242424; }
+    #progress {
+      display: block;
+      width: 100%;
+      height: 3px;
+      border: 0;
+      appearance: none;
+    }
+    #progress::-webkit-progress-bar { background: #242424; }
+    #progress::-webkit-progress-value { background: #b4b4b4; }
+    #progress::-moz-progress-bar { background: #b4b4b4; }
+    #screen {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    canvas.emscripten {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      border: 0;
+      outline: none;
+      background: #000;
+      object-fit: contain;
+      touch-action: none;
+    }
+    canvas.emscripten:focus-visible { outline: 1px solid #777; outline-offset: -1px; }
+    #output {
+      display: none;
+      flex: 0 0 auto;
+      width: 100%;
+      max-height: 28vh;
+      margin: 0;
+      padding: 8px;
+      overflow: auto;
+      color: #eee;
+      background: #111;
+      border: 0;
+      border-top: 1px solid #444;
+      font: 12px/1.4 ui-monospace, monospace;
+      white-space: pre-wrap;
+    }
+    #output.visible { display: block; }
+    @media (max-width: 640px) {
+      #topbar { gap: 7px; min-height: 38px; padding: 5px 8px; font-size: 11px; }
+      #controls { gap: 6px; }
+      #resize-label { display: none; }
+      #controls button { min-height: 26px; padding: 2px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div id="brand">Mizzurna Falls</div>
+      <div id="status" role="status" aria-live="polite">Preparing game…</div>
+      <div id="controls">
+        <label id="resize-label"><input type="checkbox" id="resize"> Resize</label>
+        <button id="fullscreen" type="button">Fullscreen</button>
+      </div>
+    </header>
+    <div id="progress-wrap"><progress id="progress" max="100" value="0"></progress></div>
+    <main id="screen">
+      <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="0" aria-label="Mizzurna Falls game screen"></canvas>
+    </main>
+    <textarea id="output" aria-label="Game diagnostic output" readonly></textarea>
+  </div>
+  <script>
+    const statusElement = document.getElementById("status");
+    const progressElement = document.getElementById("progress");
+    const canvasElement = document.getElementById("canvas");
+    const outputElement = document.getElementById("output");
+    const resizeElement = document.getElementById("resize");
+    canvasElement.addEventListener("pointerdown", () => canvasElement.focus());
+    canvasElement.addEventListener("webglcontextlost", event => {
+      event.preventDefault();
+      showError("WebGL context lost. Reload the page to try again.");
+    }, false);
+
+    function showError(message) {
+      statusElement.textContent = message;
+      outputElement.classList.add("visible");
+    }
+
+    function setStatus(message) {
+      const match = message.match(/([^(]+)\((\d+(?:\.\d+)?)\/(\d+)\)/);
+      if (match) {
+        statusElement.textContent = match[1].trim();
+        progressElement.max = Number(match[3]);
+        progressElement.value = Number(match[2]);
+      } else {
+        statusElement.textContent = message || "Ready";
+        progressElement.value = message ? 0 : 100;
+      }
+    }
+
+    var Module = {
+      print(...args) {
+        const line = args.join(" ");
+        console.log(line);
+        outputElement.value += line + "\n";
+        outputElement.scrollTop = outputElement.scrollHeight;
+      },
+      canvas: canvasElement,
+      setStatus,
+      onRuntimeInitialized() {
+        /* The browser data archive is a read-only LZ4 filesystem. Keep its manifest
+           read-only too: override only this file's read stream with a filtered copy,
+           so C's fopen/fgets sees a normal manifest without unavailable movie entries. */
+        try {
+          const fs = globalThis.FS;
+          if (!fs || typeof fs.lookupPath !== "function" || typeof fs.readFile !== "function") {
+            throw new Error("Emscripten filesystem is unavailable");
+          }
+
+          const manifestPath = "/library/manifest.txt";
+          const node = fs.lookupPath(manifestPath).node;
+          const original = fs.readFile(manifestPath, { encoding: "utf8" });
+          const lines = original.split(/\r?\n/);
+          const filtered = lines.filter(line => !/^file [0-9]+ movies\//.test(line));
+          const omitted = lines.length - filtered.length;
+
+          if (omitted > 0) {
+            const bytes = new TextEncoder().encode(filtered.join("\n"));
+            node.size = bytes.length;
+            node.stream_ops = {
+              ...node.stream_ops,
+              read(stream, buffer, offset, length, position) {
+                if (position >= bytes.length) return 0;
+                const count = Math.min(length, bytes.length - position);
+                buffer.set(bytes.subarray(position, position + count), offset);
+                return count;
+              }
+            };
+          }
+
+          console.info(`OpenMizzurna: filtered ${omitted} movie entries from the read-only browser manifest.`);
+        } catch (error) {
+          console.error("OpenMizzurna: failed to prepare the bundled library manifest.", error);
+          showError("Bundled game data error — open the browser console for details.");
+          throw error;
+        }
+      },
+      totalDependencies: 0,
+      monitorRunDependencies(left) {
+        this.totalDependencies = Math.max(this.totalDependencies, left);
+        setStatus(left ? "Preparing game assets…" : "Starting game…");
+      }
+    };
+
+    document.getElementById("fullscreen").addEventListener("click", () => {
+      if (Module.requestFullscreen) {
+        Module.requestFullscreen(false, resizeElement.checked);
+      }
+    });
+
+    window.addEventListener("error", event => {
+      console.error(event.error || event.message);
+      showError("Game error — open the browser console for details.");
+    });
+    window.addEventListener("unhandledrejection", event => {
+      console.error(event.reason);
+      showError("Game startup error — open the browser console for details.");
+    });
+  </script>
+  <script async src="./openmizzurna.js?v=6dbfd33c35dd"></script>
+</body>
+</html>
