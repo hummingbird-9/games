@@ -156,7 +156,7 @@ jobs:
           push = subprocess.run(
               ["git", "-c", f"http.extraheader=AUTHORIZATION: basic {auth}",
                "push", "--porcelain", "--verbose", "origin",
-               "refs/heads/main:refs/heads/main"],
+               f"{commit_sha}:refs/heads/main"],
               text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
           )
           print("git push exit code:", push.returncode)
