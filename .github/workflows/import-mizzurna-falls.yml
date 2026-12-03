@@ -168,7 +168,7 @@ jobs:
           message = (
               "Add Mizzurna Falls browser port\n\n"
               f"Source: hummingbird-9/OpenMizzurna-Web@{source_sha}\n"
-              f"Files: {len(missing)}; bytes: {total_bytes}\n"
+              f"Files: {len(entries)}; bytes: {total_bytes}\n"
           )
           commit_sha = subprocess.check_output(
               ["git", "commit-tree", tree_sha, "-p", parent], input=message, text=True
