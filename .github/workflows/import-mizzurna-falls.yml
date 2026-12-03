@@ -138,10 +138,26 @@ jobs:
 
           total_bytes = sum(entry["size"] for entry in missing)
           print(f"Importing {len(missing)} files ({total_bytes / 1024**2:.1f} MiB) from OpenMizzurna@{source_sha}.")
-          git(["read-tree", parent])
+          git(["read-tree", "--reset", parent])
+          index_after_read = subprocess.check_output(["git", "ls-files", "--stage"], text=True)
+          print("Index entries after loading parent tree:", len(index_after_read.splitlines()))
           for entry in missing:
               git(["update-index", "--add", "--cacheinfo", f'{entry["mode"]},{entry["sha"]},{entry["path"]}'])
+          index_after_add = subprocess.check_output(["git", "ls-files", "--stage"], text=True)
+          print("Index entries after adding Mizzurna:", len(index_after_add.splitlines()))
           tree_sha = subprocess.check_output(["git", "write-tree"], text=True).strip()
+          preserved = subprocess.check_output([
+              "git", "ls-tree", "-r", "--name-only", tree_sha, "--",
+              ".cdn/cover-manifest.json", "Undertale/index.html",
+              "Mizzurna Falls/index.html", "Mizzurna Falls/openmizzurna.wasm"
+          ], text=True).splitlines()
+          print("Required paths in new tree:", preserved)
+          required_paths = {
+              ".cdn/cover-manifest.json", "Undertale/index.html",
+              "Mizzurna Falls/index.html", "Mizzurna Falls/openmizzurna.wasm"
+          }
+          if tree_sha == "4b825dc642cb6eb9a060e54bf8d69288fbee4904" or not required_paths.issubset(set(preserved)):
+              raise SystemExit("STOP: generated Git tree is missing existing repo files or Mizzurna payload.")
           message = (
               "Add Mizzurna Falls browser port\n\n"
               f"Source: hummingbird-9/OpenMizzurna-Web@{source_sha}\n"
