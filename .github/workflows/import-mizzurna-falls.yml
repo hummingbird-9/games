@@ -159,6 +159,7 @@ jobs:
               "path": "Mizzurna Falls"
           }]
           tree_sha = make_tree(new_root_entries)
+          total_bytes = sum(entry["size"] for entry in entries)
           expected_root_names = root_names | {"Mizzurna Falls"}
           if tree_sha == parent_tree_sha or len(expected_root_names) != len(root_entries) + 1:
               raise SystemExit("STOP: generated repository root did not add exactly one game folder.")
