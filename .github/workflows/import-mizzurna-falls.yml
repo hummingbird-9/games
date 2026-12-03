@@ -131,7 +131,7 @@ jobs:
 
           def tree_input(items):
               return "".join(
-                  f'{entry["mode"]} {entry["type"]} {entry["sha"]}\\t{entry["path"]}\\n'
+                  f'{entry["mode"]} {entry["type"]} {entry["sha"]}\t{entry["path"]}\n'
                   for entry in sorted(items, key=lambda item: item["path"])
               )
 
