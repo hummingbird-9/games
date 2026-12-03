@@ -1,0 +1,87 @@
+{
+  "archive": "morrowind-data.zip",
+  "sizeBytes": 1878938338,
+  "partCount": 20,
+  "parts": [
+    {
+      "file": "morrowind-data.zip.part000",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part001",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part002",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part003",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part004",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part005",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part006",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part007",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part008",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part009",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part010",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part011",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part012",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part013",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part014",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part015",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part016",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part017",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part018",
+      "sizeBytes": 94371840
+    },
+    {
+      "file": "morrowind-data.zip.part019",
+      "sizeBytes": 85873378
+    }
+  ]
+}
