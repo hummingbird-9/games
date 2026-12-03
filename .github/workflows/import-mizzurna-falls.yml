@@ -1,0 +1,159 @@
+name: Import Mizzurna Falls
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/import-mizzurna-falls.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Import the tested browser build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+
+          WORK="${RUNNER_TEMP}/mizzurna-import"
+          mkdir -p "$WORK"
+          cd "$WORK"
+          git init -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git remote add origin "https://github.com/${REPO}.git"
+          git -c http.extraheader="$AUTH_HEADER" fetch --depth=1 --filter=blob:none origin main
+          git update-ref refs/heads/main FETCH_HEAD
+          git update-ref refs/remotes/origin/main FETCH_HEAD
+
+          git remote add source https://github.com/hummingbird-9/OpenMizzurna-Web.git
+          git fetch --depth=1 --no-tags source main
+          SOURCE_SHA="$(git rev-parse FETCH_HEAD)"
+          echo "Source revision: $SOURCE_SHA"
+
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          DEST_PREFIX = "Mizzurna Falls/"
+          DESCRIPTION = (
+              "explore a snowbound Colorado town as Matthew, searching for a missing friend "
+              "and uncovering the secrets beneath its quiet streets\n"
+          ).encode("utf-8")
+          README = (
+              "# Mizzurna Falls\n\n"
+              "A browser-playable WebAssembly port of *Mizzurna Falls* using the OpenMizzurna project.\n\n"
+              "## Play\n\n"
+              "Open `index.html`. The first launch downloads roughly 372 MiB of game data across twelve "
+              "split `.data` files. Keep all twelve files beside `index.html`; the loader fetches them "
+              "automatically.\n\n"
+              "## Controls\n\n"
+              "Click the game screen to focus it. Move with the arrow keys or WASD. **C** confirms, "
+              "talks and interacts; **X** runs or cancels; **Z** and **V** are the other face buttons; "
+              "**Q/E** are L1/R1; **1/3** are L2/R2; **Enter** pauses; **Tab** selects. Use the "
+              "Fullscreen control at the top of the page when needed.\n\n"
+              "## Project and credits\n\n"
+              "Browser port and engine: [OpenMizzurna](https://github.com/ArnautDaniel/OpenMizzurna) "
+              "and [the web build](https://github.com/hummingbird-9/OpenMizzurna-Web). The engine "
+              "source is GPL-3.0; see the upstream repository for its license and third-party notices.\n\n"
+              "Mizzurna Falls and its original audiovisual content remain the property of their respective "
+              "rights holders. This is an unofficial browser port.\n"
+          ).encode("utf-8")
+
+          def git(args, *, data=None, capture=False):
+              return subprocess.run(
+                  ["git", *args], input=data, check=True,
+                  stdout=subprocess.PIPE if capture else None,
+                  stderr=subprocess.PIPE if capture else None,
+              ).stdout if capture else None
+
+          source_sha = subprocess.check_output(["git", "rev-parse", "FETCH_HEAD"], text=True).strip()
+          parent = subprocess.check_output(["git", "rev-parse", "refs/heads/main"], text=True).strip()
+          raw = subprocess.check_output(["git", "ls-tree", "-r", "-l", "-z", "FETCH_HEAD", "--", "web"])
+          entries = []
+          for record in raw.split(b"\0"):
+              if not record:
+                  continue
+              meta, raw_path = record.split(b"\t", 1)
+              mode, obj_type, sha, size_text = meta.decode("ascii").split()
+              if obj_type != "blob":
+                  continue
+              source_path = raw_path.decode("utf-8")
+              name = source_path.rsplit("/", 1)[-1]
+              if name in {"index.html", "openmizzurna.js", "openmizzurna.wasm"} or re.fullmatch(r"openmizzurna(?:_[0-9]+)?\.data", name):
+                  entries.append({"mode": mode, "sha": sha, "size": int(size_text), "name": name})
+
+          expected = {"index.html", "openmizzurna.js", "openmizzurna.wasm", "openmizzurna.data"}
+          expected.update(f"openmizzurna_{i}.data" for i in range(1, 12))
+          found = {entry["name"] for entry in entries}
+          if found != expected:
+              raise SystemExit(f"STOP: expected 15 browser files; missing={sorted(expected-found)}, extra={sorted(found-expected)}")
+          entries.sort(key=lambda item: item["name"])
+          for entry in entries:
+              entry["path"] = DEST_PREFIX + entry["name"]
+
+          current_tree = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--full-tree", parent, "--", DEST_PREFIX])
+          existing = {}
+          for record in current_tree.split(b"\0"):
+              if not record:
+                  continue
+              meta, raw_path = record.split(b"\t", 1)
+              _mode, obj_type, sha = meta.decode("ascii").split()
+              if obj_type == "blob":
+                  existing[raw_path.decode("utf-8")] = sha
+
+          extra_files = {
+              DEST_PREFIX + "description.txt": DESCRIPTION,
+              DEST_PREFIX + "README.md": README,
+          }
+          for path, data in extra_files.items():
+              sha = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], input=data).decode().strip()
+              entries.append({"mode": "100644", "sha": sha, "size": len(data), "path": path, "generated": True})
+
+          missing = []
+          for entry in entries:
+              old_sha = existing.get(entry["path"])
+              if old_sha is None:
+                  missing.append(entry)
+              elif old_sha != entry["sha"]:
+                  raise SystemExit("STOP: existing Mizzurna Falls file differs; refusing to overwrite " + entry["path"])
+
+          if not missing:
+              print("Mizzurna Falls is already complete; nothing to import.")
+              sys.exit(0)
+
+          total_bytes = sum(entry["size"] for entry in missing)
+          print(f"Importing {len(missing)} files ({total_bytes / 1024**2:.1f} MiB) from OpenMizzurna@{source_sha}.")
+          git(["read-tree", parent])
+          for entry in missing:
+              git(["update-index", "--add", "--cacheinfo", f'{entry["mode"]},{entry["sha"]},{entry["path"]}'])
+          tree_sha = subprocess.check_output(["git", "write-tree"], text=True).strip()
+          message = (
+              "Add Mizzurna Falls browser port\n\n"
+              f"Source: hummingbird-9/OpenMizzurna-Web@{source_sha}\n"
+              f"Files: {len(missing)}; bytes: {total_bytes}\n"
+          )
+          commit_sha = subprocess.check_output(
+              ["git", "commit-tree", tree_sha, "-p", parent], input=message, text=True
+          ).strip()
+          git(["update-ref", "refs/heads/main", commit_sha, parent])
+          import base64
+          auth = base64.b64encode(("x-access-token:" + os.environ["GH_TOKEN"]).encode()).decode()
+          git(["-c", f"http.extraheader=AUTHORIZATION: basic {auth}", "push", "--porcelain", "origin", "refs/heads/main:refs/heads/main"])
+          print("Import complete:", commit_sha)
+          print("Game folder: https://github.com/hummingbird-9/games/tree/main/Mizzurna%20Falls")
+          PY
