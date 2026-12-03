@@ -45,6 +45,7 @@ jobs:
 
           python3 - <<'PY'
           import os
+          import json
           import re
           import subprocess
           import sys
@@ -106,58 +107,64 @@ jobs:
           for entry in entries:
               entry["path"] = DEST_PREFIX + entry["name"]
 
-          current_tree = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--full-tree", parent, "--", DEST_PREFIX])
-          existing = {}
-          for record in current_tree.split(b"\0"):
-              if not record:
-                  continue
-              meta, raw_path = record.split(b"\t", 1)
-              _mode, obj_type, sha = meta.decode("ascii").split()
-              if obj_type == "blob":
-                  existing[raw_path.decode("utf-8")] = sha
+          parent_tree_sha = subprocess.check_output(
+              ["git", "show", "-s", "--format=%T", parent], text=True
+          ).strip()
+          api_url = f"https://api.github.com/repos/{os.environ['REPO']}/git/trees/{parent_tree_sha}"
+          api_json = subprocess.check_output([
+              "curl", "--fail", "--silent", "--show-error", "--location",
+              "-H", "Accept: application/vnd.github+json",
+              "-H", "X-GitHub-Api-Version: 2022-11-28",
+              "-H", "Authorization: Bearer " + os.environ["GH_TOKEN"],
+              api_url
+          ], text=True)
+          root_tree = json.loads(api_json)
+          if root_tree.get("sha") != parent_tree_sha or root_tree.get("truncated"):
+              raise SystemExit("STOP: could not read the complete existing repository root tree.")
 
-          extra_files = {
-              DEST_PREFIX + "description.txt": DESCRIPTION,
-              DEST_PREFIX + "README.md": README,
-          }
-          for path, data in extra_files.items():
-              sha = subprocess.check_output(["git", "hash-object", "-w", "--stdin"], input=data).decode().strip()
-              entries.append({"mode": "100644", "sha": sha, "size": len(data), "path": path, "generated": True})
+          root_entries = root_tree["tree"]
+          root_names = {entry["path"] for entry in root_entries}
+          if ".cdn" not in root_names or "Undertale" not in root_names:
+              raise SystemExit("STOP: existing game repository root did not contain expected folders.")
+          if "Mizzurna Falls" in root_names:
+              raise SystemExit("STOP: Mizzurna Falls already exists in the repository root; refusing to overwrite.")
 
-          missing = []
-          for entry in entries:
-              old_sha = existing.get(entry["path"])
-              if old_sha is None:
-                  missing.append(entry)
-              elif old_sha != entry["sha"]:
-                  raise SystemExit("STOP: existing Mizzurna Falls file differs; refusing to overwrite " + entry["path"])
+          def tree_input(items):
+              return "".join(
+                  f'{entry["mode"]} {entry["type"]} {entry["sha"]}\\t{entry["path"]}\\n'
+                  for entry in sorted(items, key=lambda item: item["path"])
+              )
 
-          if not missing:
-              print("Mizzurna Falls is already complete; nothing to import.")
-              sys.exit(0)
+          def make_tree(items):
+              return subprocess.check_output(
+                  ["git", "mktree", "--missing"],
+                  input=tree_input(items), text=True
+              ).strip()
 
-          total_bytes = sum(entry["size"] for entry in missing)
-          print(f"Importing {len(missing)} files ({total_bytes / 1024**2:.1f} MiB) from OpenMizzurna@{source_sha}.")
-          git(["read-tree", "--reset", parent])
-          index_after_read = subprocess.check_output(["git", "ls-files", "--stage"], text=True)
-          print("Index entries after loading parent tree:", len(index_after_read.splitlines()))
-          for entry in missing:
-              git(["update-index", "--add", "--cacheinfo", f'{entry["mode"]},{entry["sha"]},{entry["path"]}'])
-          index_after_add = subprocess.check_output(["git", "ls-files", "--stage"], text=True)
-          print("Index entries after adding Mizzurna:", len(index_after_add.splitlines()))
-          tree_sha = subprocess.check_output(["git", "write-tree"], text=True).strip()
-          preserved = subprocess.check_output([
-              "git", "ls-tree", "-r", "--name-only", tree_sha, "--",
-              ".cdn/cover-manifest.json", "Undertale/index.html",
-              "Mizzurna Falls/index.html", "Mizzurna Falls/openmizzurna.wasm"
-          ], text=True).splitlines()
-          print("Required paths in new tree:", preserved)
-          required_paths = {
-              ".cdn/cover-manifest.json", "Undertale/index.html",
-              "Mizzurna Falls/index.html", "Mizzurna Falls/openmizzurna.wasm"
-          }
-          if tree_sha == "4b825dc642cb6eb9a060e54bf8d69288fbee4904" or not required_paths.issubset(set(preserved)):
-              raise SystemExit("STOP: generated Git tree is missing existing repo files or Mizzurna payload.")
+          reproduced_parent_tree = make_tree(root_entries)
+          if reproduced_parent_tree != parent_tree_sha:
+              raise SystemExit(
+                  "STOP: reconstructed repository root does not match main; "
+                  f"expected {parent_tree_sha}, got {reproduced_parent_tree}"
+              )
+
+          game_tree_entries = [
+              {"mode": entry["mode"], "type": "blob", "sha": entry["sha"],
+               "path": entry["name"]}
+              for entry in entries
+          ]
+          game_tree_sha = make_tree(game_tree_entries)
+          new_root_entries = list(root_entries) + [{
+              "mode": "040000", "type": "tree", "sha": game_tree_sha,
+              "path": "Mizzurna Falls"
+          }]
+          tree_sha = make_tree(new_root_entries)
+          expected_root_names = root_names | {"Mizzurna Falls"}
+          if tree_sha == parent_tree_sha or len(expected_root_names) != len(root_entries) + 1:
+              raise SystemExit("STOP: generated repository root did not add exactly one game folder.")
+          print("Verified original root tree:", parent_tree_sha)
+          print("New Mizzurna folder tree:", game_tree_sha)
+          print("New repository root tree:", tree_sha)
           message = (
               "Add Mizzurna Falls browser port\n\n"
               f"Source: hummingbird-9/OpenMizzurna-Web@{source_sha}\n"
