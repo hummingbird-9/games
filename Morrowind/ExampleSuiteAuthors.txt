@@ -1,0 +1,13 @@
+1. Land.esp CC-BY-SA-3.0 DestinedToDie (Veiko Karindi)
+2. anim_base.nif, anim_base.1st.nif, skincharacter.nif, skincharacter.1st.nif CC-BY-SA-3.0 DestinedToDie (Veiko Karindi) https://bugs.openmw.org/issues/3186
+3. _land_default.dds CC-BY-3.0 DestinedToDie (Veiko Karindi)
+4. WhiteFortDoorFort.nif, WhitefortDoorway.nif, WhiteFortEntrance.nif, WhitefortGate.nif, WhiteFortMain.nif, WhiteFortStairs.nif, WhiteFortTower.nif, WhiteFortWall.nif, WhitefortWindow.nif, Whitefortarch.dds, whitefortarch_n.dds, whitefortbrick.dds, Whitefortbrick_n.dds, Whitefortdoor.dds, whitefortgate.dds, whitefortgate_n.dds, whitefortstone.dds, whitefortstone_n.dds, whitefortwindow.dds CC-BY-3.0 DestinedToDie (Veiko Karindi) http://opengameart.org/content/whitefort-castle-set
+5. UFO.dds, UFO.nif CC-BY-3.0 DestinedToDie (Veiko Karindi) https://bugs.openmw.org/issues/3820
+6. WhiteFortDoorChurch.nif, WhiteFortDoorPeasant.nif, WhiteFortHouseChurch.nif, WhiteFortHousePeasant.nif, WhiteFortHouseTavern.nif, black.dds, WhiteFortHay.dds, WhiteFortHay_n.dds, WhiteFortPlank.dds, WhiteFortPlank_n.dds, WhiteFortWood.dds CC-BY-3.0 DestinedToDie (Veiko Karindi) https://bugs.openmw.org/issues/3824
+7. 816_sonata_no_14_in_c_sharp_minor_moonlight_op_27_no_2_-_i_adagio_sostenuto-dd4e011a-a758-4550-9039-078cb2036778 CC BY 3.0 Paul Pitman https://musopen.org/music/816/ludwig-van-beethoven/piano-sonata-no-14-in-cm-moonlight-op-27-no-2/
+8. 2491_gnossienne-34f7163f-6215-4eb3-88bb-7ad19b2e7787 Public Domain Edward Rosser https://musopen.org/music/2491/erik-satie/gnossiennes-no-1/
+9. Night%20on%20Bald%20Mountain Public Domain Skidmore College Orchestra https://musopen.org/music/178/modest-mussorgsky/night-on-bald-mountain
+10. 1134_imslp110209-pmlp02344-chopin_prelude_opus_28_n4-e7721b55-4774-4955-8531-92885f36cba1 CC BY 3.0 Ican Ilic https://musopen.org/music/1134/frederic-chopin/preludes-op-28/
+11. 1134_imslp110290-pmlp02344-09_chopin-_prelude_no_2_in_a_minor-2aaf5f13-40bb-4ffb-90c5-8d9c7456ea9f CC BY 3.0 Ican Ilic https://musopen.org/music/1134/frederic-chopin/preludes-op-28/
+12. 2690_etude-op-10-no-6-lament-57d198dd-33c6-44f7-9989-d2d857f68fc9.mp3 Public Domain Edward Neeman https://musopen.org/music/2690/frederic-chopin/etudes-op-10/
+13. Deadwoodtreefull1.nif, Deadwoodtreefull2.nif, Deadwoodtreefull3.nif, Deadwoodtreefull4.nif, Deadwoodtreefull5.nif, DeadwoodtreeAngel.nif, DeadwoodtreeTwister.nif, deadwoodbark.dds CC-BY-3.0 DestinedToDie (Veiko Karindi) https://bugs.openmw.org/issues/3860
