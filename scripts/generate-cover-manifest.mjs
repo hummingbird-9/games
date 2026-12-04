@@ -6,7 +6,8 @@ const ignoredDirectories = new Set([
   '.cdn',
   'repair-reports',
   'scripts',
-  'third-party-licenses'
+  'third-party-licenses',
+  'PolyTrack  0.6.3 Ranked'
 ]);
 const extensionPriority = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp'];
 const coverPattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp)$/i;

@@ -37,7 +37,8 @@ jobs:
               '.cdn',
               'repair-reports',
               'scripts',
-              'third-party-licenses'
+              'third-party-licenses',
+              'PolyTrack  0.6.3 Ranked'
             ]);
             const priorities = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp'];
             const pattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp)$/i;
