@@ -1,0 +1,1 @@
+block-placement puzzle built around clearing complete rows and columns
