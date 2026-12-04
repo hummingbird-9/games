@@ -56,16 +56,28 @@ def download_runtime(work: Path) -> Path:
 
 
 def find_web_root(extracted: Path) -> tuple[Path, str]:
+    indexes = sorted(extracted.rglob("index.html"))
+    streamers = sorted(extracted.rglob("streamfs.js"))
+    print("Bundle index.html paths:", [p.relative_to(extracted).as_posix() for p in indexes[:30]])
+    print("Bundle streamfs.js paths:", [p.relative_to(extracted).as_posix() for p in streamers[:30]])
+
     candidates = [
-        path.parent for path in extracted.rglob("index.html")
+        path.parent for path in indexes
         if (path.parent / "streamfs.js").is_file()
     ]
     if not candidates:
-        stop("the pinned release did not contain index.html and streamfs.js together.")
+        # The release may place the streamer at a different relative path. Use
+        # the HTML's own script reference to identify the actual local entry.
+        for path in indexes:
+            page = path.read_text(encoding="utf-8", errors="replace")
+            refs = re.findall(r'<script[^>]+src=["\\']([^"\\']*streamfs\\.js)["\\']', page, re.I)
+            print("Streamer references in", path.relative_to(extracted).as_posix(), ":", refs[:10])
+
+        stop("no bundle directory contains index.html and streamfs.js together; see the paths above.")
     candidates.sort(key=lambda p: (len(p.parts), str(p)))
     root = candidates[0]
     page = (root / "index.html").read_text(encoding="utf-8", errors="replace")
-    match = re.search(r'__ENGINE_VERSION\s*=\s*["\']([^"\']+)["\']', page)
+    match = re.search(r'__ENGINE_VERSION\\s*=\\s*["\\']([^"\\']+)["\\']', page)
     version = match.group(1) if match else ""
     engine_dirs = []
     if version and not version.startswith("_"):
@@ -82,7 +94,6 @@ def find_web_root(extracted: Path) -> tuple[Path, str]:
     if "mwdata-manifest.json" not in page:
         stop("release page does not include the hosted-data manifest loader.")
     return root, version or RELEASE
-
 
 def assemble_data_archive(game_dir: Path, work: Path) -> Path:
     source_manifest = game_dir / "game-data" / "manifest.json"
