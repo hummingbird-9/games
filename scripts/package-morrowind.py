@@ -385,7 +385,6 @@ def main() -> None:
 
     for required in (
         "index.html",
-        "streamfs.js",
         "mwdata-manifest.json",
         "large-files.json",
         "mwdata/Morrowind.esm",
@@ -393,10 +392,10 @@ def main() -> None:
     ):
         if not (game_dir / required).is_file():
             stop("required output is missing: " + required)
-    if not any(p.is_file() and p.name == "openmw.js" for p in game_dir.rglob("openmw.js")):
-        stop("browser engine loader is missing.")
-    if not any(p.is_file() and p.name == "openmw.wasm" for p in game_dir.rglob("openmw.wasm")):
-        stop("WebAssembly binary is missing.")
+    engine_dir = game_dir / "e" / engine_version
+    for required in ("streamfs.js", "openmw.js", "openmw.wasm", "openmw.data"):
+        if not (engine_dir / required).is_file():
+            stop("versioned engine file is missing: " + str(engine_dir / required))
     print(f"Prepared {len(data_manifest):,} Morrowind data entries.")
 
     final_commit = publish_new_files(game_dir, parent, auth_header)
