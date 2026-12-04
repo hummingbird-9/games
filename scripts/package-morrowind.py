@@ -207,7 +207,7 @@ def split_large_files(game_dir: Path) -> dict[str, dict[str, object]]:
                 with part_path.open("wb") as output:
                     output.write(block)
                 parts.append({
-                    "path": "Morrowind/" + part_path.relative_to(game_dir.parent).as_posix(),
+                    "path": "Morrowind/" + part_path.relative_to(game_dir).as_posix(),
                     "size": len(block),
                 })
                 index += 1
