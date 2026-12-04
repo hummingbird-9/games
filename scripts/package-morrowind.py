@@ -96,94 +96,6 @@ def find_web_root(extracted: Path) -> tuple[Path, str]:
         repr([p.relative_to(extracted).as_posix() for p in engines[:30]])
     )
 
-def assemble_data_archive(game_dir: Path, work: Path) -> Path:
-    source_manifest = game_dir / "game-data" / "manifest.json"
-    if not source_manifest.is_file():
-        stop("Morrowind/game-data/manifest.json is missing.")
-    manifest = json.loads(source_manifest.read_text(encoding="utf-8"))
-    parts = manifest.get("parts", [])
-    if len(parts) != int(manifest.get("partCount", -1)):
-        stop("source archive partCount does not match parts array.")
-    archive_path = work / "morrowind-data.zip"
-    total = 0
-    with archive_path.open("wb") as combined:
-        for part in parts:
-            name = part["file"]
-            source_path = game_dir / "game-data" / name
-            if not source_path.is_file():
-                stop("missing game-data archive part: " + name)
-            actual = source_path.stat().st_size
-            expected = int(part["sizeBytes"])
-            if actual != expected:
-                stop(f"wrong size for {name}: expected {expected}, got {actual}")
-            with source_path.open("rb") as source:
-                shutil.copyfileobj(source, combined, 8 * 1024 * 1024)
-            total += actual
-    if total != int(manifest["sizeBytes"]) or archive_path.stat().st_size != total:
-        stop("assembled data archive size does not match its manifest.")
-    print(f"Verified and assembled {len(parts)} archive parts ({total:,} bytes).")
-    return archive_path
-
-
-def extract_data_archive(archive_path: Path, game_dir: Path) -> list[dict[str, int | str]]:
-    data_dir = game_dir / "mwdata"
-    if data_dir.exists():
-        shutil.rmtree(data_dir)
-    data_dir.mkdir(parents=True, exist_ok=True)
-
-    with zipfile.ZipFile(archive_path, "r") as archive:
-        esm_entries = [
-            info for info in archive.infolist()
-            if not info.is_dir()
-            and PurePosixPath(info.filename.replace("\\", "/")).name.lower() == "morrowind.esm"
-        ]
-        if not esm_entries:
-            stop("the supplied data archive does not contain Morrowind.esm.")
-        esm_entries.sort(key=lambda info: len(PurePosixPath(info.filename.replace("\\", "/")).parts))
-        prefix = posixpath.dirname(esm_entries[0].filename.replace("\\", "/")).strip("/")
-        prefix = prefix + "/" if prefix else ""
-
-        extracted = 0
-        for info in archive.infolist():
-            normalized = info.filename.replace("\\", "/")
-            if info.is_dir() or (prefix and not normalized.startswith(prefix)):
-                continue
-            relative = normalized[len(prefix):] if prefix else normalized
-            rel = PurePosixPath(relative)
-            if not rel.parts or any(part in ("", ".", "..") for part in rel.parts):
-                continue
-            if rel.parts[0] == "__MACOSX" or rel.name.startswith("._"):
-                continue
-            if rel.name.lower() in (".ds_store", "thumbs.db"):
-                continue
-
-            destination = data_dir.joinpath(*rel.parts)
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            with archive.open(info, "r") as source, destination.open("wb") as output:
-                shutil.copyfileobj(source, output, 8 * 1024 * 1024)
-            extracted += 1
-
-    for required in ("Morrowind.esm", "Morrowind.bsa"):
-        if not (data_dir / required).is_file():
-            stop(f"{required} was not extracted to the Morrowind data root.")
-
-    manifest = []
-    for path in sorted(data_dir.rglob("*")):
-        if path.is_file():
-            manifest.append({
-                "p": path.relative_to(data_dir).as_posix(),
-                "s": path.stat().st_size,
-            })
-    if not manifest:
-        stop("the extracted mwdata directory is empty.")
-    (game_dir / "mwdata-manifest.json").write_text(
-        json.dumps(manifest, separators=(",", ":"), ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    print(f"Extracted {extracted:,} files; mwdata-manifest.json contains {len(manifest):,} entries.")
-    return manifest
-
-
 def split_large_files(game_dir: Path) -> dict[str, dict[str, object]]:
     large: dict[str, dict[str, object]] = {}
     for path in sorted(game_dir.rglob("*")):
@@ -335,9 +247,6 @@ def main() -> None:
     parent, auth_header, work_arg = sys.argv[1:]
     work = Path(work_arg)
     game_dir = Path.cwd() / "Morrowind"
-    if not (game_dir / "game-data" / "manifest.json").is_file():
-        stop("run from the sparse games repository checkout containing Morrowind/game-data.")
-
     runtime_archive = download_runtime(work)
     extracted_runtime = work / "runtime"
     if extracted_runtime.exists():
@@ -349,65 +258,57 @@ def main() -> None:
     web_root, engine_version = find_web_root(extracted_runtime)
     print(f"Using OpenMW-Web {RELEASE} web root: {web_root}")
 
-    archive_path = assemble_data_archive(game_dir, work)
+    # Public package contains only the redistributable browser runtime and free demo.
+    # Do not assemble, extract, or publish the separate retail Morrowind Data Files archive.
     shutil.copytree(web_root, game_dir, dirs_exist_ok=True)
-    data_manifest = extract_data_archive(archive_path, game_dir)
 
-    # Replace the upstream demo host in canonical/social metadata with the
-    # user-owned CDN path. Runtime scripts and game assets are already local.
-    index_path = game_dir / "index.html"
-    page = index_path.read_text(encoding="utf-8")
-    page = page.replace(
-        "https://morrowind.virtastic.app/",
-        "https://cdn.humming6ird-9.workers.dev/Morrowind/"
-    )
-    index_path.write_text(page, encoding="utf-8")
+    for html_path in game_dir.rglob("*.html"):
+        page = html_path.read_text(encoding="utf-8")
+        page = page.replace(
+            "https://morrowind.virtastic.app/",
+            "https://cdn.humming6ird-9.workers.dev/Morrowind/"
+        )
+        html_path.write_text(page, encoding="utf-8")
 
     (game_dir / "description.txt").write_text(
-        "explore vvardenfell, navigate its rival houses, and uncover ancient secrets across a world of magic and intrigue\n",
+        "explore Vvardenfell through a browser-based OpenMW engine\\n",
         encoding="utf-8",
     )
     (game_dir / "README.md").write_text(
-        "# The Elder Scrolls III: Morrowind — browser build\n\n"
-        "This folder contains a self-contained OpenMW-Web browser runtime and the authorized "
-        "Morrowind Data Files used by the local game page.\n\n"
-        f"Engine bundle: OpenMW-Web {RELEASE} (the page and WASM are from the same release).\n\n"
-        "Open index.html through the Hummingbird games CDN. The CDN supplies cross-origin "
-        "isolation headers and reconstructs split large files for Range reads.\n\n"
-        "OpenMW-Web is GPL-3.0-or-later; see the repository license and third-party notices. "
-        "Morrowind game data is included under the distribution authorization held by the repository owner.\n",
+        "# The Elder Scrolls III: Morrowind — browser runtime\\n\\n"
+        "This folder contains the prebuilt OpenMW-Web browser engine, its scripts and assets, "
+        "the redistributable free demo world, and upstream license notices.\\n\\n"
+        f"Engine bundle: OpenMW-Web {RELEASE}.\\n\\n"
+        "Open launcher.html through the Hummingbird games CDN. Choose the free demo, or select "
+        "the Data Files folder from a copy of Morrowind you own. Retail Morrowind Data Files "
+        "are not included in this public runtime package and are never fetched from another website.\\n\\n"
+        "The CDN supplies cross-origin isolation headers and reconstructs split large runtime "
+        "files for HTTP Range reads. OpenMW-Web is GPL-3.0-or-later; retain the included license "
+        "and third-party notices.\\n",
         encoding="utf-8",
     )
 
-    if not (game_dir / "index.html").is_file():
-        stop("runtime web page is missing.")
+    if not (game_dir / "index.html").is_file() or not (game_dir / "launcher.html").is_file():
+        stop("runtime page or launcher is missing.")
     split_large_files(game_dir)
 
     for required in (
         "index.html",
-        "mwdata-manifest.json",
+        "launcher.html",
         "large-files.json",
+        "LICENSE",
+        "THIRD-PARTY-LICENSES.md",
     ):
         if not (game_dir / required).is_file():
             stop("required output is missing: " + required)
 
-    # Large .esm/.bsa files are intentionally removed after being split; validate
-    # their logical entries and rely on the CDN's Range-aware large-files manifest.
-    data_paths = {str(item["p"]).lower() for item in data_manifest}
     large_manifest = json.loads((game_dir / "large-files.json").read_text(encoding="utf-8"))
-    for required in ("Morrowind.esm", "Morrowind.bsa"):
-        if required.lower() not in data_paths:
-            stop("the game-data manifest does not contain " + required)
-        relative = "mwdata/" + required
-        if not (game_dir / relative).is_file() and relative not in large_manifest:
-            stop(required + " is neither stored directly nor represented in large-files.json")
-
     engine_dir = game_dir / "e" / engine_version
     for required in ("streamfs.js", "openmw.js", "openmw.wasm", "openmw.data"):
         relative = "e/" + engine_version + "/" + required
         if not (engine_dir / required).is_file() and relative not in large_manifest:
             stop("versioned engine file is neither stored directly nor represented in large-files.json: " + relative)
-    print(f"Prepared {len(data_manifest):,} Morrowind data entries.")
+    print(f"Prepared {len(large_manifest):,} large runtime assets; no retail game data included.")
 
     final_commit = publish_new_files(game_dir, parent, auth_header)
     print("Morrowind browser package is published at " + final_commit)
