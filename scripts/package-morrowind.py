@@ -379,8 +379,8 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    if not (game_dir / "index.html").is_file() or not (game_dir / "streamfs.js").is_file():
-        stop("runtime web page or streamfs.js is missing.")
+    if not (game_dir / "index.html").is_file():
+        stop("runtime web page is missing.")
     split_large_files(game_dir)
 
     for required in (
