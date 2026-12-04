@@ -70,7 +70,7 @@ def find_web_root(extracted: Path) -> tuple[Path, str]:
         # the HTML's own script reference to identify the actual local entry.
         for path in indexes:
             page = path.read_text(encoding="utf-8", errors="replace")
-            refs = re.findall(r'<script[^>]+src=["\\']([^"\\']*streamfs\\.js)["\\']', page, re.I)
+            refs = re.findall(r"<script[^>]+src=['\"]([^'\"]*streamfs\.js)['\"]", page, re.I)
             print("Streamer references in", path.relative_to(extracted).as_posix(), ":", refs[:10])
 
         stop("no bundle directory contains index.html and streamfs.js together; see the paths above.")
