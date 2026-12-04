@@ -57,43 +57,44 @@ def download_runtime(work: Path) -> Path:
 
 def find_web_root(extracted: Path) -> tuple[Path, str]:
     indexes = sorted(extracted.rglob("index.html"))
-    streamers = sorted(extracted.rglob("streamfs.js"))
+    if not indexes:
+        stop("the pinned release archive contains no index.html.")
     print("Bundle index.html paths:", [p.relative_to(extracted).as_posix() for p in indexes[:30]])
-    print("Bundle streamfs.js paths:", [p.relative_to(extracted).as_posix() for p in streamers[:30]])
 
-    candidates = [
-        path.parent for path in indexes
-        if (path.parent / "streamfs.js").is_file()
-    ]
-    if not candidates:
-        # The release may place the streamer at a different relative path. Use
-        # the HTML's own script reference to identify the actual local entry.
-        for path in indexes:
-            page = path.read_text(encoding="utf-8", errors="replace")
-            refs = re.findall(r"<script[^>]+src=['\"]([^'\"]*streamfs\.js)['\"]", page, re.I)
-            print("Streamer references in", path.relative_to(extracted).as_posix(), ":", refs[:10])
+    for index_path in indexes:
+        root = index_path.parent
+        page = index_path.read_text(encoding="utf-8", errors="replace")
+        match = re.search(r"__ENGINE_VERSION\s*=\s*['\"]([^'\"]+)['\"]", page)
+        version = match.group(1) if match else ""
+        engine_dir = root if not version or version.startswith("_") else root / "e" / version
 
-        stop("no bundle directory contains index.html and streamfs.js together; see the paths above.")
-    candidates.sort(key=lambda p: (len(p.parts), str(p)))
-    root = candidates[0]
-    page = (root / "index.html").read_text(encoding="utf-8", errors="replace")
-    match = re.search(r"__ENGINE_VERSION\s*=\s*['\"]([^'\"]+)['\"]", page)
-    version = match.group(1) if match else ""
-    engine_dirs = []
-    if version and not version.startswith("_"):
-        engine_dirs.append(root / "e" / version)
-    engine_dirs.append(root)
-    if not any(
-        (directory / "openmw.js").is_file()
-        and (directory / "openmw.wasm").is_file()
-        and (directory / "openmw.data").is_file()
-        for directory in engine_dirs
-    ):
-        found = [p.relative_to(root).as_posix() for p in root.rglob("openmw.js")]
-        stop("release bundle lacks a matching openmw.js/.wasm/.data set; candidates: " + repr(found))
-    if "mwdata-manifest.json" not in page:
-        stop("release page does not include the hosted-data manifest loader.")
-    return root, version or RELEASE
+        required = ("streamfs.js", "openmw.js", "openmw.wasm", "openmw.data")
+        missing = [name for name in required if not (engine_dir / name).is_file()]
+        if missing:
+            print(
+                "Runtime candidate", root.relative_to(extracted).as_posix(),
+                "engine dir", engine_dir.relative_to(extracted).as_posix(),
+                "missing", missing
+            )
+            continue
+
+        if "mwdata-manifest.json" not in page:
+            stop("release page does not include the hosted-data manifest loader.")
+        print(
+            "Verified runtime root", root.relative_to(extracted).as_posix(),
+            "engine directory", engine_dir.relative_to(extracted).as_posix()
+        )
+        return root, version or RELEASE
+
+    streamers = sorted(extracted.rglob("streamfs.js"))
+    engines = sorted(extracted.rglob("openmw.js"))
+    stop(
+        "no content-versioned engine directory contains streamfs.js + openmw.js + "
+        "openmw.wasm + openmw.data; streamfs=" +
+        repr([p.relative_to(extracted).as_posix() for p in streamers[:30]]) +
+        "; openmw.js=" +
+        repr([p.relative_to(extracted).as_posix() for p in engines[:30]])
+    )
 
 def assemble_data_archive(game_dir: Path, work: Path) -> Path:
     source_manifest = game_dir / "game-data" / "manifest.json"
@@ -352,8 +353,18 @@ def main() -> None:
     shutil.copytree(web_root, game_dir, dirs_exist_ok=True)
     data_manifest = extract_data_archive(archive_path, game_dir)
 
+    # Replace the upstream demo host in canonical/social metadata with the
+    # user-owned CDN path. Runtime scripts and game assets are already local.
+    index_path = game_dir / "index.html"
+    page = index_path.read_text(encoding="utf-8")
+    page = page.replace(
+        "https://morrowind.virtastic.app/",
+        "https://cdn.humming6ird-9.workers.dev/Morrowind/"
+    )
+    index_path.write_text(page, encoding="utf-8")
+
     (game_dir / "description.txt").write_text(
-        "wander vvardenfell, uncover ancient secrets, and shape your fate through a world of magic and mystery\n",
+        "explore vvardenfell, navigate its rival houses, and uncover ancient secrets across a world of magic and intrigue\n",
         encoding="utf-8",
     )
     (game_dir / "README.md").write_text(
