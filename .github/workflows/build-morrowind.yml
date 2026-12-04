@@ -1,0 +1,54 @@
+name: Build Morrowind browser package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-morrowind.yml"
+      - "scripts/package-morrowind.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-morrowind-browser-package
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Sparse-checkout the Morrowind source data and package builder
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+
+          WORK="${RUNNER_TEMP}/morrowind-package"
+          mkdir -p "$WORK/repo" "$WORK/build"
+          cd "$WORK/repo"
+
+          git init -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git remote add origin "https://github.com/${REPO}.git"
+          git -c http.extraheader="$AUTH_HEADER" fetch --depth=1 --filter=blob:none --no-tags origin main
+          PARENT="$(git rev-parse FETCH_HEAD)"
+          git update-ref refs/heads/main "$PARENT"
+
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/Morrowind/' '/scripts/package-morrowind.py'
+          git read-tree -mu "$PARENT"
+
+          test -s Morrowind/game-data/manifest.json
+          test -s scripts/package-morrowind.py
+          echo "Sparse checkout ready at $PARENT."
+
+          python3 scripts/package-morrowind.py "$PARENT" "$AUTH_HEADER" "$WORK/build"
