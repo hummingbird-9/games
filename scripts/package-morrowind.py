@@ -77,7 +77,7 @@ def find_web_root(extracted: Path) -> tuple[Path, str]:
     candidates.sort(key=lambda p: (len(p.parts), str(p)))
     root = candidates[0]
     page = (root / "index.html").read_text(encoding="utf-8", errors="replace")
-    match = re.search(r'__ENGINE_VERSION\\s*=\\s*["\\']([^"\\']+)["\\']', page)
+    match = re.search(r"__ENGINE_VERSION\s*=\s*['\"]([^'\"]+)['\"]", page)
     version = match.group(1) if match else ""
     engine_dirs = []
     if version and not version.startswith("_"):
