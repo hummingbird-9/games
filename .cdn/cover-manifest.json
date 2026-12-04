@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T23:32:33.758Z",
+  "generatedAt": "2026-12-04T23:51:18.417Z",
   "complete": true,
   "covers": {
     "2048": "cover.png",
@@ -239,7 +239,7 @@
     "Friday Night Funkin vs Tricky": "cover.png",
     "Game 22417": "cover.png",
     "Game 24807": "cover.png",
-    "GTA 3": "cover.jpg",
+    "GTA 3": "cover.webp",
     "Game 24949": "cover.png",
     "Game 24899": "cover.png",
     "Game 26642": "cover.png",
@@ -594,6 +594,8 @@
     "play-chess-against-stockfish-10-online-for-free": "cover.png",
     "pool": "cover.png",
     "unidentified-114": "cover.png",
-    "waflash": "cover.jpg"
+    "waflash": "cover.jpg",
+    "GTA-San-Andreas": "cover.webp",
+    "Undertale": "cover.webp"
   }
 }
