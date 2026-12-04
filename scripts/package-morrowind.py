@@ -404,8 +404,9 @@ def main() -> None:
 
     engine_dir = game_dir / "e" / engine_version
     for required in ("streamfs.js", "openmw.js", "openmw.wasm", "openmw.data"):
-        if not (engine_dir / required).is_file():
-            stop("versioned engine file is missing: " + str(engine_dir / required))
+        relative = "e/" + engine_version + "/" + required
+        if not (engine_dir / required).is_file() and relative not in large_manifest:
+            stop("versioned engine file is neither stored directly nor represented in large-files.json: " + relative)
     print(f"Prepared {len(data_manifest):,} Morrowind data entries.")
 
     final_commit = publish_new_files(game_dir, parent, auth_header)
