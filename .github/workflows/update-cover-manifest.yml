@@ -13,6 +13,7 @@ on:
       - '**/cover.gif'
       - '**/cover.bmp'
       - 'scripts/generate-cover-manifest.mjs'
+      - '.cdn/catalog.json'
       - '.github/workflows/update-cover-manifest.yml'
 
 concurrency:
@@ -85,12 +86,69 @@ jobs:
             });
             await Promise.all(workers);
 
-            const manifest = {
-              version: 1,
-              generatedAt: new Date().toISOString(),
-              complete: true,
-              covers
-            };
+            // External San Andreas and the custom Undertale/GTA covers are served from the CDN.
+            covers['GTA 3'] = 'cover.webp';
+            covers['GTA-San-Andreas'] = 'cover.webp';
+            covers['Undertale'] = 'cover.webp';
+
+            const titleFor = folder => folder
+              .replace(/[-_]+/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim()
+              .replace(/\b([a-z])/g, letter => letter.toUpperCase());
+
+            const catalogGames = folders.map(folder => {
+              const title = titleFor(folder.name);
+              return {
+                folder: folder.name,
+                title,
+                htmlFiles: ['index.html'],
+                coverPath: covers[folder.name] || '',
+                coverManifestKnown: true,
+                searchText: (folder.name + ' ' + title).toLowerCase()
+              };
+            });
+
+            catalogGames.push({
+              folder: 'GTA-San-Andreas',
+              title: 'GTA San Andreas',
+              htmlFiles: ['index.html'],
+              coverPath: 'cover.webp',
+              coverManifestKnown: true,
+              searchText: 'gta san andreas grand theft auto san andreas gta sa'
+            });
+
+            catalogGames.sort((a, b) =>
+              a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' })
+            );
+
+            const generatedAt = new Date().toISOString();
+            const manifest = { version: 1, generatedAt, complete: true, covers };
+            const catalog = { version: 1, generatedAt, complete: true, games: catalogGames };
+
+            async function saveJson(path, value, message) {
+              let sha;
+              try {
+                const current = await github.rest.repos.getContent({ owner, repo, path, ref: branch });
+                if (Array.isArray(current.data)) throw new Error(path + ' unexpectedly points to a directory.');
+                sha = current.data.sha;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+              await github.rest.repos.createOrUpdateFileContents({
+                owner,
+                repo,
+                path,
+                branch,
+                message,
+                content: Buffer.from(JSON.stringify(value, null, 2) + '\n').toString('base64'),
+                ...(sha ? { sha } : {})
+              });
+            }
+
+            await saveJson('.cdn/cover-manifest.json', manifest, 'Update game cover manifest');
+            await saveJson('.cdn/catalog.json', catalog, 'Update CDN game catalog');
+            core.info('Indexed ' + Object.keys(covers).length + ' covers and ' + catalogGames.length + ' games for the CDN.');
             const path = '.cdn/cover-manifest.json';
             let sha;
             try {
