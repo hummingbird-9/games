@@ -64,7 +64,7 @@ def find_web_root(extracted: Path) -> tuple[Path, str]:
     for index_path in indexes:
         root = index_path.parent
         page = index_path.read_text(encoding="utf-8", errors="replace")
-        match = re.search(r"__ENGINE_VERSION\s*=\s*['\"]([^'\"]+)['\"]", page)
+        match = re.search(r"__ENGINE_VER\s*=\s*['\"]([^'\"]+)['\"]", page)
         version = match.group(1) if match else ""
         engine_dir = root if not version or version.startswith("_") else root / "e" / version
 
