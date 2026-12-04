@@ -44,11 +44,12 @@ jobs:
           git update-ref refs/heads/main "$PARENT"
 
           git sparse-checkout init --no-cone
-          git sparse-checkout set --no-cone '/Morrowind/' '/scripts/package-morrowind.py'
+          git sparse-checkout set --no-cone '/Morrowind/' '/scripts/package-morrowind.py' '!/Morrowind/game-data/'
           git read-tree -mu "$PARENT"
 
-          test -s Morrowind/game-data/manifest.json
+          mkdir -p Morrowind
           test -s scripts/package-morrowind.py
-          echo "Sparse checkout ready at $PARENT."
+          test ! -e Morrowind/game-data
+          echo "Sparse checkout ready at $PARENT (retail game-data excluded from deployment)."
 
           python3 scripts/package-morrowind.py "$PARENT" "$AUTH_HEADER" "$WORK/build"
