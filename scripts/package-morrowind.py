@@ -387,11 +387,21 @@ def main() -> None:
         "index.html",
         "mwdata-manifest.json",
         "large-files.json",
-        "mwdata/Morrowind.esm",
-        "mwdata/Morrowind.bsa",
     ):
         if not (game_dir / required).is_file():
             stop("required output is missing: " + required)
+
+    # Large .esm/.bsa files are intentionally removed after being split; validate
+    # their logical entries and rely on the CDN's Range-aware large-files manifest.
+    data_paths = {str(item["p"]).lower() for item in data_manifest}
+    large_manifest = json.loads((game_dir / "large-files.json").read_text(encoding="utf-8"))
+    for required in ("Morrowind.esm", "Morrowind.bsa"):
+        if required.lower() not in data_paths:
+            stop("the game-data manifest does not contain " + required)
+        relative = "mwdata/" + required
+        if not (game_dir / relative).is_file() and relative not in large_manifest:
+            stop(required + " is neither stored directly nor represented in large-files.json")
+
     engine_dir = game_dir / "e" / engine_version
     for required in ("streamfs.js", "openmw.js", "openmw.wasm", "openmw.data"):
         if not (engine_dir / required).is_file():
