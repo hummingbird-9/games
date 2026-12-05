@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T06:54:48.879Z",
+  "generatedAt": "2026-12-05T07:38:10.085Z",
   "complete": true,
   "games": [
     {
@@ -5664,14 +5664,14 @@
       "searchText": "unity webgl player gg kart unity webgl player gg kart"
     },
     {
-      "folder": "Unity Webgl Player I Woke up Next to You Again",
-      "title": "Unity Webgl Player I Woke Up Next To You Again",
+      "folder": "I Woke Up Next to You Again",
+      "title": "I Woke Up Next to You Again",
       "htmlFiles": [
         "index.html"
       ],
       "coverPath": "cover.png",
       "coverManifestKnown": true,
-      "searchText": "unity webgl player i woke up next to you again unity webgl player i woke up next to you again"
+      "searchText": "i woke up next to you again i woke up next to you again"
     },
     {
       "folder": "Unity Webgl Player Rerun",

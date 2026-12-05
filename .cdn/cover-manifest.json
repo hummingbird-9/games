@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T06:54:48.879Z",
+  "generatedAt": "2026-12-05T07:38:10.085Z",
   "complete": true,
   "covers": {
     "2048": "cover.png",
@@ -551,7 +551,6 @@
     "Undertale Last Breath Phase One": "cover.png",
     "Undertale": "cover.webp",
     "Unity Webgl Player Gg Kart": "cover.png",
-    "Unity Webgl Player I Woke up Next to You Again": "cover.png",
     "Unity Webgl Player Rerun": "cover.png",
     "Unity Webgl Player Rolling Sky": "cover.png",
     "Unity Webgl Player Speed Stars": "cover.png",
@@ -598,6 +597,7 @@
     "pool": "cover.png",
     "waflash": "cover.jpg",
     "play-chess-against-stockfish-10-online-for-free": "cover.png",
-    "GTA-San-Andreas": "cover.webp"
+    "GTA-San-Andreas": "cover.webp",
+    "I Woke Up Next to You Again": "cover.png"
   }
 }
