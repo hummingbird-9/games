@@ -86,6 +86,10 @@
       fetch(`chapter${chapter}/index.html`).then(res => res.text()).then(html => {
         gamestarted = true;
         document.documentElement.innerHTML = html;
+        const chapterBase = document.querySelector('base');
+        if (chapterBase && chapter !== 5) {
+          chapterBase.href = new URL(`chapter${chapter}/`, window.location.href).href;
+        }
         document.documentElement.querySelectorAll('script').forEach(oldScript => {
           const newScript = document.createElement('script');
           if (oldScript.src) {
