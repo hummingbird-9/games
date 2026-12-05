@@ -22,7 +22,7 @@ jobs:
       - name: Check out only the game folders and import workflow
         uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
           filter: blob:none
           sparse-checkout: |
             .github
@@ -83,4 +83,16 @@ jobs:
             exit 0
           fi
           git commit -m "Import Yomih and fixed Dreamers Hollow Knight files [skip ci]"
-          git push origin HEAD:main
+
+          # The CDN catalog or cover workflow may commit while this large import runs.
+          # Rebase the imported game files onto the current main before pushing.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main commit (attempt $attempt); refreshing and retrying."
+          done
+          echo "Could not push the imported game files after five attempts."
+          exit 1
