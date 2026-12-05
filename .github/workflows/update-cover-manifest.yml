@@ -1,6 +1,7 @@
 name: Update game cover manifest
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -13,7 +14,6 @@ on:
       - '**/cover.gif'
       - '**/cover.bmp'
       - 'scripts/generate-cover-manifest.mjs'
-      - '.cdn/catalog.json'
       - '.github/workflows/update-cover-manifest.yml'
 
 concurrency:
@@ -109,14 +109,16 @@ jobs:
               };
             });
 
-            catalogGames.push({
-              folder: 'GTA-San-Andreas',
-              title: 'GTA San Andreas',
-              htmlFiles: ['index.html'],
-              coverPath: 'cover.webp',
-              coverManifestKnown: true,
-              searchText: 'gta san andreas grand theft auto san andreas gta sa'
-            });
+            if (!catalogGames.some(game => game.folder === 'GTA-San-Andreas')) {
+              catalogGames.push({
+                folder: 'GTA-San-Andreas',
+                title: 'GTA San Andreas',
+                htmlFiles: ['index.html'],
+                coverPath: 'cover.webp',
+                coverManifestKnown: true,
+                searchText: 'gta san andreas grand theft auto san andreas gta sa'
+              });
+            }
 
             catalogGames.sort((a, b) =>
               a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' })
