@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T07:42:30.977Z",
+  "generatedAt": "2026-12-05T07:48:20.421Z",
   "complete": true,
   "games": [
     {
@@ -5975,13 +5975,13 @@
     },
     {
       "folder": "Yomih",
-      "title": "Yomih",
+      "title": "Your Only Move Is HUSTLE",
       "htmlFiles": [
         "index.html"
       ],
       "coverPath": "cover.webp",
       "coverManifestKnown": true,
-      "searchText": "yomih yomih"
+      "searchText": "yomih your only move is hustle"
     },
     {
       "folder": "Youhou Mother",
