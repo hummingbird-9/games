@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T04:44:31.566Z",
+  "generatedAt": "2026-12-05T06:13:05.387Z",
   "complete": true,
   "games": [
     {
@@ -882,6 +882,16 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "brotato brotato"
+    },
+    {
+      "folder": "brotato Paws and Claws: Abyssal Terrors",
+      "title": "Brotato Paws And Claws: Abyssal Terrors",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "coverPath": "cover.webp",
+      "coverManifestKnown": true,
+      "searchText": "brotato paws and claws: abyssal terrors brotato paws and claws: abyssal terrors"
     },
     {
       "folder": "Buckshot Roulette",
