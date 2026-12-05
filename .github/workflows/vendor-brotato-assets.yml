@@ -1,0 +1,108 @@
+name: Vendor Brotato game assets locally
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/vendor-brotato-assets.yml"
+      - "Brotato/index.html"
+      - "brotato Paws and Claws: Abyssal Terrors/index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vendor-brotato-assets
+  cancel-in-progress: false
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only the two Brotato folders
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows
+            Brotato
+            brotato Paws and Claws: Abyssal Terrors
+          sparse-checkout-cone-mode: true
+
+      - name: Download pinned upstream runtimes and split the large pack
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          BROTATO="Brotato"
+          PAWS="brotato Paws and Claws: Abyssal Terrors"
+          TMP="$RUNNER_TEMP/brotato-upstream"
+          mkdir -p "$BROTATO" "$PAWS" "$TMP"
+
+          MAIN_SHA="37d9eb47c2e3407076a77ba2da54cb3d42f033e9"
+          PAWS_SHA="e5a79c327c6f8fea67f9fd0bc3c0032744498653"
+          MAIN_URL="https://raw.githubusercontent.com/BlueGameMC/BrotatoWeb/$MAIN_SHA"
+          PAWS_URL="https://raw.githubusercontent.com/wasm-rip/brotatodlc-web/$PAWS_SHA"
+
+          download() {
+            local url="$1"
+            local destination="$2"
+            curl --fail --location --silent --show-error \
+              --retry 4 --retry-delay 2 --retry-all-errors \
+              "$url" -o "$destination"
+            test -s "$destination"
+          }
+
+          # Main Brotato: pin every runtime file to the same upstream commit.
+          for file in index.js index.wasm index.audio.worklet.js \
+                      index.apple-touch-icon.png index.icon.png index.png; do
+            download "$MAIN_URL/$file" "$BROTATO/$file"
+          done
+
+          download "$MAIN_URL/index.pck" "$TMP/index.pck"
+          test "$(wc -c < "$TMP/index.pck")" -eq 51086080
+
+          # Cloudflare Pages assets are kept below 25 MiB per file.
+          rm -f "$BROTATO"/index.pck.cfpages-part-*
+          split --bytes=20000000 --numeric-suffixes=0 --suffix-length=4 \
+            "$TMP/index.pck" "$BROTATO/index.pck.cfpages-part-"
+          test "$(cat "$BROTATO"/index.pck.cfpages-part-* | wc -c)" -eq 51086080
+          test "$(find "$BROTATO" -maxdepth 1 -name 'index.pck.cfpages-part-*' | wc -l)" -eq 3
+
+          # Paws and Claws: preserve the upstream numbered parts exactly;
+          # the local loader expects PCK .part01-.part11 and WASM .part1-.part2.
+          for file in index.js index.audio.worklet.js \
+                      index.apple-touch-icon.png index.icon.png index.png; do
+            download "$PAWS_URL/$file" "$PAWS/$file"
+          done
+
+          for i in $(seq -w 1 11); do
+            download "$PAWS_URL/index.pck.part$i" "$PAWS/index.pck.part$i"
+          done
+
+          for i in 1 2; do
+            download "$PAWS_URL/index.wasm.part$i" "$PAWS/index.wasm.part$i"
+          done
+
+          test "$(cat "$PAWS"/index.pck.part* | wc -c)" -eq 205270016
+          test "$(cat "$PAWS"/index.wasm.part* | wc -c)" -eq 26156492
+
+          # Ensure no old external loader or part names are left in the deployed HTML.
+          ! grep -Eiq 'gn-math\.dev|cdn\.jsdelivr\.net|raw\.githubusercontent\.com' \
+            "$BROTATO/index.html" "$PAWS/index.html"
+
+      - name: Commit the local game files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "Brotato" "brotato Paws and Claws: Abyssal Terrors"
+          if git diff --cached --quiet; then
+            echo "All pinned game files are already up to date."
+            exit 0
+          fi
+          git commit -m "Vendor Brotato runtimes locally [skip ci]"
+          git push origin HEAD:main
