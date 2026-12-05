@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T01:23:40.149Z",
+  "generatedAt": "2026-12-05T04:44:31.566Z",
   "complete": true,
   "games": [
     {
@@ -162,6 +162,16 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "abandoned abandoned"
+    },
+    {
+      "folder": "Ace Combat 3",
+      "title": "Ace Combat 3",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "coverPath": "cover.webp",
+      "coverManifestKnown": true,
+      "searchText": "ace combat 3 ace combat 3"
     },
     {
       "folder": "Achievement Unlocked",
