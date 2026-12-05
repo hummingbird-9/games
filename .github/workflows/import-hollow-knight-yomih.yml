@@ -1,0 +1,86 @@
+name: Import local Yomih and fixed Dreamers Hollow Knight files
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/import-hollow-knight-yomih.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-local-hollow-knight-yomih
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only the game folders and import workflow
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            .cdn
+            Hollow Knight
+            Yomih
+          sparse-checkout-cone-mode: true
+
+      - name: Import Yomih from HorizonOfficia
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/HorizonOfficia/yomih.git "$RUNNER_TEMP/yomih-source"
+          mkdir -p "Yomih"
+          cp -a "$RUNNER_TEMP/yomih-source/." "Yomih/"
+          rm -rf "Yomih/.git"
+          sed -i 's|<base href="https://cdn.jsdelivr.net/gh/HorizonOfficia/yomih@latest/">|<base href="./">|g' "Yomih/index.html"
+          grep -Fq '<base href="./">' "Yomih/index.html"
+          test -s "Yomih/index.pck"
+          test -s "Yomih/index.wasm"
+          test -s "Yomih/cover.webp"
+
+      - name: Import the fixed Dreamers build from HorizonOfficia
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "Hollow Knight/cover.png" ]; then
+            cp "Hollow Knight/cover.png" "$RUNNER_TEMP/hollow-knight-cover.png"
+          fi
+          git clone --depth 1 https://github.com/HorizonOfficia/hollow-knight.git "$RUNNER_TEMP/hollow-knight-source"
+          rm -rf "Hollow Knight"
+          mkdir -p "Hollow Knight"
+          cp -a "$RUNNER_TEMP/hollow-knight-source/." "Hollow Knight/"
+          rm -rf "Hollow Knight/.git"
+          if [ -f "$RUNNER_TEMP/hollow-knight-cover.png" ]; then
+            cp "$RUNNER_TEMP/hollow-knight-cover.png" "Hollow Knight/cover.png"
+          fi
+          cp ".github/hollow-knight-index.html" "Hollow Knight/index.html"
+          cp ".github/hollow-knight-index.html" "Hollow Knight/hollow knight.html"
+          cp ".github/hollow-knight-index.html" "Hollow Knight/hk.html"
+          test -s "Hollow Knight/Build/hktruffled.loader.js"
+          test -s "Hollow Knight/Build/hktruffled.data.part45"
+          test -s "Hollow Knight/Build/hktruffled.wasm.part2"
+          for page in "Hollow Knight/index.html" "Hollow Knight/hollow knight.html" "Hollow Knight/hk.html"; do
+            grep -Fq '<base href="./">' "$page"
+            ! grep -Eiq 'cdn.jsdelivr.net|hummingbird-9/hollow-knight-actualfixed-dreamers-and-optimized' "$page"
+          done
+
+      - name: Commit local game files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "Hollow Knight" "Yomih"
+          if git diff --cached --quiet; then
+            echo "The local game files are already current."
+            exit 0
+          fi
+          git commit -m "Import Yomih and fixed Dreamers Hollow Knight files [skip ci]"
+          git push origin HEAD:main

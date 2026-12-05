@@ -1,0 +1,1 @@
+a turn-based fighter where every move is planned before the next clash

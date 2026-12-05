@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T07:38:44.086Z",
+  "generatedAt": "2026-12-05T07:39:09.909Z",
   "complete": true,
   "covers": {
     "2048": "cover.png",
@@ -598,6 +598,7 @@
     "waflash": "cover.jpg",
     "classplay": "cover.avif",
     "pool": "cover.png",
-    "GTA-San-Andreas": "cover.webp"
+    "GTA-San-Andreas": "cover.webp",
+    "Yomih": "cover.webp"
   }
 }

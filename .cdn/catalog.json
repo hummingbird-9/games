@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T07:38:44.086Z",
+  "generatedAt": "2026-12-05T07:39:09.909Z",
   "complete": true,
   "games": [
     {
@@ -5982,6 +5982,16 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "youhou mother youhou mother"
+    },
+    {
+      "folder": "Yomih",
+      "title": "Your Only Move Is HUSTLE",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "coverPath": "cover.webp",
+      "coverManifestKnown": true,
+      "searchText": "yomih your only move is hustle turn based fighting"
     },
     {
       "folder": "Yume Nikki",
