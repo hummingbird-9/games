@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T07:38:10.085Z",
+  "generatedAt": "2026-12-05T07:38:44.086Z",
   "complete": true,
   "games": [
     {
@@ -2974,6 +2974,16 @@
       "searchText": "hype hype"
     },
     {
+      "folder": "I Woke Up Next to You Again",
+      "title": "I Woke Up Next To You Again",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "coverPath": "cover.png",
+      "coverManifestKnown": true,
+      "searchText": "i woke up next to you again i woke up next to you again"
+    },
+    {
       "folder": "Ice Age Baby",
       "title": "Ice Age Baby",
       "htmlFiles": [
@@ -5662,16 +5672,6 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "unity webgl player gg kart unity webgl player gg kart"
-    },
-    {
-      "folder": "I Woke Up Next to You Again",
-      "title": "I Woke Up Next to You Again",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "coverPath": "cover.png",
-      "coverManifestKnown": true,
-      "searchText": "i woke up next to you again i woke up next to you again"
     },
     {
       "folder": "Unity Webgl Player Rerun",
