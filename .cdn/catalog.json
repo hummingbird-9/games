@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T06:32:01.195Z",
+  "generatedAt": "2026-12-05T06:47:04.071Z",
   "complete": true,
   "games": [
     {
@@ -889,7 +889,7 @@
       "htmlFiles": [
         "index.html"
       ],
-      "coverPath": "cover.webp",
+      "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "brotato paws and claws: abyssal terrors brotato paws and claws: abyssal terrors"
     },
