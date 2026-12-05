@@ -87,6 +87,11 @@ canvas:focus{outline:none}
   color:rgba(255,255,255,0.18);
 }
 
+/* Runtime-script loading indicator */
+.script-card .fill{background:linear-gradient(90deg,#8b5cf6,#c4b5fd);box-shadow:0 0 8px rgba(139,92,246,0.55)}
+.fill.indeterminate{width:30%!important;animation:loaderSweep 1.35s ease-in-out infinite}
+@keyframes loaderSweep{from{transform:translateX(-120%)}to{transform:translateX(360%)}}
+
 /* ─── Cards ─── */
 .cards{display:flex;flex-direction:column;gap:8px;width:100%}
 
@@ -211,6 +216,25 @@ canvas:focus{outline:none}
 
     <div class="cards">
 
+      <!-- Engine script card: visible immediately while index.js downloads -->
+      <div class="card script-card active" id="script-card">
+        <div class="card-glow"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Engine Runtime</div>
+            <div class="card-filename">index.js &nbsp;&bull;&nbsp; Godot Web Engine</div>
+          </div>
+          <div class="badge" id="script-badge"
+            style="background:rgba(139,92,246,0.15);color:#c4b5fd;animation:badgePulse 1.5s ease-in-out infinite">Loading</div>
+        </div>
+        <div class="track"><div class="fill indeterminate" id="script-fill"></div></div>
+        <div class="card-meta">
+          <div class="meta-parts" id="script-parts">Downloading engine runtime...</div>
+          <div class="meta-mb" id="script-mb">Please wait</div>
+        </div>
+        <div class="card-log" id="script-log">Loading the game engine before game data...</div>
+      </div>
+
       <!-- PCK card -->
       <div class="card pck-card" id="pck-card">
         <div class="card-glow"></div>
@@ -269,7 +293,7 @@ canvas:focus{outline:none}
 
     </div><!-- /cards -->
 
-    <div class="status-line" id="status-line">Starting...</div>
+    <div class="status-line" id="status-line">Loading the game engine...</div>
 
     <div class="err-box" id="err-box">
       <div class="err-title">&#9888; Load Failed</div>
@@ -280,7 +304,7 @@ canvas:focus{outline:none}
 </div><!-- /loader -->
 
 <!-- Local Script -->
-<script src="index.js"></script>
+<script src="index.js" defer></script>
 <script>
 // CDN constant is now set to current directory
 const CDN = './';
@@ -337,41 +361,69 @@ async function fetchParts(key, filename, count, padded, totalBytes) {
   cardState(key, 'active');
   setBadge(key, 'Loading', bk.bg, bk.color, true);
 
-  const parts = [];
+  // Allocate the combined file once, avoiding an extra full-size copy after download.
+  const merged = new Uint8Array(totalBytes);
   let fetched = 0;
 
   for (let i = 1; i <= count; i++) {
-    const suffix  = padded ? String(i).padStart(2, '0') : String(i);
-    const part    = `${filename}.part${suffix}`;
-    tx(key + '-log', '\u21b3 Fetching ' + part);
+    const suffix = padded ? String(i).padStart(2, '0') : String(i);
+    const part = `${filename}.part${suffix}`;
+    tx(key + '-log', '↳ Fetching ' + part);
 
     const resp = await fetch(CDN + part);
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} \u2014 ${part}`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} — ${part}`);
 
-    const buf = await resp.arrayBuffer();
-    parts.push(buf);
-    fetched += buf.byteLength;
+    let partBytes = 0;
+    if (resp.body && typeof resp.body.getReader === 'function') {
+      const reader = resp.body.getReader();
+      try {
+        while (true) {
+          const result = await reader.read();
+          if (result.done) break;
+          const bytes = result.value;
+          if (fetched + partBytes + bytes.byteLength > totalBytes) {
+            throw new Error(`${part} is larger than the expected game-data size.`);
+          }
+          merged.set(bytes, fetched + partBytes);
+          partBytes += bytes.byteLength;
+          const current = fetched + partBytes;
+          fw(key + '-fill', (current / totalBytes) * 100);
+          tx(key + '-parts', `${i} / ${count} parts · downloading`);
+          tx(key + '-mb', `${fmt(current)} / ${fmt(totalBytes)} MB`);
+          tx(key + '-log', `↳ ${part}: ${fmt(partBytes)} MB received`);
+        }
+      } finally {
+        reader.releaseLock();
+      }
+    } else {
+      const bytes = new Uint8Array(await resp.arrayBuffer());
+      if (fetched + bytes.byteLength > totalBytes) {
+        throw new Error(`${part} is larger than the expected game-data size.`);
+      }
+      merged.set(bytes, fetched);
+      partBytes = bytes.byteLength;
+    }
 
+    fetched += partBytes;
     fw(key + '-fill', (fetched / totalBytes) * 100);
     tx(key + '-parts', `${i} / ${count} parts`);
-    tx(key + '-mb',    `${fmt(fetched)} / ${fmt(totalBytes)} MB`);
+    tx(key + '-mb', `${fmt(fetched)} / ${fmt(totalBytes)} MB`);
   }
 
-  /* concatenate ArrayBuffers */
-  const merged = new Uint8Array(parts.reduce((s, b) => s + b.byteLength, 0));
-  let offset = 0;
-  for (const p of parts) { merged.set(new Uint8Array(p), offset); offset += p.byteLength; }
+  if (fetched !== totalBytes) {
+    throw new Error(`${filename} download was incomplete: received ${fmt(fetched)} of ${fmt(totalBytes)} MB.`);
+  }
 
   cardState(key, 'done');
   setBadge(key, 'Ready', BADGE.ok.bg, BADGE.ok.color, false);
   fw(key + '-fill', 100);
-  tx(key + '-log', `\u2713 ${count} parts \u2014 ${fmt(fetched)} MB`);
+  tx(key + '-log', `✓ ${count} parts — ${fmt(fetched)} MB`);
 
   return merged.buffer;
 }
 
 /* ── main ── */
-(async () => {
+async function bootGame() {
   if (!Engine.isWebGLAvailable()) {
     showError('WebGL is unavailable. Try a different browser or enable hardware acceleration in your browser settings.');
     return;
@@ -386,7 +438,12 @@ async function fetchParts(key, filename, count, padded, totalBytes) {
       fetchParts('wasm', 'index.wasm',  2, false,  26156492)
     ]);
 
-    setStatus('Assembling engine...');
+    setStatus('Preparing the engine and WebGL...');
+    $('init-card').classList.add('show');
+    cardState('init', 'active');
+    $('init-fill').classList.add('indeterminate');
+    tx('init-parts', 'Preparing WebGL and game data...');
+    tx('init-mb', 'Starting');
 
     /* blob URL for the pck */
     const pckUrl = URL.createObjectURL(
@@ -406,11 +463,8 @@ async function fetchParts(key, filename, count, padded, totalBytes) {
       return _fetch(input, init);
     };
 
-    /* show init card */
-    $('init-card').classList.add('show');
-    cardState('init', 'active');
-
     const engine = new Engine(GODOT_CONFIG);
+    setStatus('Starting the game engine...');
 
     await engine.startGame({
       executable: CDN + 'index',   /* Local index.worker.js */
@@ -418,6 +472,7 @@ async function fetchParts(key, filename, count, padded, totalBytes) {
       onProgress(current, total) {
         if (total > 0) {
           const pct = (current / total) * 100;
+          $('init-fill').classList.remove('indeterminate');
           fw('init-fill', pct);
           tx('init-parts', `${fmt(current)} / ${fmt(total)} MB`);
           tx('init-mb',    Math.round(pct) + '%');
@@ -426,8 +481,11 @@ async function fetchParts(key, filename, count, padded, totalBytes) {
     });
 
     /* ── game started ── */
+    $('init-fill').classList.remove('indeterminate');
     cardState('init', 'done');
     setBadge('init', 'Ready', BADGE.ok.bg, BADGE.ok.color, false);
+    fw('init-fill', 100);
+    tx('init-parts', 'Game started');
     setStatus('');
 
     const loader = $('loader');
@@ -439,15 +497,43 @@ async function fetchParts(key, filename, count, padded, totalBytes) {
     console.error('[Brotato loader]', e);
     ['pck', 'wasm', 'init'].forEach(k => {
       const b = $(k + '-badge');
-      if (b && b.textContent === 'Loading') {
+      if (b && b.textContent !== 'Ready' && b.textContent !== 'Error') {
         cardState(k, 'fail');
         setBadge(k, 'Error', BADGE.err.bg, BADGE.err.color, false);
-        tx(k + '-log', '\u26a0 Failed');
+        tx(k + '-log', '⚠ Failed');
       }
     });
+    $('init-fill').classList.remove('indeterminate');
     showError(e.message || String(e));
   }
-})();
+}
+
+function startGameWhenReady() {
+  if (typeof Engine === 'undefined') {
+    cardState('script', 'fail');
+    setBadge('script', 'Error', BADGE.err.bg, BADGE.err.color, false);
+    tx('script-parts', 'Engine script did not load');
+    tx('script-log', 'Check the CDN response for index.js');
+    showError('The game engine script (index.js) could not be loaded.');
+    return;
+  }
+
+  cardState('script', 'done');
+  setBadge('script', 'Ready', BADGE.ok.bg, BADGE.ok.color, false);
+  fw('script-fill', 100);
+  $('script-fill').classList.remove('indeterminate');
+  tx('script-parts', 'Runtime loaded');
+  tx('script-mb', 'Ready');
+  tx('script-log', '✓ Godot engine runtime loaded');
+
+  bootGame();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startGameWhenReady, { once: true });
+} else {
+  startGameWhenReady();
+}
 </script>
 </body>
 </html>
