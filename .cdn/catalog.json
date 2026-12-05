@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T07:39:09.909Z",
+  "generatedAt": "2026-12-05T07:39:39.547Z",
   "complete": true,
   "games": [
     {
@@ -5974,6 +5974,16 @@
       "searchText": "yohoho.io yohoho.io"
     },
     {
+      "folder": "Yomih",
+      "title": "Yomih",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "coverPath": "cover.webp",
+      "coverManifestKnown": true,
+      "searchText": "yomih yomih"
+    },
+    {
       "folder": "Youhou Mother",
       "title": "Youhou Mother",
       "htmlFiles": [
@@ -5982,16 +5992,6 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "youhou mother youhou mother"
-    },
-    {
-      "folder": "Yomih",
-      "title": "Your Only Move Is HUSTLE",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "coverPath": "cover.webp",
-      "coverManifestKnown": true,
-      "searchText": "yomih your only move is hustle turn based fighting"
     },
     {
       "folder": "Yume Nikki",
