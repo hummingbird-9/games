@@ -87,9 +87,11 @@ jobs:
             await Promise.all(workers);
 
             // External San Andreas and the custom Undertale/GTA covers are served from the CDN.
-            covers['GTA 3'] = 'cover.webp';
+            // These local covers were normalized to cover.png. San Andreas is an external
+            // entry and has no cover file in this repository.
+            covers['GTA 3'] = 'cover.png';
             covers['GTA-San-Andreas'] = 'cover.webp';
-            covers['Undertale'] = 'cover.webp';
+            covers['Undertale'] = 'cover.png';
 
             const titleFor = folder => folder
               .replace(/[-_]+/g, ' ')
