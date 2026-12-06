@@ -1,0 +1,105 @@
+name: Convert game covers to PNG
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/convert-game-covers-to-png.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: convert-game-covers-to-png
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only cover images and manifests
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.cdn/cover-manifest.json
+            /.cdn/catalog.json
+            /*/cover.*
+
+      - name: Install image conversion library
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Convert all manifest-listed non-PNG covers
+        shell: bash
+        run: |
+          python <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from PIL import Image, ImageOps
+
+          manifest_path = Path(".cdn/cover-manifest.json")
+          catalog_path = Path(".cdn/catalog.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else None
+
+          covers = manifest.get("covers", {})
+          converted = []
+          missing = []
+          for folder, filename in sorted(covers.items()):
+              if filename.lower() == "cover.png":
+                  continue
+
+              source = Path(folder) / filename
+              target = Path(folder) / "cover.png"
+              if not source.is_file():
+                  missing.append(f"{folder}/{filename}")
+                  continue
+
+              with Image.open(source) as original:
+                  original.seek(0)
+                  has_alpha = "A" in original.getbands() or "transparency" in original.info
+                  image = ImageOps.exif_transpose(original)
+                  image = image.convert("RGBA" if has_alpha else "RGB")
+                  image.save(target, format="PNG", optimize=True)
+
+              source.unlink()
+              covers[folder] = "cover.png"
+              converted.append((str(source), str(target), target.stat().st_size))
+
+          if converted:
+              manifest["generatedAt"] = datetime.now(timezone.utc).isoformat()
+              manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+              if catalog is not None:
+                  for game in catalog.get("games", []):
+                      if game.get("folder") in {folder for folder, _, _ in converted}:
+                          game["coverPath"] = "cover.png"
+                  catalog["generatedAt"] = manifest["generatedAt"]
+                  catalog_path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
+
+          print(f"Converted {len(converted)} covers to cover.png")
+          for old, new, size in converted:
+              print(f"{old} -> {new} ({size:,} bytes)")
+          if missing:
+              print(f"Skipped {len(missing)} manifest entries with no source file in this repository:")
+              for item in missing:
+                  print(f"  {item}")
+          if not converted:
+              print("No local non-PNG cover files needed conversion.")
+          PY
+
+      - name: Commit converted covers
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Convert game covers to PNG"
+          git push
