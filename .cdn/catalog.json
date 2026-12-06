@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T07:48:20.421Z",
+  "generatedAt": "2026-12-06T04:12:40.670Z",
   "complete": true,
   "games": [
     {
@@ -2922,6 +2922,16 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "hollow knight hollow knight"
+    },
+    {
+      "folder": "Hollow Knight Silksong",
+      "title": "Hollow Knight Silksong",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "coverPath": "cover.webp",
+      "coverManifestKnown": true,
+      "searchText": "hollow knight silksong hollow knight silksong"
     },
     {
       "folder": "HorseyGame",
@@ -5975,13 +5985,13 @@
     },
     {
       "folder": "Yomih",
-      "title": "Your Only Move Is HUSTLE",
+      "title": "Yomih",
       "htmlFiles": [
         "index.html"
       ],
       "coverPath": "cover.webp",
       "coverManifestKnown": true,
-      "searchText": "yomih your only move is hustle"
+      "searchText": "yomih yomih"
     },
     {
       "folder": "Youhou Mother",
