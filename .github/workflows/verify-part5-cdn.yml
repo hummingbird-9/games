@@ -28,8 +28,8 @@ jobs:
             echo "HEAD $path -> $code"
             test "$code" = "200"
           }
-          check_head "/Mr%20Mine/index.html"
-          check_head "/.cdn/file-list/Mr%20Mine"
+          check_head "/Mr.%20Mine/index.html"
+          check_head "/.cdn/file-list/Mr.%20Mine"
           check_head "/GTA-San-Andreas/index.html"
           check_head "/GTA-San-Andreas/cover.webp"
           check_head "/GTA-San-Andreas/pkg/sa_game_bg.wasm"
