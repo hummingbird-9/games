@@ -19,16 +19,18 @@ jobs:
       - name: Re-arm all pending partition Durable Objects
         shell: bash
         run: |
-          set -euo pipefail
+          set -u
           base="https://cdn-pt5-transfer.humming6ird-9.workers.dev"
           for part in $(seq 1 12); do
             echo "Resuming or re-arming Part $part..."
-            curl --fail --silent --show-error --retry 3 --retry-all-errors \
-              "$base/api/resume?part=$part&confirm=1"
-            echo
+            curl --silent --show-error --retry 2 --retry-all-errors \
+              --write-out "\\nHTTP %{http_code}\\n" \
+              "$base/api/resume?part=$part&confirm=1" || true
           done
           echo "Current migration status:"
           for part in $(seq 1 12); do
-            status="$(curl --fail --silent --show-error "$base/api/status?part=$part")"
-            echo "Part $part: $status"
+            echo "Part $part:"
+            curl --silent --show-error --retry 2 --retry-all-errors \
+              --write-out "\\nHTTP %{http_code}\\n" \
+              "$base/api/status?part=$part" || true
           done
