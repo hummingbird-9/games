@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T05:31:13.846Z",
+  "generatedAt": "2026-12-10T05:48:32.887Z",
   "complete": true,
   "games": [
     {
@@ -10,9 +10,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "1 on 1 soccer 1 on 1 soccer",
-      "coverPart": 11
+      "searchText": "1 on 1 soccer 1 on 1 soccer"
     },
     {
       "folder": "1v1 LOL",
@@ -21,9 +21,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "1v1 lol 1v1 lol",
-      "coverPart": 7
+      "searchText": "1v1 lol 1v1 lol"
     },
     {
       "folder": "3D Bowling",
@@ -32,9 +32,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "3d bowling 3d bowling",
-      "coverPart": 11
+      "searchText": "3d bowling 3d bowling"
     },
     {
       "folder": "8 Ball Classic",
@@ -43,9 +43,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "8 ball classic 8 ball classic",
-      "coverPart": 12
+      "searchText": "8 ball classic 8 ball classic"
     },
     {
       "folder": "8 Ball Pool",
@@ -54,9 +54,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "8 ball pool 8 ball pool",
-      "coverPart": 3
+      "searchText": "8 ball pool 8 ball pool"
     },
     {
       "folder": "10 Minutes Till Dawn",
@@ -65,9 +65,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "10 minutes till dawn 10 minutes till dawn",
-      "coverPart": 12
+      "searchText": "10 minutes till dawn 10 minutes till dawn"
     },
     {
       "folder": "12 Mini Battles",
@@ -76,9 +76,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "12 mini battles 12 mini battles",
-      "coverPart": 7
+      "searchText": "12 mini battles 12 mini battles"
     },
     {
       "folder": "17Bucks",
@@ -87,9 +87,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "17bucks 17bucks",
-      "coverPart": 6
+      "searchText": "17bucks 17bucks"
     },
     {
       "folder": "20 Minutes Till Dawn",
@@ -98,9 +98,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "20 minutes till dawn 20 minutes till dawn",
-      "coverPart": 7
+      "searchText": "20 minutes till dawn 20 minutes till dawn"
     },
     {
       "folder": "99 Balls",
@@ -109,9 +109,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "99 balls 99 balls",
-      "coverPart": 7
+      "searchText": "99 balls 99 balls"
     },
     {
       "folder": "2048",
@@ -120,9 +120,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "2048 2048",
-      "coverPart": 2
+      "searchText": "2048 2048"
     },
     {
       "folder": "2048-cupcakes",
@@ -131,9 +131,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "2048-cupcakes 2048 cupcakes",
-      "coverPart": 6
+      "searchText": "2048-cupcakes 2048 cupcakes"
     },
     {
       "folder": "A Bite at Freddy's",
@@ -142,9 +142,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "a bite at freddy's a bite at freddy's",
-      "coverPart": 11
+      "searchText": "a bite at freddy's a bite at freddy's"
     },
     {
       "folder": "A Dance of Fire and Ice",
@@ -153,9 +153,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "a dance of fire and ice a dance of fire and ice",
-      "coverPart": 4
+      "searchText": "a dance of fire and ice a dance of fire and ice"
     },
     {
       "folder": "A Small World Cup",
@@ -164,9 +164,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "a small world cup a small world cup",
-      "coverPart": 2
+      "searchText": "a small world cup a small world cup"
     },
     {
       "folder": "Abandoned",
@@ -175,9 +175,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "abandoned abandoned",
-      "coverPart": 6
+      "searchText": "abandoned abandoned"
     },
     {
       "folder": "Ace Combat 3",
@@ -186,9 +186,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "ace combat 3 ace combat 3",
-      "coverPart": 11
+      "searchText": "ace combat 3 ace combat 3"
     },
     {
       "folder": "Achievement Unlocked",
@@ -197,9 +197,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "achievement unlocked achievement unlocked",
-      "coverPart": 6
+      "searchText": "achievement unlocked achievement unlocked"
     },
     {
       "folder": "Achievement Unlocked 2",
@@ -208,9 +208,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "achievement unlocked 2 achievement unlocked 2",
-      "coverPart": 8
+      "searchText": "achievement unlocked 2 achievement unlocked 2"
     },
     {
       "folder": "Achievement Unlocked 3",
@@ -219,9 +219,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "achievement unlocked 3 achievement unlocked 3",
-      "coverPart": 10
+      "searchText": "achievement unlocked 3 achievement unlocked 3"
     },
     {
       "folder": "adventure-capitalist",
@@ -230,9 +230,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "adventure-capitalist adventure capitalist",
-      "coverPart": 10
+      "searchText": "adventure-capitalist adventure capitalist"
     },
     {
       "folder": "Age of War",
@@ -241,9 +241,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "age of war age of war",
-      "coverPart": 7
+      "searchText": "age of war age of war"
     },
     {
       "folder": "Ages of Conflict",
@@ -252,9 +252,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "ages of conflict ages of conflict",
-      "coverPart": 9
+      "searchText": "ages of conflict ages of conflict"
     },
     {
       "folder": "Alien Hominid",
@@ -263,9 +263,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "alien hominid alien hominid",
-      "coverPart": 10
+      "searchText": "alien hominid alien hominid"
     },
     {
       "folder": "Alien Shooter",
@@ -274,9 +274,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "alien shooter alien shooter",
-      "coverPart": 8
+      "searchText": "alien shooter alien shooter"
     },
     {
       "folder": "Amanda the Adventurer",
@@ -285,9 +285,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "amanda the adventurer amanda the adventurer",
-      "coverPart": 3
+      "searchText": "amanda the adventurer amanda the adventurer"
     },
     {
       "folder": "Amaze",
@@ -296,9 +296,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "amaze amaze",
-      "coverPart": 8
+      "searchText": "amaze amaze"
     },
     {
       "folder": "Amazing Rope Police",
@@ -307,9 +307,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "amazing rope police amazing rope police",
-      "coverPart": 10
+      "searchText": "amazing rope police amazing rope police"
     },
     {
       "folder": "Among Us",
@@ -318,9 +318,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "among us among us",
-      "coverPart": 4
+      "searchText": "among us among us"
     },
     {
       "folder": "An Ordinary Sonic ROM Hack",
@@ -329,9 +329,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "an ordinary sonic rom hack an ordinary sonic rom hack",
-      "coverPart": 11
+      "searchText": "an ordinary sonic rom hack an ordinary sonic rom hack"
     },
     {
       "folder": "Andys Apple Farm",
@@ -340,9 +340,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "andys apple farm andys apple farm",
-      "coverPart": 12
+      "searchText": "andys apple farm andys apple farm"
     },
     {
       "folder": "Angry Birds",
@@ -351,9 +351,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "angry birds angry birds",
-      "coverPart": 6
+      "searchText": "angry birds angry birds"
     },
     {
       "folder": "Angry Birds Chrome",
@@ -362,9 +362,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "angry birds chrome angry birds chrome",
-      "coverPart": 3
+      "searchText": "angry birds chrome angry birds chrome"
     },
     {
       "folder": "Angry Birds Showdown",
@@ -373,9 +373,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "angry birds showdown angry birds showdown",
-      "coverPart": 11
+      "searchText": "angry birds showdown angry birds showdown"
     },
     {
       "folder": "Aquapark.io",
@@ -384,9 +384,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "aquapark.io aquapark.io",
-      "coverPart": 9
+      "searchText": "aquapark.io aquapark.io"
     },
     {
       "folder": "Archery World Tour",
@@ -395,9 +395,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "archery world tour archery world tour",
-      "coverPart": 11
+      "searchText": "archery world tour archery world tour"
     },
     {
       "folder": "Attack Hole",
@@ -406,9 +406,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "attack hole attack hole",
-      "coverPart": 11
+      "searchText": "attack hole attack hole"
     },
     {
       "folder": "Aviamasters",
@@ -417,9 +417,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "aviamasters aviamasters",
-      "coverPart": 10
+      "searchText": "aviamasters aviamasters"
     },
     {
       "folder": "Awesome Tanks",
@@ -428,9 +428,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "awesome tanks awesome tanks",
-      "coverPart": 4
+      "searchText": "awesome tanks awesome tanks"
     },
     {
       "folder": "Awesome Tanks 2",
@@ -439,9 +439,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "awesome tanks 2 awesome tanks 2",
-      "coverPart": 2
+      "searchText": "awesome tanks 2 awesome tanks 2"
     },
     {
       "folder": "Backrooms",
@@ -450,9 +450,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "backrooms backrooms",
-      "coverPart": 2
+      "searchText": "backrooms backrooms"
     },
     {
       "folder": "Bad Parenting 1",
@@ -461,9 +461,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "bad parenting 1 bad parenting 1",
-      "coverPart": 9
+      "searchText": "bad parenting 1 bad parenting 1"
     },
     {
       "folder": "Baldi Plus",
@@ -472,9 +472,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "baldi plus baldi plus",
-      "coverPart": 10
+      "searchText": "baldi plus baldi plus"
     },
     {
       "folder": "Baldi Remastered",
@@ -483,9 +483,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "baldi remastered baldi remastered",
-      "coverPart": 12
+      "searchText": "baldi remastered baldi remastered"
     },
     {
       "folder": "Baldi's Basics",
@@ -494,9 +494,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "baldi's basics baldi's basics",
-      "coverPart": 4
+      "searchText": "baldi's basics baldi's basics"
     },
     {
       "folder": "Ball Blast",
@@ -505,9 +505,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "ball blast ball blast",
-      "coverPart": 7
+      "searchText": "ball blast ball blast"
     },
     {
       "folder": "Bank Robbery 2",
@@ -516,9 +516,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "bank robbery 2 bank robbery 2",
-      "coverPart": 7
+      "searchText": "bank robbery 2 bank robbery 2"
     },
     {
       "folder": "baseball-bros",
@@ -527,9 +527,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "baseball-bros baseball bros",
-      "coverPart": 3
+      "searchText": "baseball-bros baseball bros"
     },
     {
       "folder": "Baseball Bros Official Site",
@@ -538,9 +538,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "baseball bros official site baseball bros official site",
-      "coverPart": 4
+      "searchText": "baseball bros official site baseball bros official site"
     },
     {
       "folder": "Basket Battle",
@@ -549,9 +549,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "basket battle basket battle",
-      "coverPart": 4
+      "searchText": "basket battle basket battle"
     },
     {
       "folder": "Basket Bros",
@@ -560,9 +560,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "basket bros basket bros",
-      "coverPart": 3
+      "searchText": "basket bros basket bros"
     },
     {
       "folder": "Basket Random",
@@ -571,9 +571,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "basket random basket random",
-      "coverPart": 9
+      "searchText": "basket random basket random"
     },
     {
       "folder": "Basketball Frvr",
@@ -582,9 +582,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "basketball frvr basketball frvr",
-      "coverPart": 4
+      "searchText": "basketball frvr basketball frvr"
     },
     {
       "folder": "Basketball Stars",
@@ -594,9 +594,9 @@
         "ubg235.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "basketball stars basketball stars",
-      "coverPart": 12
+      "searchText": "basketball stars basketball stars"
     },
     {
       "folder": "Bazooka Boy",
@@ -605,9 +605,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "bazooka boy bazooka boy",
-      "coverPart": 3
+      "searchText": "bazooka boy bazooka boy"
     },
     {
       "folder": "Bendy and the Ink Machine",
@@ -616,9 +616,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "bendy and the ink machine bendy and the ink machine",
-      "coverPart": 11
+      "searchText": "bendy and the ink machine bendy and the ink machine"
     },
     {
       "folder": "Bergentruck",
@@ -627,9 +627,9 @@
         "BERGENTRUCK_201X.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "bergentruck bergentruck",
-      "coverPart": 8
+      "searchText": "bergentruck bergentruck"
     },
     {
       "folder": "Big Ice Tower Tiny Square",
@@ -638,9 +638,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "big ice tower tiny square big ice tower tiny square",
-      "coverPart": 6
+      "searchText": "big ice tower tiny square big ice tower tiny square"
     },
     {
       "folder": "Big NEON Tower Tiny Square",
@@ -649,9 +649,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "big neon tower tiny square big neon tower tiny square",
-      "coverPart": 4
+      "searchText": "big neon tower tiny square big neon tower tiny square"
     },
     {
       "folder": "Big Tower Tiny Square",
@@ -660,9 +660,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "big tower tiny square big tower tiny square",
-      "coverPart": 3
+      "searchText": "big tower tiny square big tower tiny square"
     },
     {
       "folder": "Big Tower Tiny Square 2",
@@ -671,9 +671,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "big tower tiny square 2 big tower tiny square 2",
-      "coverPart": 2
+      "searchText": "big tower tiny square 2 big tower tiny square 2"
     },
     {
       "folder": "Binding of Issac Wrath of the Lamb",
@@ -682,9 +682,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "binding of issac wrath of the lamb binding of issac wrath of the lamb",
-      "coverPart": 12
+      "searchText": "binding of issac wrath of the lamb binding of issac wrath of the lamb"
     },
     {
       "folder": "Bit Planes",
@@ -693,9 +693,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "bit planes bit planes",
-      "coverPart": 6
+      "searchText": "bit planes bit planes"
     },
     {
       "folder": "BitLife",
@@ -704,9 +704,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "bitlife bitlife",
-      "coverPart": 4
+      "searchText": "bitlife bitlife"
     },
     {
       "folder": "Blackjack",
@@ -715,9 +715,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "blackjack blackjack",
-      "coverPart": 10
+      "searchText": "blackjack blackjack"
     },
     {
       "folder": "Blade Ball",
@@ -726,9 +726,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "blade ball blade ball",
-      "coverPart": 12
+      "searchText": "blade ball blade ball"
     },
     {
       "folder": "Block Blast",
@@ -737,9 +737,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "block blast block blast",
-      "coverPart": 12
+      "searchText": "block blast block blast"
     },
     {
       "folder": "Blockpost",
@@ -748,9 +748,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "blockpost blockpost",
-      "coverPart": 9
+      "searchText": "blockpost blockpost"
     },
     {
       "folder": "Blocky Snakes",
@@ -759,9 +759,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "blocky snakes blocky snakes",
-      "coverPart": 10
+      "searchText": "blocky snakes blocky snakes"
     },
     {
       "folder": "Bloodmoney",
@@ -770,9 +770,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "bloodmoney bloodmoney",
-      "coverPart": 9
+      "searchText": "bloodmoney bloodmoney"
     },
     {
       "folder": "Bloons TD",
@@ -781,9 +781,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "bloons td bloons td",
-      "coverPart": 4
+      "searchText": "bloons td bloons td"
     },
     {
       "folder": "Bloons TD 2",
@@ -792,9 +792,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "bloons td 2 bloons td 2",
-      "coverPart": 12
+      "searchText": "bloons td 2 bloons td 2"
     },
     {
       "folder": "Bloons TD 3",
@@ -803,9 +803,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "bloons td 3 bloons td 3",
-      "coverPart": 10
+      "searchText": "bloons td 3 bloons td 3"
     },
     {
       "folder": "Bloons TD 4",
@@ -814,9 +814,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "bloons td 4 bloons td 4",
-      "coverPart": 4
+      "searchText": "bloons td 4 bloons td 4"
     },
     {
       "folder": "Bloons TD 5",
@@ -825,9 +825,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "bloons td 5 bloons td 5",
-      "coverPart": 7
+      "searchText": "bloons td 5 bloons td 5"
     },
     {
       "folder": "Bloxorz",
@@ -836,9 +836,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "bloxorz bloxorz",
-      "coverPart": 12
+      "searchText": "bloxorz bloxorz"
     },
     {
       "folder": "Bob the Robber 2",
@@ -847,9 +847,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "bob the robber 2 bob the robber 2",
-      "coverPart": 8
+      "searchText": "bob the robber 2 bob the robber 2"
     },
     {
       "folder": "Bob's Onslaught",
@@ -858,9 +858,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "bob's onslaught bob's onslaught",
-      "coverPart": 4
+      "searchText": "bob's onslaught bob's onslaught"
     },
     {
       "folder": "Boom Slingers",
@@ -869,9 +869,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "boom slingers boom slingers",
-      "coverPart": 6
+      "searchText": "boom slingers boom slingers"
     },
     {
       "folder": "BopCity",
@@ -880,9 +880,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "bopcity bopcity",
-      "coverPart": 2
+      "searchText": "bopcity bopcity"
     },
     {
       "folder": "Bottle Jump 3D",
@@ -891,9 +891,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "bottle jump 3d bottle jump 3d",
-      "coverPart": 2
+      "searchText": "bottle jump 3d bottle jump 3d"
     },
     {
       "folder": "Bouncemasters",
@@ -902,9 +902,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "bouncemasters bouncemasters",
-      "coverPart": 6
+      "searchText": "bouncemasters bouncemasters"
     },
     {
       "folder": "Bowmasters",
@@ -913,9 +913,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "bowmasters bowmasters",
-      "coverPart": 3
+      "searchText": "bowmasters bowmasters"
     },
     {
       "folder": "Boxing Physics 2",
@@ -924,9 +924,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "boxing physics 2 boxing physics 2",
-      "coverPart": 9
+      "searchText": "boxing physics 2 boxing physics 2"
     },
     {
       "folder": "Boxing Random",
@@ -935,9 +935,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "boxing random boxing random",
-      "coverPart": 6
+      "searchText": "boxing random boxing random"
     },
     {
       "folder": "Brawl Guys.io",
@@ -946,9 +946,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "brawl guys.io brawl guys.io",
-      "coverPart": 3
+      "searchText": "brawl guys.io brawl guys.io"
     },
     {
       "folder": "Bridge Race",
@@ -957,9 +957,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "bridge race bridge race",
-      "coverPart": 10
+      "searchText": "bridge race bridge race"
     },
     {
       "folder": "Brotato",
@@ -968,9 +968,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "brotato brotato",
-      "coverPart": 12
+      "searchText": "brotato brotato"
     },
     {
       "folder": "brotato Paws and Claws: Abyssal Terrors",
@@ -979,9 +979,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "brotato paws and claws: abyssal terrors brotato paws and claws: abyssal terrors",
-      "coverPart": 8
+      "searchText": "brotato paws and claws: abyssal terrors brotato paws and claws: abyssal terrors"
     },
     {
       "folder": "Buckshot Roulette",
@@ -990,9 +990,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "buckshot roulette buckshot roulette",
-      "coverPart": 11
+      "searchText": "buckshot roulette buckshot roulette"
     },
     {
       "folder": "Build a Big Army",
@@ -1001,9 +1001,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "build a big army build a big army",
-      "coverPart": 6
+      "searchText": "build a big army build a big army"
     },
     {
       "folder": "Build a Plane",
@@ -1012,9 +1012,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "build a plane build a plane",
-      "coverPart": 12
+      "searchText": "build a plane build a plane"
     },
     {
       "folder": "Build a Queen",
@@ -1023,9 +1023,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "build a queen build a queen",
-      "coverPart": 7
+      "searchText": "build a queen build a queen"
     },
     {
       "folder": "Build Now GG",
@@ -1034,9 +1034,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "build now gg build now gg",
-      "coverPart": 3
+      "searchText": "build now gg build now gg"
     },
     {
       "folder": "Burrito Bison",
@@ -1045,9 +1045,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "burrito bison burrito bison",
-      "coverPart": 10
+      "searchText": "burrito bison burrito bison"
     },
     {
       "folder": "Bust-a-Loop",
@@ -1056,9 +1056,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "bust-a-loop bust a loop",
-      "coverPart": 3
+      "searchText": "bust-a-loop bust a loop"
     },
     {
       "folder": "Cacao Language Translator",
@@ -1067,9 +1067,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "cacao language translator cacao language translator",
-      "coverPart": 7
+      "searchText": "cacao language translator cacao language translator"
     },
     {
       "folder": "Camouflage and Sniper",
@@ -1078,9 +1078,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "camouflage and sniper camouflage and sniper",
-      "coverPart": 8
+      "searchText": "camouflage and sniper camouflage and sniper"
     },
     {
       "folder": "Candy Crush",
@@ -1089,9 +1089,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "candy crush candy crush",
-      "coverPart": 3
+      "searchText": "candy crush candy crush"
     },
     {
       "folder": "Cannon Balls 3D",
@@ -1100,9 +1100,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "cannon balls 3d cannon balls 3d",
-      "coverPart": 12
+      "searchText": "cannon balls 3d cannon balls 3d"
     },
     {
       "folder": "Cannon Basketball",
@@ -1111,9 +1111,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "cannon basketball cannon basketball",
-      "coverPart": 11
+      "searchText": "cannon basketball cannon basketball"
     },
     {
       "folder": "Cannon Basketball 2",
@@ -1122,9 +1122,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "cannon basketball 2 cannon basketball 2",
-      "coverPart": 10
+      "searchText": "cannon basketball 2 cannon basketball 2"
     },
     {
       "folder": "Car Survival 3D",
@@ -1133,9 +1133,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "car survival 3d car survival 3d",
-      "coverPart": 4
+      "searchText": "car survival 3d car survival 3d"
     },
     {
       "folder": "Carrom Clash",
@@ -1144,9 +1144,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "carrom clash carrom clash",
-      "coverPart": 8
+      "searchText": "carrom clash carrom clash"
     },
     {
       "folder": "Cat Connection V2",
@@ -1155,9 +1155,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "cat connection v2 cat connection v2",
-      "coverPart": 9
+      "searchText": "cat connection v2 cat connection v2"
     },
     {
       "folder": "Cat Gunner_ Super Zombie Shoot",
@@ -1166,9 +1166,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "cat gunner_ super zombie shoot cat gunner super zombie shoot",
-      "coverPart": 9
+      "searchText": "cat gunner_ super zombie shoot cat gunner super zombie shoot"
     },
     {
       "folder": "Celeste Pico",
@@ -1177,9 +1177,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "celeste pico celeste pico",
-      "coverPart": 6
+      "searchText": "celeste pico celeste pico"
     },
     {
       "folder": "Chatbot AI",
@@ -1188,9 +1188,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "chatbot ai chatbot ai",
-      "coverPart": 12
+      "searchText": "chatbot ai chatbot ai"
     },
     {
       "folder": "Cheese Chompers 3D",
@@ -1199,9 +1199,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "cheese chompers 3d cheese chompers 3d",
-      "coverPart": 8
+      "searchText": "cheese chompers 3d cheese chompers 3d"
     },
     {
       "folder": "Chess",
@@ -1210,9 +1210,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "chess chess",
-      "coverPart": 10
+      "searchText": "chess chess"
     },
     {
       "folder": "Chess Classic",
@@ -1221,9 +1221,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "chess classic chess classic",
-      "coverPart": 7
+      "searchText": "chess classic chess classic"
     },
     {
       "folder": "Chiikawa Puzzle",
@@ -1232,9 +1232,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "chiikawa puzzle chiikawa puzzle",
-      "coverPart": 10
+      "searchText": "chiikawa puzzle chiikawa puzzle"
     },
     {
       "folder": "Choppy Orc",
@@ -1243,9 +1243,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "choppy orc choppy orc",
-      "coverPart": 8
+      "searchText": "choppy orc choppy orc"
     },
     {
       "folder": "Circloo 2",
@@ -1254,9 +1254,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "circloo 2 circloo 2",
-      "coverPart": 7
+      "searchText": "circloo 2 circloo 2"
     },
     {
       "folder": "City Defense",
@@ -1265,9 +1265,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "city defense city defense",
-      "coverPart": 7
+      "searchText": "city defense city defense"
     },
     {
       "folder": "City Smash",
@@ -1276,9 +1276,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "city smash city smash",
-      "coverPart": 10
+      "searchText": "city smash city smash"
     },
     {
       "folder": "Clash Of Vikings",
@@ -1287,9 +1287,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "clash of vikings clash of vikings",
-      "coverPart": 3
+      "searchText": "clash of vikings clash of vikings"
     },
     {
       "folder": "Class of 09",
@@ -1298,9 +1298,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "class of 09 class of 09",
-      "coverPart": 12
+      "searchText": "class of 09 class of 09"
     },
     {
       "folder": "classicube",
@@ -1309,9 +1309,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "classicube classicube",
-      "coverPart": 12
+      "searchText": "classicube classicube"
     },
     {
       "folder": "classplay",
@@ -1320,9 +1320,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "classplay classplay",
-      "coverPart": 3
+      "searchText": "classplay classplay"
     },
     {
       "folder": "Clover Pit",
@@ -1331,9 +1331,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "clover pit clover pit",
-      "coverPart": 3
+      "searchText": "clover pit clover pit"
     },
     {
       "folder": "Cluster Rush",
@@ -1342,9 +1342,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "cluster rush cluster rush",
-      "coverPart": 11
+      "searchText": "cluster rush cluster rush"
     },
     {
       "folder": "Color Match",
@@ -1353,9 +1353,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "color match color match",
-      "coverPart": 3
+      "searchText": "color match color match"
     },
     {
       "folder": "Color Water Sort 3D",
@@ -1364,9 +1364,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "color water sort 3d color water sort 3d",
-      "coverPart": 12
+      "searchText": "color water sort 3d color water sort 3d"
     },
     {
       "folder": "Cookie Clicker",
@@ -1375,9 +1375,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "cookie clicker cookie clicker",
-      "coverPart": 9
+      "searchText": "cookie clicker cookie clicker"
     },
     {
       "folder": "Cool Cars Run 3D",
@@ -1386,9 +1386,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "cool cars run 3d cool cars run 3d",
-      "coverPart": 11
+      "searchText": "cool cars run 3d cool cars run 3d"
     },
     {
       "folder": "Coreball",
@@ -1397,9 +1397,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "coreball coreball",
-      "coverPart": 6
+      "searchText": "coreball coreball"
     },
     {
       "folder": "Counter Strike 1.6",
@@ -1408,9 +1408,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "counter strike 1.6 counter strike 1.6",
-      "coverPart": 10
+      "searchText": "counter strike 1.6 counter strike 1.6"
     },
     {
       "folder": "Crazy Cars",
@@ -1419,9 +1419,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "crazy cars crazy cars",
-      "coverPart": 9
+      "searchText": "crazy cars crazy cars"
     },
     {
       "folder": "Crazy Cattle 3D",
@@ -1430,9 +1430,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "crazy cattle 3d crazy cattle 3d",
-      "coverPart": 7
+      "searchText": "crazy cattle 3d crazy cattle 3d"
     },
     {
       "folder": "Crazy Chicken 3D",
@@ -1441,9 +1441,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "crazy chicken 3d crazy chicken 3d",
-      "coverPart": 9
+      "searchText": "crazy chicken 3d crazy chicken 3d"
     },
     {
       "folder": "Crazy Grand Prix",
@@ -1452,9 +1452,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "crazy grand prix crazy grand prix",
-      "coverPart": 7
+      "searchText": "crazy grand prix crazy grand prix"
     },
     {
       "folder": "Crazy Kitty 3D",
@@ -1463,9 +1463,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "crazy kitty 3d crazy kitty 3d",
-      "coverPart": 12
+      "searchText": "crazy kitty 3d crazy kitty 3d"
     },
     {
       "folder": "Crossy Road",
@@ -1474,9 +1474,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "crossy road crossy road",
-      "coverPart": 9
+      "searchText": "crossy road crossy road"
     },
     {
       "folder": "Crush Cars 3D",
@@ -1485,9 +1485,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "crush cars 3d crush cars 3d",
-      "coverPart": 10
+      "searchText": "crush cars 3d crush cars 3d"
     },
     {
       "folder": "Cube Field",
@@ -1496,9 +1496,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "cube field cube field",
-      "coverPart": 6
+      "searchText": "cube field cube field"
     },
     {
       "folder": "Cuphead",
@@ -1507,9 +1507,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "cuphead cuphead",
-      "coverPart": 7
+      "searchText": "cuphead cuphead"
     },
     {
       "folder": "Cut the Rope",
@@ -1518,9 +1518,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "cut the rope cut the rope",
-      "coverPart": 12
+      "searchText": "cut the rope cut the rope"
     },
     {
       "folder": "Dadish",
@@ -1529,9 +1529,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "dadish dadish",
-      "coverPart": 9
+      "searchText": "dadish dadish"
     },
     {
       "folder": "Dadish 2",
@@ -1540,9 +1540,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "dadish 2 dadish 2",
-      "coverPart": 4
+      "searchText": "dadish 2 dadish 2"
     },
     {
       "folder": "Dadish 3",
@@ -1551,9 +1551,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "dadish 3 dadish 3",
-      "coverPart": 2
+      "searchText": "dadish 3 dadish 3"
     },
     {
       "folder": "Dadish 3D",
@@ -1562,9 +1562,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "dadish 3d dadish 3d",
-      "coverPart": 3
+      "searchText": "dadish 3d dadish 3d"
     },
     {
       "folder": "Daily Dadish",
@@ -1573,9 +1573,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "daily dadish daily dadish",
-      "coverPart": 8
+      "searchText": "daily dadish daily dadish"
     },
     {
       "folder": "Dalgona Candy Honeycomb Cookie",
@@ -1584,9 +1584,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "dalgona candy honeycomb cookie dalgona candy honeycomb cookie",
-      "coverPart": 9
+      "searchText": "dalgona candy honeycomb cookie dalgona candy honeycomb cookie"
     },
     {
       "folder": "dave-and-bambi-v3",
@@ -1595,9 +1595,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "dave-and-bambi-v3 dave and bambi v3",
-      "coverPart": 7
+      "searchText": "dave-and-bambi-v3 dave and bambi v3"
     },
     {
       "folder": "Dead Plate",
@@ -1606,9 +1606,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "dead plate dead plate",
-      "coverPart": 7
+      "searchText": "dead plate dead plate"
     },
     {
       "folder": "Dead Seat",
@@ -1617,9 +1617,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "dead seat dead seat",
-      "coverPart": 7
+      "searchText": "dead seat dead seat"
     },
     {
       "folder": "Death Run 3D",
@@ -1628,9 +1628,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "death run 3d death run 3d",
-      "coverPart": 2
+      "searchText": "death run 3d death run 3d"
     },
     {
       "folder": "Deltarune",
@@ -1640,9 +1640,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "deltarune deltarune",
-      "coverPart": 4
+      "searchText": "deltarune deltarune"
     },
     {
       "folder": "Deltatraveler",
@@ -1651,9 +1651,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "deltatraveler deltatraveler",
-      "coverPart": 8
+      "searchText": "deltatraveler deltatraveler"
     },
     {
       "folder": "Demolotion Derby 3",
@@ -1662,9 +1662,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "demolotion derby 3 demolotion derby 3",
-      "coverPart": 12
+      "searchText": "demolotion derby 3 demolotion derby 3"
     },
     {
       "folder": "Destiny Run 3D",
@@ -1673,9 +1673,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "destiny run 3d destiny run 3d",
-      "coverPart": 2
+      "searchText": "destiny run 3d destiny run 3d"
     },
     {
       "folder": "Destroy The Car 3D",
@@ -1684,9 +1684,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "destroy the car 3d destroy the car 3d",
-      "coverPart": 10
+      "searchText": "destroy the car 3d destroy the car 3d"
     },
     {
       "folder": "Diamond Seeker",
@@ -1695,9 +1695,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "diamond seeker diamond seeker",
-      "coverPart": 2
+      "searchText": "diamond seeker diamond seeker"
     },
     {
       "folder": "Dig Deep",
@@ -1706,9 +1706,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "dig deep dig deep",
-      "coverPart": 12
+      "searchText": "dig deep dig deep"
     },
     {
       "folder": "Dogeminer",
@@ -1717,9 +1717,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "dogeminer dogeminer",
-      "coverPart": 11
+      "searchText": "dogeminer dogeminer"
     },
     {
       "folder": "Don't You Lecture Me",
@@ -1728,9 +1728,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "don't you lecture me don't you lecture me",
-      "coverPart": 9
+      "searchText": "don't you lecture me don't you lecture me"
     },
     {
       "folder": "Doodle Jump",
@@ -1739,9 +1739,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "doodle jump doodle jump",
-      "coverPart": 10
+      "searchText": "doodle jump doodle jump"
     },
     {
       "folder": "DOOM",
@@ -1750,9 +1750,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "doom doom",
-      "coverPart": 4
+      "searchText": "doom doom"
     },
     {
       "folder": "DOOM II",
@@ -1761,9 +1761,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "doom ii doom ii",
-      "coverPart": 3
+      "searchText": "doom ii doom ii"
     },
     {
       "folder": "Draw Climber",
@@ -1772,9 +1772,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "draw climber draw climber",
-      "coverPart": 8
+      "searchText": "draw climber draw climber"
     },
     {
       "folder": "Draw Joust",
@@ -1783,9 +1783,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "draw joust draw joust",
-      "coverPart": 7
+      "searchText": "draw joust draw joust"
     },
     {
       "folder": "Draw the Hill",
@@ -1794,9 +1794,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "draw the hill draw the hill",
-      "coverPart": 2
+      "searchText": "draw the hill draw the hill"
     },
     {
       "folder": "Draw the Line",
@@ -1805,9 +1805,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "draw the line draw the line",
-      "coverPart": 4
+      "searchText": "draw the line draw the line"
     },
     {
       "folder": "Dreadhead Parkour",
@@ -1816,9 +1816,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "dreadhead parkour dreadhead parkour",
-      "coverPart": 9
+      "searchText": "dreadhead parkour dreadhead parkour"
     },
     {
       "folder": "Drift Boss",
@@ -1833,9 +1833,9 @@
         "ubg235.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "drift boss drift boss",
-      "coverPart": 9
+      "searchText": "drift boss drift boss"
     },
     {
       "folder": "Drift Hunters",
@@ -1844,9 +1844,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "drift hunters drift hunters",
-      "coverPart": 10
+      "searchText": "drift hunters drift hunters"
     },
     {
       "folder": "Duck Life",
@@ -1855,9 +1855,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "duck life duck life",
-      "coverPart": 8
+      "searchText": "duck life duck life"
     },
     {
       "folder": "Duck Life 2",
@@ -1866,9 +1866,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "duck life 2 duck life 2",
-      "coverPart": 2
+      "searchText": "duck life 2 duck life 2"
     },
     {
       "folder": "Duck Life 3",
@@ -1877,9 +1877,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "duck life 3 duck life 3",
-      "coverPart": 6
+      "searchText": "duck life 3 duck life 3"
     },
     {
       "folder": "Duck Life 4",
@@ -1888,9 +1888,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "duck life 4 duck life 4",
-      "coverPart": 3
+      "searchText": "duck life 4 duck life 4"
     },
     {
       "folder": "Duck Life 5",
@@ -1899,9 +1899,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "duck life 5 duck life 5",
-      "coverPart": 8
+      "searchText": "duck life 5 duck life 5"
     },
     {
       "folder": "Eaglercraft 1.8.8 u53",
@@ -1910,9 +1910,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "eaglercraft 1.8.8 u53 eaglercraft 1.8.8 u53",
-      "coverPart": 7
+      "searchText": "eaglercraft 1.8.8 u53 eaglercraft 1.8.8 u53"
     },
     {
       "folder": "Eaglercraft 1.12.2 u3",
@@ -1921,9 +1921,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "eaglercraft 1.12.2 u3 eaglercraft 1.12.2 u3",
-      "coverPart": 10
+      "searchText": "eaglercraft 1.12.2 u3 eaglercraft 1.12.2 u3"
     },
     {
       "folder": "Eaglercraft 26.2",
@@ -1932,9 +1932,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "eaglercraft 26.2 eaglercraft 26.2",
-      "coverPart": 4
+      "searchText": "eaglercraft 26.2 eaglercraft 26.2"
     },
     {
       "folder": "Eggy Car",
@@ -1946,9 +1946,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "eggy car eggy car",
-      "coverPart": 7
+      "searchText": "eggy car eggy car"
     },
     {
       "folder": "Elastic Man",
@@ -1957,9 +1957,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "elastic man elastic man",
-      "coverPart": 4
+      "searchText": "elastic man elastic man"
     },
     {
       "folder": "Endless Aethos",
@@ -1968,9 +1968,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "endless aethos endless aethos",
-      "coverPart": 7
+      "searchText": "endless aethos endless aethos"
     },
     {
       "folder": "Endoparasitic",
@@ -1979,9 +1979,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "endoparasitic endoparasitic",
-      "coverPart": 6
+      "searchText": "endoparasitic endoparasitic"
     },
     {
       "folder": "Escape Road",
@@ -1990,9 +1990,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "escape road escape road",
-      "coverPart": 7
+      "searchText": "escape road escape road"
     },
     {
       "folder": "Escape Road 2",
@@ -2001,9 +2001,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "escape road 2 escape road 2",
-      "coverPart": 7
+      "searchText": "escape road 2 escape road 2"
     },
     {
       "folder": "Escape Road 3",
@@ -2012,9 +2012,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "escape road 3 escape road 3",
-      "coverPart": 9
+      "searchText": "escape road 3 escape road 3"
     },
     {
       "folder": "Evowars.io",
@@ -2023,9 +2023,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "evowars.io evowars.io",
-      "coverPart": 8
+      "searchText": "evowars.io evowars.io"
     },
     {
       "folder": "Fallout",
@@ -2034,9 +2034,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "fallout fallout",
-      "coverPart": 10
+      "searchText": "fallout fallout"
     },
     {
       "folder": "Fancy Pants Adventure",
@@ -2045,9 +2045,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "fancy pants adventure fancy pants adventure",
-      "coverPart": 8
+      "searchText": "fancy pants adventure fancy pants adventure"
     },
     {
       "folder": "Fancy Pants Adventure 2",
@@ -2056,9 +2056,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "fancy pants adventure 2 fancy pants adventure 2",
-      "coverPart": 4
+      "searchText": "fancy pants adventure 2 fancy pants adventure 2"
     },
     {
       "folder": "Fancy Pants Adventure 3",
@@ -2067,9 +2067,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "fancy pants adventure 3 fancy pants adventure 3",
-      "coverPart": 12
+      "searchText": "fancy pants adventure 3 fancy pants adventure 3"
     },
     {
       "folder": "Fancy Pants Adventure 4 Part 1",
@@ -2078,9 +2078,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "fancy pants adventure 4 part 1 fancy pants adventure 4 part 1",
-      "coverPart": 12
+      "searchText": "fancy pants adventure 4 part 1 fancy pants adventure 4 part 1"
     },
     {
       "folder": "Fancy Pants Adventure 4 Part 2",
@@ -2089,9 +2089,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "fancy pants adventure 4 part 2 fancy pants adventure 4 part 2",
-      "coverPart": 3
+      "searchText": "fancy pants adventure 4 part 2 fancy pants adventure 4 part 2"
     },
     {
       "folder": "Fashion Battle",
@@ -2100,9 +2100,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "fashion battle fashion battle",
-      "coverPart": 7
+      "searchText": "fashion battle fashion battle"
     },
     {
       "folder": "FC 25",
@@ -2111,9 +2111,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "fc 25 fc 25",
-      "coverPart": 11
+      "searchText": "fc 25 fc 25"
     },
     {
       "folder": "Fears To Fathom",
@@ -2122,9 +2122,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "fears to fathom fears to fathom",
-      "coverPart": 3
+      "searchText": "fears to fathom fears to fathom"
     },
     {
       "folder": "Find the Alien",
@@ -2133,9 +2133,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "find the alien find the alien",
-      "coverPart": 6
+      "searchText": "find the alien find the alien"
     },
     {
       "folder": "Fire and Frost Master",
@@ -2144,9 +2144,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "fire and frost master fire and frost master",
-      "coverPart": 4
+      "searchText": "fire and frost master fire and frost master"
     },
     {
       "folder": "Fireboy and Watergirl 2",
@@ -2155,9 +2155,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "fireboy and watergirl 2 fireboy and watergirl 2",
-      "coverPart": 3
+      "searchText": "fireboy and watergirl 2 fireboy and watergirl 2"
     },
     {
       "folder": "Fireboy and Watergirl 3",
@@ -2166,9 +2166,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "fireboy and watergirl 3 fireboy and watergirl 3",
-      "coverPart": 4
+      "searchText": "fireboy and watergirl 3 fireboy and watergirl 3"
     },
     {
       "folder": "Five Nights at Candy's 1",
@@ -2177,9 +2177,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "five nights at candy's 1 five nights at candy's 1",
-      "coverPart": 12
+      "searchText": "five nights at candy's 1 five nights at candy's 1"
     },
     {
       "folder": "Five Nights at Candy's 2",
@@ -2188,9 +2188,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "five nights at candy's 2 five nights at candy's 2",
-      "coverPart": 4
+      "searchText": "five nights at candy's 2 five nights at candy's 2"
     },
     {
       "folder": "Five Nights at Freddys Ultimate Custom Night",
@@ -2199,9 +2199,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "five nights at freddys ultimate custom night five nights at freddys ultimate custom night",
-      "coverPart": 11
+      "searchText": "five nights at freddys ultimate custom night five nights at freddys ultimate custom night"
     },
     {
       "folder": "Five Nights at FrickBears 3",
@@ -2210,9 +2210,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "five nights at frickbears 3 five nights at frickbears 3",
-      "coverPart": 9
+      "searchText": "five nights at frickbears 3 five nights at frickbears 3"
     },
     {
       "folder": "Five Nights at Winston's",
@@ -2221,9 +2221,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "five nights at winston's five nights at winston's",
-      "coverPart": 8
+      "searchText": "five nights at winston's five nights at winston's"
     },
     {
       "folder": "Flambe Game Jsembed",
@@ -2232,9 +2232,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "flambe game jsembed flambe game jsembed",
-      "coverPart": 8
+      "searchText": "flambe game jsembed flambe game jsembed"
     },
     {
       "folder": "Flappy Bird",
@@ -2243,9 +2243,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "flappy bird flappy bird",
-      "coverPart": 11
+      "searchText": "flappy bird flappy bird"
     },
     {
       "folder": "Flappy Dunk",
@@ -2254,9 +2254,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "flappy dunk flappy dunk",
-      "coverPart": 9
+      "searchText": "flappy dunk flappy dunk"
     },
     {
       "folder": "Flick Goal",
@@ -2265,9 +2265,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "flick goal flick goal",
-      "coverPart": 3
+      "searchText": "flick goal flick goal"
     },
     {
       "folder": "Flip Master",
@@ -2276,9 +2276,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "flip master flip master",
-      "coverPart": 3
+      "searchText": "flip master flip master"
     },
     {
       "folder": "FNAF",
@@ -2287,9 +2287,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "fnaf fnaf",
-      "coverPart": 6
+      "searchText": "fnaf fnaf"
     },
     {
       "folder": "FNAF 2",
@@ -2298,9 +2298,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "fnaf 2 fnaf 2",
-      "coverPart": 4
+      "searchText": "fnaf 2 fnaf 2"
     },
     {
       "folder": "FNAF 3",
@@ -2309,9 +2309,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "fnaf 3 fnaf 3",
-      "coverPart": 9
+      "searchText": "fnaf 3 fnaf 3"
     },
     {
       "folder": "FNAF 4",
@@ -2320,9 +2320,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "fnaf 4 fnaf 4",
-      "coverPart": 10
+      "searchText": "fnaf 4 fnaf 4"
     },
     {
       "folder": "FNaF_ Ultimate Custom Night",
@@ -2331,9 +2331,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "fnaf_ ultimate custom night fnaf ultimate custom night",
-      "coverPart": 9
+      "searchText": "fnaf_ ultimate custom night fnaf ultimate custom night"
     },
     {
       "folder": "FNF Cyber Sensation Friday Night Funkin",
@@ -2342,9 +2342,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "fnf cyber sensation friday night funkin fnf cyber sensation friday night funkin",
-      "coverPart": 9
+      "searchText": "fnf cyber sensation friday night funkin fnf cyber sensation friday night funkin"
     },
     {
       "folder": "FNF_ Lobotomy Dash Funkin'",
@@ -2353,9 +2353,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "fnf_ lobotomy dash funkin' fnf lobotomy dash funkin'",
-      "coverPart": 7
+      "searchText": "fnf_ lobotomy dash funkin' fnf lobotomy dash funkin'"
     },
     {
       "folder": "FNF_ Mario Funk Mix",
@@ -2364,9 +2364,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "fnf_ mario funk mix fnf mario funk mix",
-      "coverPart": 6
+      "searchText": "fnf_ mario funk mix fnf mario funk mix"
     },
     {
       "folder": "FNF_ Seeks Cool Deltarune",
@@ -2375,9 +2375,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "fnf_ seeks cool deltarune fnf seeks cool deltarune",
-      "coverPart": 8
+      "searchText": "fnf_ seeks cool deltarune fnf seeks cool deltarune"
     },
     {
       "folder": "FNF Soft Online Friday Night Funkin",
@@ -2386,9 +2386,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "fnf soft online friday night funkin fnf soft online friday night funkin",
-      "coverPart": 2
+      "searchText": "fnf soft online friday night funkin fnf soft online friday night funkin"
     },
     {
       "folder": "FNF vs Henry Stickmin",
@@ -2397,9 +2397,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "fnf vs henry stickmin fnf vs henry stickmin",
-      "coverPart": 2
+      "searchText": "fnf vs henry stickmin fnf vs henry stickmin"
     },
     {
       "folder": "FNF vs Imposter V4",
@@ -2408,9 +2408,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "fnf vs imposter v4 fnf vs imposter v4",
-      "coverPart": 3
+      "searchText": "fnf vs imposter v4 fnf vs imposter v4"
     },
     {
       "folder": "FNF vs Packman",
@@ -2419,9 +2419,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "fnf vs packman fnf vs packman",
-      "coverPart": 10
+      "searchText": "fnf vs packman fnf vs packman"
     },
     {
       "folder": "FNF vs Pibby Corrupted",
@@ -2430,9 +2430,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "fnf vs pibby corrupted fnf vs pibby corrupted",
-      "coverPart": 2
+      "searchText": "fnf vs pibby corrupted fnf vs pibby corrupted"
     },
     {
       "folder": "FNF vs Shaggy",
@@ -2441,9 +2441,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "fnf vs shaggy fnf vs shaggy",
-      "coverPart": 7
+      "searchText": "fnf vs shaggy fnf vs shaggy"
     },
     {
       "folder": "FNF vs Super Mario Bros",
@@ -2452,9 +2452,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "fnf vs super mario bros fnf vs super mario bros",
-      "coverPart": 10
+      "searchText": "fnf vs super mario bros fnf vs super mario bros"
     },
     {
       "folder": "Football Bros",
@@ -2463,9 +2463,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "football bros football bros",
-      "coverPart": 4
+      "searchText": "football bros football bros"
     },
     {
       "folder": "Fork N Sausage",
@@ -2474,9 +2474,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "fork n sausage fork n sausage",
-      "coverPart": 11
+      "searchText": "fork n sausage fork n sausage"
     },
     {
       "folder": "free-pirate-battle-royale-game",
@@ -2486,9 +2486,9 @@
         "privacypolicy.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "free-pirate-battle-royale-game free pirate battle royale game",
-      "coverPart": 3
+      "searchText": "free-pirate-battle-royale-game free pirate battle royale game"
     },
     {
       "folder": "Free Plinko Game Online Play and Win Instant Rewards",
@@ -2497,9 +2497,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "free plinko game online play and win instant rewards free plinko game online play and win instant rewards",
-      "coverPart": 12
+      "searchText": "free plinko game online play and win instant rewards free plinko game online play and win instant rewards"
     },
     {
       "folder": "Friday Night Flashing",
@@ -2508,9 +2508,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "friday night flashing friday night flashing",
-      "coverPart": 11
+      "searchText": "friday night flashing friday night flashing"
     },
     {
       "folder": "Friday Night Funkin",
@@ -2519,9 +2519,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin friday night funkin",
-      "coverPart": 11
+      "searchText": "friday night funkin friday night funkin"
     },
     {
       "folder": "Friday Night Funkin B Sides",
@@ -2530,9 +2530,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin b sides friday night funkin b sides",
-      "coverPart": 10
+      "searchText": "friday night funkin b sides friday night funkin b sides"
     },
     {
       "folder": "Friday Night Funkin Kade Engine",
@@ -2541,9 +2541,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin kade engine friday night funkin kade engine",
-      "coverPart": 7
+      "searchText": "friday night funkin kade engine friday night funkin kade engine"
     },
     {
       "folder": "Friday Night Funkin Lullaby",
@@ -2552,9 +2552,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin lullaby friday night funkin lullaby",
-      "coverPart": 7
+      "searchText": "friday night funkin lullaby friday night funkin lullaby"
     },
     {
       "folder": "Friday Night Funkin Neo",
@@ -2563,9 +2563,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin neo friday night funkin neo",
-      "coverPart": 4
+      "searchText": "friday night funkin neo friday night funkin neo"
     },
     {
       "folder": "Friday Night Funkin Psych Engine",
@@ -2574,9 +2574,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin psych engine friday night funkin psych engine",
-      "coverPart": 6
+      "searchText": "friday night funkin psych engine friday night funkin psych engine"
     },
     {
       "folder": "Friday Night Funkin Psych Engine 2",
@@ -2585,9 +2585,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin psych engine 2 friday night funkin psych engine 2",
-      "coverPart": 6
+      "searchText": "friday night funkin psych engine 2 friday night funkin psych engine 2"
     },
     {
       "folder": "Friday Night Funkin Psych Engine 3",
@@ -2596,9 +2596,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin psych engine 3 friday night funkin psych engine 3",
-      "coverPart": 9
+      "searchText": "friday night funkin psych engine 3 friday night funkin psych engine 3"
     },
     {
       "folder": "Friday Night Funkin Sarvente's Mid Fight Masses",
@@ -2607,9 +2607,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin sarvente's mid fight masses friday night funkin sarvente's mid fight masses",
-      "coverPart": 10
+      "searchText": "friday night funkin sarvente's mid fight masses friday night funkin sarvente's mid fight masses"
     },
     {
       "folder": "Friday Night Funkin V's Whitty",
@@ -2618,9 +2618,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin v's whitty friday night funkin v's whitty",
-      "coverPart": 2
+      "searchText": "friday night funkin v's whitty friday night funkin v's whitty"
     },
     {
       "folder": "Friday Night Funkin vs Hatsune Miku",
@@ -2629,9 +2629,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin vs hatsune miku friday night funkin vs hatsune miku",
-      "coverPart": 4
+      "searchText": "friday night funkin vs hatsune miku friday night funkin vs hatsune miku"
     },
     {
       "folder": "Friday Night Funkin vs Hex",
@@ -2640,9 +2640,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin vs hex friday night funkin vs hex",
-      "coverPart": 8
+      "searchText": "friday night funkin vs hex friday night funkin vs hex"
     },
     {
       "folder": "Friday Night Funkin vs Packman",
@@ -2651,9 +2651,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin vs packman friday night funkin vs packman",
-      "coverPart": 11
+      "searchText": "friday night funkin vs packman friday night funkin vs packman"
     },
     {
       "folder": "Friday Night Funkin vs Tricky",
@@ -2662,9 +2662,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin vs tricky friday night funkin vs tricky",
-      "coverPart": 2
+      "searchText": "friday night funkin vs tricky friday night funkin vs tricky"
     },
     {
       "folder": "Friday Night Funkin'_ FIRE IN THE HOLE_ Lobotomy Dash Funkin'",
@@ -2673,9 +2673,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "friday night funkin'_ fire in the hole_ lobotomy dash funkin' friday night funkin' fire in the hole lobotomy dash funkin'",
-      "coverPart": 3
+      "searchText": "friday night funkin'_ fire in the hole_ lobotomy dash funkin' friday night funkin' fire in the hole lobotomy dash funkin'"
     },
     {
       "folder": "Fruit Merge",
@@ -2684,9 +2684,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "fruit merge fruit merge",
-      "coverPart": 11
+      "searchText": "fruit merge fruit merge"
     },
     {
       "folder": "Fruit Ninja",
@@ -2695,9 +2695,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "fruit ninja fruit ninja",
-      "coverPart": 2
+      "searchText": "fruit ninja fruit ninja"
     },
     {
       "folder": "Game 22417",
@@ -2706,9 +2706,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "game 22417 game 22417",
-      "coverPart": 10
+      "searchText": "game 22417 game 22417"
     },
     {
       "folder": "Game 22808",
@@ -2717,9 +2717,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "game 22808 game 22808",
-      "coverPart": 7
+      "searchText": "game 22808 game 22808"
     },
     {
       "folder": "Game 24807",
@@ -2728,9 +2728,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "game 24807 game 24807",
-      "coverPart": 2
+      "searchText": "game 24807 game 24807"
     },
     {
       "folder": "Game 24859",
@@ -2739,9 +2739,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "game 24859 game 24859",
-      "coverPart": 7
+      "searchText": "game 24859 game 24859"
     },
     {
       "folder": "Game 24899",
@@ -2750,9 +2750,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "game 24899 game 24899",
-      "coverPart": 11
+      "searchText": "game 24899 game 24899"
     },
     {
       "folder": "Game 24949",
@@ -2761,9 +2761,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "game 24949 game 24949",
-      "coverPart": 8
+      "searchText": "game 24949 game 24949"
     },
     {
       "folder": "Game 24954",
@@ -2772,9 +2772,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "game 24954 game 24954",
-      "coverPart": 9
+      "searchText": "game 24954 game 24954"
     },
     {
       "folder": "Game 26642",
@@ -2783,9 +2783,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "game 26642 game 26642",
-      "coverPart": 8
+      "searchText": "game 26642 game 26642"
     },
     {
       "folder": "Game 27060",
@@ -2794,9 +2794,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "game 27060 game 27060",
-      "coverPart": 11
+      "searchText": "game 27060 game 27060"
     },
     {
       "folder": "Game 27062",
@@ -2805,9 +2805,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "game 27062 game 27062",
-      "coverPart": 4
+      "searchText": "game 27062 game 27062"
     },
     {
       "folder": "Games",
@@ -2816,9 +2816,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "games games",
-      "coverPart": 11
+      "searchText": "games games"
     },
     {
       "folder": "Geometry Dash",
@@ -2827,9 +2827,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "geometry dash geometry dash",
-      "coverPart": 2
+      "searchText": "geometry dash geometry dash"
     },
     {
       "folder": "Geometry Dash Lite",
@@ -2838,9 +2838,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "geometry dash lite geometry dash lite",
-      "coverPart": 8
+      "searchText": "geometry dash lite geometry dash lite"
     },
     {
       "folder": "Getaway Shooter",
@@ -2849,9 +2849,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "getaway shooter getaway shooter",
-      "coverPart": 2
+      "searchText": "getaway shooter getaway shooter"
     },
     {
       "folder": "Getaway Shootout",
@@ -2860,9 +2860,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "getaway shootout getaway shootout",
-      "coverPart": 9
+      "searchText": "getaway shootout getaway shootout"
     },
     {
       "folder": "Getting Over It with Bennett Foddy",
@@ -2871,9 +2871,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "getting over it with bennett foddy getting over it with bennett foddy",
-      "coverPart": 9
+      "searchText": "getting over it with bennett foddy getting over it with bennett foddy"
     },
     {
       "folder": "Giant Wanted",
@@ -2882,9 +2882,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "giant wanted giant wanted",
-      "coverPart": 11
+      "searchText": "giant wanted giant wanted"
     },
     {
       "folder": "Gladihoppers",
@@ -2893,9 +2893,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "gladihoppers gladihoppers",
-      "coverPart": 12
+      "searchText": "gladihoppers gladihoppers"
     },
     {
       "folder": "gladihoppers-igroutka-ru",
@@ -2904,9 +2904,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "gladihoppers-igroutka-ru gladihoppers igroutka ru",
-      "coverPart": 6
+      "searchText": "gladihoppers-igroutka-ru gladihoppers igroutka ru"
     },
     {
       "folder": "Gobble",
@@ -2915,9 +2915,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "gobble gobble",
-      "coverPart": 8
+      "searchText": "gobble gobble"
     },
     {
       "folder": "God's Flesh",
@@ -2926,9 +2926,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "god's flesh god's flesh",
-      "coverPart": 2
+      "searchText": "god's flesh god's flesh"
     },
     {
       "folder": "Going Balls",
@@ -2937,9 +2937,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "going balls going balls",
-      "coverPart": 3
+      "searchText": "going balls going balls"
     },
     {
       "folder": "Google Baseball",
@@ -2948,9 +2948,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "google baseball google baseball",
-      "coverPart": 2
+      "searchText": "google baseball google baseball"
     },
     {
       "folder": "Google Feud",
@@ -2959,9 +2959,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "google feud google feud",
-      "coverPart": 6
+      "searchText": "google feud google feud"
     },
     {
       "folder": "Google Gnomes",
@@ -2970,9 +2970,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "google gnomes google gnomes",
-      "coverPart": 12
+      "searchText": "google gnomes google gnomes"
     },
     {
       "folder": "Google Snake",
@@ -2981,9 +2981,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "google snake google snake",
-      "coverPart": 9
+      "searchText": "google snake google snake"
     },
     {
       "folder": "Gorilla Tag",
@@ -2992,9 +2992,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "gorilla tag gorilla tag",
-      "coverPart": 7
+      "searchText": "gorilla tag gorilla tag"
     },
     {
       "folder": "Granny",
@@ -3003,9 +3003,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "granny granny",
-      "coverPart": 8
+      "searchText": "granny granny"
     },
     {
       "folder": "Granny 2",
@@ -3014,9 +3014,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "granny 2 granny 2",
-      "coverPart": 2
+      "searchText": "granny 2 granny 2"
     },
     {
       "folder": "Granny 3",
@@ -3025,9 +3025,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "granny 3 granny 3",
-      "coverPart": 8
+      "searchText": "granny 3 granny 3"
     },
     {
       "folder": "Growden.io",
@@ -3036,9 +3036,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "growden.io growden.io",
-      "coverPart": 2
+      "searchText": "growden.io growden.io"
     },
     {
       "folder": "GTA 3",
@@ -3047,9 +3047,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "gta 3 gta 3",
-      "coverPart": 10
+      "searchText": "gta 3 gta 3"
     },
     {
       "folder": "GTA-San-Andreas",
@@ -3058,9 +3058,9 @@
         "index.html"
       ],
       "coverPath": "cover.webp",
+      "coverPart": 5,
       "coverManifestKnown": true,
-      "searchText": "gta san andreas grand theft auto san andreas gta sa",
-      "coverPart": 5
+      "searchText": "gta san andreas grand theft auto san andreas gta sa"
     },
     {
       "folder": "GTA-Vice-City",
@@ -3069,9 +3069,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "gta-vice-city gta vice city",
-      "coverPart": 12
+      "searchText": "gta-vice-city gta vice city"
     },
     {
       "folder": "Guess Their Answer",
@@ -3080,9 +3080,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "guess their answer guess their answer",
-      "coverPart": 12
+      "searchText": "guess their answer guess their answer"
     },
     {
       "folder": "Gun Clone",
@@ -3091,9 +3091,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "gun clone gun clone",
-      "coverPart": 8
+      "searchText": "gun clone gun clone"
     },
     {
       "folder": "Gun Mayhem",
@@ -3102,9 +3102,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "gun mayhem gun mayhem",
-      "coverPart": 7
+      "searchText": "gun mayhem gun mayhem"
     },
     {
       "folder": "Gun Mayhem 2",
@@ -3113,9 +3113,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "gun mayhem 2 gun mayhem 2",
-      "coverPart": 11
+      "searchText": "gun mayhem 2 gun mayhem 2"
     },
     {
       "folder": "Gunspin",
@@ -3124,9 +3124,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "gunspin gunspin",
-      "coverPart": 12
+      "searchText": "gunspin gunspin"
     },
     {
       "folder": "Half Life",
@@ -3137,9 +3137,9 @@
         "xash.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "half life half life",
-      "coverPart": 9
+      "searchText": "half life half life"
     },
     {
       "folder": "Happy Sheepies",
@@ -3148,9 +3148,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "happy sheepies happy sheepies",
-      "coverPart": 7
+      "searchText": "happy sheepies happy sheepies"
     },
     {
       "folder": "Harvest.io",
@@ -3159,9 +3159,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "harvest.io harvest.io",
-      "coverPart": 11
+      "searchText": "harvest.io harvest.io"
     },
     {
       "folder": "Hide N Seek",
@@ -3170,9 +3170,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "hide n seek hide n seek",
-      "coverPart": 8
+      "searchText": "hide n seek hide n seek"
     },
     {
       "folder": "Highway Racer 2",
@@ -3181,9 +3181,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "highway racer 2 highway racer 2",
-      "coverPart": 8
+      "searchText": "highway racer 2 highway racer 2"
     },
     {
       "folder": "Hill Climb Racing Lite",
@@ -3192,9 +3192,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "hill climb racing lite hill climb racing lite",
-      "coverPart": 6
+      "searchText": "hill climb racing lite hill climb racing lite"
     },
     {
       "folder": "Hit Single Real",
@@ -3203,9 +3203,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "hit single real hit single real",
-      "coverPart": 3
+      "searchText": "hit single real hit single real"
     },
     {
       "folder": "Hollow Knight",
@@ -3216,9 +3216,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "hollow knight hollow knight",
-      "coverPart": 8
+      "searchText": "hollow knight hollow knight"
     },
     {
       "folder": "Hollow Knight Silksong",
@@ -3227,9 +3227,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "hollow knight silksong hollow knight silksong",
-      "coverPart": 11
+      "searchText": "hollow knight silksong hollow knight silksong"
     },
     {
       "folder": "HorseyGame",
@@ -3238,9 +3238,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "horseygame horseygame",
-      "coverPart": 3
+      "searchText": "horseygame horseygame"
     },
     {
       "folder": "Hotline Miami",
@@ -3249,9 +3249,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "hotline miami hotline miami",
-      "coverPart": 11
+      "searchText": "hotline miami hotline miami"
     },
     {
       "folder": "House of Hazards",
@@ -3261,9 +3261,9 @@
         "ubg235.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "house of hazards house of hazards",
-      "coverPart": 10
+      "searchText": "house of hazards house of hazards"
     },
     {
       "folder": "Human Expenditure Program",
@@ -3272,9 +3272,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "human expenditure program human expenditure program",
-      "coverPart": 10
+      "searchText": "human expenditure program human expenditure program"
     },
     {
       "folder": "Hype",
@@ -3283,9 +3283,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "hype hype",
-      "coverPart": 6
+      "searchText": "hype hype"
     },
     {
       "folder": "I Woke Up Next to You Again",
@@ -3294,9 +3294,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "i woke up next to you again i woke up next to you again",
-      "coverPart": 11
+      "searchText": "i woke up next to you again i woke up next to you again"
     },
     {
       "folder": "Ice Age Baby",
@@ -3305,9 +3305,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "ice age baby ice age baby",
-      "coverPart": 4
+      "searchText": "ice age baby ice age baby"
     },
     {
       "folder": "Idle Breakout",
@@ -3316,9 +3316,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "idle breakout idle breakout",
-      "coverPart": 12
+      "searchText": "idle breakout idle breakout"
     },
     {
       "folder": "Idle Dice",
@@ -3327,9 +3327,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "idle dice idle dice",
-      "coverPart": 7
+      "searchText": "idle dice idle dice"
     },
     {
       "folder": "Idle Lumber Inc",
@@ -3338,9 +3338,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "idle lumber inc idle lumber inc",
-      "coverPart": 8
+      "searchText": "idle lumber inc idle lumber inc"
     },
     {
       "folder": "Idle Mining Empire",
@@ -3349,9 +3349,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "idle mining empire idle mining empire",
-      "coverPart": 12
+      "searchText": "idle mining empire idle mining empire"
     },
     {
       "folder": "Indie Cross",
@@ -3360,9 +3360,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "indie cross indie cross",
-      "coverPart": 8
+      "searchText": "indie cross indie cross"
     },
     {
       "folder": "Infinimoes",
@@ -3371,9 +3371,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "infinimoes infinimoes",
-      "coverPart": 6
+      "searchText": "infinimoes infinimoes"
     },
     {
       "folder": "Jelly Drift",
@@ -3382,9 +3382,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "jelly drift jelly drift",
-      "coverPart": 6
+      "searchText": "jelly drift jelly drift"
     },
     {
       "folder": "Jelly Mario",
@@ -3393,9 +3393,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "jelly mario jelly mario",
-      "coverPart": 6
+      "searchText": "jelly mario jelly mario"
     },
     {
       "folder": "Johnny Trigger",
@@ -3404,9 +3404,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "johnny trigger johnny trigger",
-      "coverPart": 8
+      "searchText": "johnny trigger johnny trigger"
     },
     {
       "folder": "Journey Downhill",
@@ -3415,9 +3415,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "journey downhill journey downhill",
-      "coverPart": 6
+      "searchText": "journey downhill journey downhill"
     },
     {
       "folder": "JustFall.lol",
@@ -3426,9 +3426,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "justfall.lol justfall.lol",
-      "coverPart": 2
+      "searchText": "justfall.lol justfall.lol"
     },
     {
       "folder": "Karlson",
@@ -3437,9 +3437,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "karlson karlson",
-      "coverPart": 10
+      "searchText": "karlson karlson"
     },
     {
       "folder": "Kerbal Space Program",
@@ -3448,9 +3448,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "kerbal space program kerbal space program",
-      "coverPart": 12
+      "searchText": "kerbal space program kerbal space program"
     },
     {
       "folder": "Kindergarten 1",
@@ -3459,9 +3459,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "kindergarten 1 kindergarten 1",
-      "coverPart": 7
+      "searchText": "kindergarten 1 kindergarten 1"
     },
     {
       "folder": "Kindergarten 2",
@@ -3470,9 +3470,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "kindergarten 2 kindergarten 2",
-      "coverPart": 11
+      "searchText": "kindergarten 2 kindergarten 2"
     },
     {
       "folder": "Kindergarten 3",
@@ -3481,9 +3481,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "kindergarten 3 kindergarten 3",
-      "coverPart": 9
+      "searchText": "kindergarten 3 kindergarten 3"
     },
     {
       "folder": "Kitchen Bazar",
@@ -3492,9 +3492,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "kitchen bazar kitchen bazar",
-      "coverPart": 11
+      "searchText": "kitchen bazar kitchen bazar"
     },
     {
       "folder": "Kitty Toy",
@@ -3503,9 +3503,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "kitty toy kitty toy",
-      "coverPart": 11
+      "searchText": "kitty toy kitty toy"
     },
     {
       "folder": "Krabby Katch",
@@ -3514,9 +3514,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "krabby katch krabby katch",
-      "coverPart": 4
+      "searchText": "krabby katch krabby katch"
     },
     {
       "folder": "Lacy's Flash Games",
@@ -3525,9 +3525,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "lacy's flash games lacy's flash games",
-      "coverPart": 9
+      "searchText": "lacy's flash games lacy's flash games"
     },
     {
       "folder": "Learn to Fly",
@@ -3536,9 +3536,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "learn to fly learn to fly",
-      "coverPart": 8
+      "searchText": "learn to fly learn to fly"
     },
     {
       "folder": "Learn To Fly 2",
@@ -3547,9 +3547,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "learn to fly 2 learn to fly 2",
-      "coverPart": 10
+      "searchText": "learn to fly 2 learn to fly 2"
     },
     {
       "folder": "Learn To Fly 3",
@@ -3558,9 +3558,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "learn to fly 3 learn to fly 3",
-      "coverPart": 8
+      "searchText": "learn to fly 3 learn to fly 3"
     },
     {
       "folder": "Learn to Fly Idle",
@@ -3569,9 +3569,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "learn to fly idle learn to fly idle",
-      "coverPart": 2
+      "searchText": "learn to fly idle learn to fly idle"
     },
     {
       "folder": "Line Rider",
@@ -3580,9 +3580,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "line rider line rider",
-      "coverPart": 4
+      "searchText": "line rider line rider"
     },
     {
       "folder": "Little Runmo",
@@ -3591,9 +3591,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "little runmo little runmo",
-      "coverPart": 4
+      "searchText": "little runmo little runmo"
     },
     {
       "folder": "Love Letters",
@@ -3602,9 +3602,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "love letters love letters",
-      "coverPart": 4
+      "searchText": "love letters love letters"
     },
     {
       "folder": "Madalin Stunt Cars 2",
@@ -3613,9 +3613,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "madalin stunt cars 2 madalin stunt cars 2",
-      "coverPart": 12
+      "searchText": "madalin stunt cars 2 madalin stunt cars 2"
     },
     {
       "folder": "Madalin Stunt Cars 3",
@@ -3624,9 +3624,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "madalin stunt cars 3 madalin stunt cars 3",
-      "coverPart": 12
+      "searchText": "madalin stunt cars 3 madalin stunt cars 3"
     },
     {
       "folder": "Madness Combat Project Nexus Classic",
@@ -3635,9 +3635,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "madness combat project nexus classic madness combat project nexus classic",
-      "coverPart": 10
+      "searchText": "madness combat project nexus classic madness combat project nexus classic"
     },
     {
       "folder": "Magic Tiles 3",
@@ -3646,9 +3646,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "magic tiles 3 magic tiles 3",
-      "coverPart": 12
+      "searchText": "magic tiles 3 magic tiles 3"
     },
     {
       "folder": "Mahjong",
@@ -3657,9 +3657,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "mahjong mahjong",
-      "coverPart": 2
+      "searchText": "mahjong mahjong"
     },
     {
       "folder": "Make a SuperBoat",
@@ -3668,9 +3668,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "make a superboat make a superboat",
-      "coverPart": 9
+      "searchText": "make a superboat make a superboat"
     },
     {
       "folder": "Makeover Run",
@@ -3679,9 +3679,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "makeover run makeover run",
-      "coverPart": 7
+      "searchText": "makeover run makeover run"
     },
     {
       "folder": "Maze Speedrun",
@@ -3690,9 +3690,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "maze speedrun maze speedrun",
-      "coverPart": 9
+      "searchText": "maze speedrun maze speedrun"
     },
     {
       "folder": "Mega Car Jumps",
@@ -3701,9 +3701,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "mega car jumps mega car jumps",
-      "coverPart": 8
+      "searchText": "mega car jumps mega car jumps"
     },
     {
       "folder": "Melon Playground",
@@ -3712,9 +3712,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "melon playground melon playground",
-      "coverPart": 7
+      "searchText": "melon playground melon playground"
     },
     {
       "folder": "Merge Harvest",
@@ -3723,9 +3723,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "merge harvest merge harvest",
-      "coverPart": 2
+      "searchText": "merge harvest merge harvest"
     },
     {
       "folder": "Milkman Karlson",
@@ -3734,9 +3734,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "milkman karlson milkman karlson",
-      "coverPart": 7
+      "searchText": "milkman karlson milkman karlson"
     },
     {
       "folder": "Minesweeper Mania",
@@ -3745,9 +3745,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "minesweeper mania minesweeper mania",
-      "coverPart": 6
+      "searchText": "minesweeper mania minesweeper mania"
     },
     {
       "folder": "Minesweeper Plus",
@@ -3756,9 +3756,9 @@
         "MinesweeperPlus.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "minesweeper plus minesweeper plus",
-      "coverPart": 9
+      "searchText": "minesweeper plus minesweeper plus"
     },
     {
       "folder": "MiSide",
@@ -3767,9 +3767,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "miside miside",
-      "coverPart": 4
+      "searchText": "miside miside"
     },
     {
       "folder": "Mizzurna Falls",
@@ -3788,9 +3788,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "mob control html5 mob control html5",
-      "coverPart": 10
+      "searchText": "mob control html5 mob control html5"
     },
     {
       "folder": "Monkey Mart",
@@ -3799,9 +3799,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "monkey mart monkey mart",
-      "coverPart": 2
+      "searchText": "monkey mart monkey mart"
     },
     {
       "folder": "Monster Box 3D",
@@ -3810,9 +3810,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "monster box 3d monster box 3d",
-      "coverPart": 8
+      "searchText": "monster box 3d monster box 3d"
     },
     {
       "folder": "Monster Tracks",
@@ -3821,9 +3821,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "monster tracks monster tracks",
-      "coverPart": 4
+      "searchText": "monster tracks monster tracks"
     },
     {
       "folder": "Morrowind",
@@ -3844,9 +3844,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "moto x3m moto x3m",
-      "coverPart": 6
+      "searchText": "moto x3m moto x3m"
     },
     {
       "folder": "Moto X3M 2",
@@ -3855,9 +3855,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "moto x3m 2 moto x3m 2",
-      "coverPart": 8
+      "searchText": "moto x3m 2 moto x3m 2"
     },
     {
       "folder": "Moto X3M 3",
@@ -3866,9 +3866,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "moto x3m 3 moto x3m 3",
-      "coverPart": 3
+      "searchText": "moto x3m 3 moto x3m 3"
     },
     {
       "folder": "Moto X3M Pool",
@@ -3877,9 +3877,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "moto x3m pool moto x3m pool",
-      "coverPart": 7
+      "searchText": "moto x3m pool moto x3m pool"
     },
     {
       "folder": "moto-x3m-spooky-land",
@@ -3888,9 +3888,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "moto-x3m-spooky-land moto x3m spooky land",
-      "coverPart": 4
+      "searchText": "moto-x3m-spooky-land moto x3m spooky land"
     },
     {
       "folder": "Moto X3M Winter",
@@ -3899,9 +3899,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "moto x3m winter moto x3m winter",
-      "coverPart": 2
+      "searchText": "moto x3m winter moto x3m winter"
     },
     {
       "folder": "Mr. Mine",
@@ -3910,9 +3910,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 5,
       "coverManifestKnown": true,
-      "searchText": "mr. mine mr. mine",
-      "coverPart": 5
+      "searchText": "mr. mine mr. mine"
     },
     {
       "folder": "Murder",
@@ -3921,9 +3921,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "murder murder",
-      "coverPart": 8
+      "searchText": "murder murder"
     },
     {
       "folder": "Myteardrop",
@@ -3932,9 +3932,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "myteardrop myteardrop",
-      "coverPart": 2
+      "searchText": "myteardrop myteardrop"
     },
     {
       "folder": "N-Gon",
@@ -3943,9 +3943,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "n-gon n gon",
-      "coverPart": 3
+      "searchText": "n-gon n gon"
     },
     {
       "folder": "Nazi Zombies Portable",
@@ -3954,9 +3954,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "nazi zombies portable nazi zombies portable",
-      "coverPart": 9
+      "searchText": "nazi zombies portable nazi zombies portable"
     },
     {
       "folder": "New Project",
@@ -3965,9 +3965,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "new project new project",
-      "coverPart": 12
+      "searchText": "new project new project"
     },
     {
       "folder": "Nickelodeon",
@@ -3976,9 +3976,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "nickelodeon nickelodeon",
-      "coverPart": 7
+      "searchText": "nickelodeon nickelodeon"
     },
     {
       "folder": "Nijika's Ahoge",
@@ -3987,9 +3987,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "nijika's ahoge nijika's ahoge",
-      "coverPart": 11
+      "searchText": "nijika's ahoge nijika's ahoge"
     },
     {
       "folder": "Ninja vs EvilCorp",
@@ -3998,9 +3998,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "ninja vs evilcorp ninja vs evilcorp",
-      "coverPart": 10
+      "searchText": "ninja vs evilcorp ninja vs evilcorp"
     },
     {
       "folder": "Offroad Mountain Bike",
@@ -4009,9 +4009,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "offroad mountain bike offroad mountain bike",
-      "coverPart": 4
+      "searchText": "offroad mountain bike offroad mountain bike"
     },
     {
       "folder": "Om Nom Run",
@@ -4020,9 +4020,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "om nom run om nom run",
-      "coverPart": 9
+      "searchText": "om nom run om nom run"
     },
     {
       "folder": "Omori",
@@ -4031,9 +4031,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 1,
       "coverManifestKnown": true,
-      "searchText": "omori omori",
-      "coverPart": 1
+      "searchText": "omori omori"
     },
     {
       "folder": "One Way Ticket",
@@ -4042,9 +4042,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "one way ticket one way ticket",
-      "coverPart": 3
+      "searchText": "one way ticket one way ticket"
     },
     {
       "folder": "One Way Ticket 2",
@@ -4053,9 +4053,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "one way ticket 2 one way ticket 2",
-      "coverPart": 4
+      "searchText": "one way ticket 2 one way ticket 2"
     },
     {
       "folder": "Outertale",
@@ -4064,9 +4064,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "outertale outertale",
-      "coverPart": 6
+      "searchText": "outertale outertale"
     },
     {
       "folder": "OvO",
@@ -4076,9 +4076,9 @@
         "sdk.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "ovo ovo",
-      "coverPart": 2
+      "searchText": "ovo ovo"
     },
     {
       "folder": "Ovo 2",
@@ -4087,9 +4087,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "ovo 2 ovo 2",
-      "coverPart": 6
+      "searchText": "ovo 2 ovo 2"
     },
     {
       "folder": "OvO B",
@@ -4098,9 +4098,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "ovo b ovo b",
-      "coverPart": 6
+      "searchText": "ovo b ovo b"
     },
     {
       "folder": "Pac Man Superfast",
@@ -4109,9 +4109,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "pac man superfast pac man superfast",
-      "coverPart": 11
+      "searchText": "pac man superfast pac man superfast"
     },
     {
       "folder": "Papa's Bakeria",
@@ -4120,9 +4120,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "papa's bakeria papa's bakeria",
-      "coverPart": 10
+      "searchText": "papa's bakeria papa's bakeria"
     },
     {
       "folder": "Papa's Burgeria",
@@ -4131,9 +4131,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "papa's burgeria papa's burgeria",
-      "coverPart": 12
+      "searchText": "papa's burgeria papa's burgeria"
     },
     {
       "folder": "Papa's Cheeseria",
@@ -4142,9 +4142,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "papa's cheeseria papa's cheeseria",
-      "coverPart": 7
+      "searchText": "papa's cheeseria papa's cheeseria"
     },
     {
       "folder": "Papa's Cupcakeria",
@@ -4153,9 +4153,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "papa's cupcakeria papa's cupcakeria",
-      "coverPart": 7
+      "searchText": "papa's cupcakeria papa's cupcakeria"
     },
     {
       "folder": "Papa's Donuteria",
@@ -4164,9 +4164,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "papa's donuteria papa's donuteria",
-      "coverPart": 7
+      "searchText": "papa's donuteria papa's donuteria"
     },
     {
       "folder": "Papa's Freezeria",
@@ -4175,9 +4175,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "papa's freezeria papa's freezeria",
-      "coverPart": 4
+      "searchText": "papa's freezeria papa's freezeria"
     },
     {
       "folder": "Papa's Hot Doggeria",
@@ -4186,9 +4186,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "papa's hot doggeria papa's hot doggeria",
-      "coverPart": 12
+      "searchText": "papa's hot doggeria papa's hot doggeria"
     },
     {
       "folder": "Papa's Pancakeria",
@@ -4197,9 +4197,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "papa's pancakeria papa's pancakeria",
-      "coverPart": 12
+      "searchText": "papa's pancakeria papa's pancakeria"
     },
     {
       "folder": "Papa's Pastaria",
@@ -4208,9 +4208,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "papa's pastaria papa's pastaria",
-      "coverPart": 3
+      "searchText": "papa's pastaria papa's pastaria"
     },
     {
       "folder": "Papa's Pizeria",
@@ -4219,9 +4219,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "papa's pizeria papa's pizeria",
-      "coverPart": 9
+      "searchText": "papa's pizeria papa's pizeria"
     },
     {
       "folder": "Papa's Scooperia",
@@ -4230,9 +4230,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "papa's scooperia papa's scooperia",
-      "coverPart": 11
+      "searchText": "papa's scooperia papa's scooperia"
     },
     {
       "folder": "Papa's Sushiria",
@@ -4241,9 +4241,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "papa's sushiria papa's sushiria",
-      "coverPart": 9
+      "searchText": "papa's sushiria papa's sushiria"
     },
     {
       "folder": "Papa's Taco Mia",
@@ -4252,9 +4252,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "papa's taco mia papa's taco mia",
-      "coverPart": 2
+      "searchText": "papa's taco mia papa's taco mia"
     },
     {
       "folder": "Papa's Wingeria",
@@ -4263,9 +4263,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "papa's wingeria papa's wingeria",
-      "coverPart": 10
+      "searchText": "papa's wingeria papa's wingeria"
     },
     {
       "folder": "Paper.io 2",
@@ -4274,9 +4274,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "paper.io 2 paper.io 2",
-      "coverPart": 10
+      "searchText": "paper.io 2 paper.io 2"
     },
     {
       "folder": "Papers Please",
@@ -4285,9 +4285,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "papers please papers please",
-      "coverPart": 6
+      "searchText": "papers please papers please"
     },
     {
       "folder": "Papery Planes",
@@ -4296,9 +4296,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "papery planes papery planes",
-      "coverPart": 3
+      "searchText": "papery planes papery planes"
     },
     {
       "folder": "PaRappa the Rapper",
@@ -4307,9 +4307,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "parappa the rapper parappa the rapper",
-      "coverPart": 4
+      "searchText": "parappa the rapper parappa the rapper"
     },
     {
       "folder": "Parking Fury 3D",
@@ -4318,9 +4318,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "parking fury 3d parking fury 3d",
-      "coverPart": 9
+      "searchText": "parking fury 3d parking fury 3d"
     },
     {
       "folder": "Parking Rush",
@@ -4329,9 +4329,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "parking rush parking rush",
-      "coverPart": 4
+      "searchText": "parking rush parking rush"
     },
     {
       "folder": "People Playground",
@@ -4340,9 +4340,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "people playground people playground",
-      "coverPart": 3
+      "searchText": "people playground people playground"
     },
     {
       "folder": "Pibby Apocalypse",
@@ -4351,9 +4351,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "pibby apocalypse pibby apocalypse",
-      "coverPart": 9
+      "searchText": "pibby apocalypse pibby apocalypse"
     },
     {
       "folder": "Pibby Slop",
@@ -4362,9 +4362,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "pibby slop pibby slop",
-      "coverPart": 3
+      "searchText": "pibby slop pibby slop"
     },
     {
       "folder": "Pixel Gun Survival",
@@ -4373,9 +4373,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "pixel gun survival pixel gun survival",
-      "coverPart": 12
+      "searchText": "pixel gun survival pixel gun survival"
     },
     {
       "folder": "Pizza Tower",
@@ -4384,9 +4384,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "pizza tower pizza tower",
-      "coverPart": 11
+      "searchText": "pizza tower pizza tower"
     },
     {
       "folder": "pizzatron-3000",
@@ -4395,9 +4395,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "pizzatron-3000 pizzatron 3000",
-      "coverPart": 8
+      "searchText": "pizzatron-3000 pizzatron 3000"
     },
     {
       "folder": "Plants vs Zombies",
@@ -4406,9 +4406,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "plants vs zombies plants vs zombies",
-      "coverPart": 9
+      "searchText": "plants vs zombies plants vs zombies"
     },
     {
       "folder": "play-chess-against-stockfish-10-online-for-free",
@@ -4417,9 +4417,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "play-chess-against-stockfish-10-online-for-free play chess against stockfish 10 online for free",
-      "coverPart": 9
+      "searchText": "play-chess-against-stockfish-10-online-for-free play chess against stockfish 10 online for free"
     },
     {
       "folder": "Play Js",
@@ -4428,9 +4428,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "play js play js",
-      "coverPart": 9
+      "searchText": "play js play js"
     },
     {
       "folder": "Pokemon",
@@ -4439,9 +4439,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "pokemon pokemon",
-      "coverPart": 11
+      "searchText": "pokemon pokemon"
     },
     {
       "folder": "Pokemon Emerald",
@@ -4450,9 +4450,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "pokemon emerald pokemon emerald",
-      "coverPart": 9
+      "searchText": "pokemon emerald pokemon emerald"
     },
     {
       "folder": "Pokemon Red Version",
@@ -4461,9 +4461,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "pokemon red version pokemon red version",
-      "coverPart": 4
+      "searchText": "pokemon red version pokemon red version"
     },
     {
       "folder": "Pokey Ball",
@@ -4472,9 +4472,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "pokey ball pokey ball",
-      "coverPart": 6
+      "searchText": "pokey ball pokey ball"
     },
     {
       "folder": "PolyTrack 0.5.2.7",
@@ -4483,9 +4483,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "polytrack 0.5.2.7 polytrack 0.5.2.7",
-      "coverPart": 11
+      "searchText": "polytrack 0.5.2.7 polytrack 0.5.2.7"
     },
     {
       "folder": "PolyTrack 0.6.3",
@@ -4494,9 +4494,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "polytrack 0.6.3 polytrack 0.6.3",
-      "coverPart": 10
+      "searchText": "polytrack 0.6.3 polytrack 0.6.3"
     },
     {
       "folder": "Polytrack 4",
@@ -4505,9 +4505,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "polytrack 4 polytrack 4",
-      "coverPart": 12
+      "searchText": "polytrack 4 polytrack 4"
     },
     {
       "folder": "pool",
@@ -4516,9 +4516,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "pool pool",
-      "coverPart": 9
+      "searchText": "pool pool"
     },
     {
       "folder": "Portal",
@@ -4527,9 +4527,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "portal portal",
-      "coverPart": 6
+      "searchText": "portal portal"
     },
     {
       "folder": "Postal Play Free on the Web",
@@ -4538,9 +4538,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "postal play free on the web postal play free on the web",
-      "coverPart": 6
+      "searchText": "postal play free on the web postal play free on the web"
     },
     {
       "folder": "Pou",
@@ -4549,9 +4549,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "pou pou",
-      "coverPart": 6
+      "searchText": "pou pou"
     },
     {
       "folder": "PvZ2 Gardendless Online 0.4.2",
@@ -4560,9 +4560,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "pvz2 gardendless online 0.4.2 pvz2 gardendless online 0.4.2",
-      "coverPart": 7
+      "searchText": "pvz2 gardendless online 0.4.2 pvz2 gardendless online 0.4.2"
     },
     {
       "folder": "R.E.P.O",
@@ -4571,9 +4571,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "r.e.p.o r.e.p.o",
-      "coverPart": 12
+      "searchText": "r.e.p.o r.e.p.o"
     },
     {
       "folder": "Raft",
@@ -4582,9 +4582,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "raft raft",
-      "coverPart": 11
+      "searchText": "raft raft"
     },
     {
       "folder": "Raft Wars",
@@ -4593,9 +4593,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "raft wars raft wars",
-      "coverPart": 3
+      "searchText": "raft wars raft wars"
     },
     {
       "folder": "Raft Wars 2",
@@ -4604,9 +4604,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "raft wars 2 raft wars 2",
-      "coverPart": 12
+      "searchText": "raft wars 2 raft wars 2"
     },
     {
       "folder": "Ragdoll Archers",
@@ -4615,9 +4615,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "ragdoll archers ragdoll archers",
-      "coverPart": 10
+      "searchText": "ragdoll archers ragdoll archers"
     },
     {
       "folder": "Ragdoll Hit",
@@ -4626,9 +4626,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "ragdoll hit ragdoll hit",
-      "coverPart": 6
+      "searchText": "ragdoll hit ragdoll hit"
     },
     {
       "folder": "Rainbow Obby",
@@ -4637,9 +4637,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "rainbow obby rainbow obby",
-      "coverPart": 3
+      "searchText": "rainbow obby rainbow obby"
     },
     {
       "folder": "Rb College",
@@ -4648,9 +4648,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "rb college rb college",
-      "coverPart": 11
+      "searchText": "rb college rb college"
     },
     {
       "folder": "Recoil",
@@ -4659,9 +4659,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "recoil recoil",
-      "coverPart": 4
+      "searchText": "recoil recoil"
     },
     {
       "folder": "Recoil Unblocked",
@@ -4670,9 +4670,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "recoil unblocked recoil unblocked",
-      "coverPart": 7
+      "searchText": "recoil unblocked recoil unblocked"
     },
     {
       "folder": "Red Ball",
@@ -4681,9 +4681,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "red ball red ball",
-      "coverPart": 8
+      "searchText": "red ball red ball"
     },
     {
       "folder": "Red Ball 2",
@@ -4692,9 +4692,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "red ball 2 red ball 2",
-      "coverPart": 2
+      "searchText": "red ball 2 red ball 2"
     },
     {
       "folder": "Red Ball 3",
@@ -4703,9 +4703,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "red ball 3 red ball 3",
-      "coverPart": 9
+      "searchText": "red ball 3 red ball 3"
     },
     {
       "folder": "Red Ball 4",
@@ -4714,9 +4714,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "red ball 4 red ball 4",
-      "coverPart": 10
+      "searchText": "red ball 4 red ball 4"
     },
     {
       "folder": "Red Ball 4 Vol 2",
@@ -4725,9 +4725,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "red ball 4 vol 2 red ball 4 vol 2",
-      "coverPart": 8
+      "searchText": "red ball 4 vol 2 red ball 4 vol 2"
     },
     {
       "folder": "Red Ball 4 Vol 3",
@@ -4736,9 +4736,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "red ball 4 vol 3 red ball 4 vol 3",
-      "coverPart": 9
+      "searchText": "red ball 4 vol 3 red ball 4 vol 3"
     },
     {
       "folder": "Retro Bowl",
@@ -4748,9 +4748,9 @@
         "production.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "retro bowl retro bowl",
-      "coverPart": 6
+      "searchText": "retro bowl retro bowl"
     },
     {
       "folder": "Riddle School",
@@ -4759,9 +4759,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "riddle school riddle school",
-      "coverPart": 2
+      "searchText": "riddle school riddle school"
     },
     {
       "folder": "Riddle School 2",
@@ -4770,9 +4770,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "riddle school 2 riddle school 2",
-      "coverPart": 2
+      "searchText": "riddle school 2 riddle school 2"
     },
     {
       "folder": "Riddle School 3",
@@ -4781,9 +4781,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "riddle school 3 riddle school 3",
-      "coverPart": 3
+      "searchText": "riddle school 3 riddle school 3"
     },
     {
       "folder": "Riddle School 4",
@@ -4792,9 +4792,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "riddle school 4 riddle school 4",
-      "coverPart": 9
+      "searchText": "riddle school 4 riddle school 4"
     },
     {
       "folder": "Riddle School 5",
@@ -4803,9 +4803,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "riddle school 5 riddle school 5",
-      "coverPart": 4
+      "searchText": "riddle school 5 riddle school 5"
     },
     {
       "folder": "Riddle Transfer",
@@ -4814,9 +4814,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "riddle transfer riddle transfer",
-      "coverPart": 4
+      "searchText": "riddle transfer riddle transfer"
     },
     {
       "folder": "Riddle Transfer 2",
@@ -4825,9 +4825,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "riddle transfer 2 riddle transfer 2",
-      "coverPart": 2
+      "searchText": "riddle transfer 2 riddle transfer 2"
     },
     {
       "folder": "Robot Invasion",
@@ -4836,9 +4836,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "robot invasion robot invasion",
-      "coverPart": 7
+      "searchText": "robot invasion robot invasion"
     },
     {
       "folder": "Rocket League",
@@ -4847,9 +4847,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "rocket league rocket league",
-      "coverPart": 3
+      "searchText": "rocket league rocket league"
     },
     {
       "folder": "Rocket League 2D",
@@ -4858,9 +4858,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "rocket league 2d rocket league 2d",
-      "coverPart": 6
+      "searchText": "rocket league 2d rocket league 2d"
     },
     {
       "folder": "Rooftop Snipers",
@@ -4869,9 +4869,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "rooftop snipers rooftop snipers",
-      "coverPart": 10
+      "searchText": "rooftop snipers rooftop snipers"
     },
     {
       "folder": "Rooftop Snipers 2",
@@ -4880,9 +4880,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "rooftop snipers 2 rooftop snipers 2",
-      "coverPart": 3
+      "searchText": "rooftop snipers 2 rooftop snipers 2"
     },
     {
       "folder": "Room Sort",
@@ -4891,9 +4891,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "room sort room sort",
-      "coverPart": 9
+      "searchText": "room sort room sort"
     },
     {
       "folder": "Ruffle",
@@ -4902,9 +4902,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "ruffle ruffle",
-      "coverPart": 11
+      "searchText": "ruffle ruffle"
     },
     {
       "folder": "Run 1",
@@ -4913,9 +4913,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "run 1 run 1",
-      "coverPart": 10
+      "searchText": "run 1 run 1"
     },
     {
       "folder": "Run 2",
@@ -4924,9 +4924,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "run 2 run 2",
-      "coverPart": 8
+      "searchText": "run 2 run 2"
     },
     {
       "folder": "Run 3",
@@ -4935,9 +4935,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "run 3 run 3",
-      "coverPart": 3
+      "searchText": "run 3 run 3"
     },
     {
       "folder": "Sandboxels",
@@ -4946,9 +4946,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "sandboxels sandboxels",
-      "coverPart": 12
+      "searchText": "sandboxels sandboxels"
     },
     {
       "folder": "Sandspiel",
@@ -4957,9 +4957,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "sandspiel sandspiel",
-      "coverPart": 3
+      "searchText": "sandspiel sandspiel"
     },
     {
       "folder": "Sandtris",
@@ -4968,9 +4968,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "sandtris sandtris",
-      "coverPart": 2
+      "searchText": "sandtris sandtris"
     },
     {
       "folder": "Schoolboy Runaway",
@@ -4979,9 +4979,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "schoolboy runaway schoolboy runaway",
-      "coverPart": 9
+      "searchText": "schoolboy runaway schoolboy runaway"
     },
     {
       "folder": "Scrap Metal 3",
@@ -4990,9 +4990,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "scrap metal 3 scrap metal 3",
-      "coverPart": 2
+      "searchText": "scrap metal 3 scrap metal 3"
     },
     {
       "folder": "Seat Jam 3D",
@@ -5001,9 +5001,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "seat jam 3d seat jam 3d",
-      "coverPart": 6
+      "searchText": "seat jam 3d seat jam 3d"
     },
     {
       "folder": "Shipo.io",
@@ -5012,9 +5012,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "shipo.io shipo.io",
-      "coverPart": 3
+      "searchText": "shipo.io shipo.io"
     },
     {
       "folder": "Shooting Master",
@@ -5023,9 +5023,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "shooting master shooting master",
-      "coverPart": 6
+      "searchText": "shooting master shooting master"
     },
     {
       "folder": "Side Effects",
@@ -5034,9 +5034,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "side effects side effects",
-      "coverPart": 8
+      "searchText": "side effects side effects"
     },
     {
       "folder": "Slender",
@@ -5045,9 +5045,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "slender slender",
-      "coverPart": 4
+      "searchText": "slender slender"
     },
     {
       "folder": "Slice It All",
@@ -5056,9 +5056,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "slice it all slice it all",
-      "coverPart": 7
+      "searchText": "slice it all slice it all"
     },
     {
       "folder": "Slime Rancher Decompiled V0 2 1",
@@ -5067,9 +5067,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "slime rancher decompiled v0 2 1 slime rancher decompiled v0 2 1",
-      "coverPart": 3
+      "searchText": "slime rancher decompiled v0 2 1 slime rancher decompiled v0 2 1"
     },
     {
       "folder": "Slime.io",
@@ -5078,9 +5078,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "slime.io slime.io",
-      "coverPart": 6
+      "searchText": "slime.io slime.io"
     },
     {
       "folder": "Slope",
@@ -5089,9 +5089,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "slope slope",
-      "coverPart": 9
+      "searchText": "slope slope"
     },
     {
       "folder": "Slope 2",
@@ -5100,9 +5100,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "slope 2 slope 2",
-      "coverPart": 2
+      "searchText": "slope 2 slope 2"
     },
     {
       "folder": "Slowroads",
@@ -5111,9 +5111,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "slowroads slowroads",
-      "coverPart": 4
+      "searchText": "slowroads slowroads"
     },
     {
       "folder": "Smash Karts",
@@ -5122,9 +5122,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "smash karts smash karts",
-      "coverPart": 7
+      "searchText": "smash karts smash karts"
     },
     {
       "folder": "Snow Rider 3D",
@@ -5134,9 +5134,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "snow rider 3d snow rider 3d",
-      "coverPart": 6
+      "searchText": "snow rider 3d snow rider 3d"
     },
     {
       "folder": "Soccer Random",
@@ -5145,9 +5145,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "soccer random soccer random",
-      "coverPart": 8
+      "searchText": "soccer random soccer random"
     },
     {
       "folder": "Solar Smash",
@@ -5156,9 +5156,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "solar smash solar smash",
-      "coverPart": 9
+      "searchText": "solar smash solar smash"
     },
     {
       "folder": "Sonic 2 Community's Cut",
@@ -5167,9 +5167,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "sonic 2 community's cut sonic 2 community's cut",
-      "coverPart": 10
+      "searchText": "sonic 2 community's cut sonic 2 community's cut"
     },
     {
       "folder": "Sonic 3 a I R",
@@ -5178,9 +5178,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "sonic 3 a i r sonic 3 a i r",
-      "coverPart": 6
+      "searchText": "sonic 3 a i r sonic 3 a i r"
     },
     {
       "folder": "Sonic Cd",
@@ -5189,9 +5189,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "sonic cd sonic cd",
-      "coverPart": 4
+      "searchText": "sonic cd sonic cd"
     },
     {
       "folder": "Sonic FNF Mod",
@@ -5200,9 +5200,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "sonic fnf mod sonic fnf mod",
-      "coverPart": 3
+      "searchText": "sonic fnf mod sonic fnf mod"
     },
     {
       "folder": "Sonic Mania",
@@ -5211,9 +5211,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "sonic mania sonic mania",
-      "coverPart": 12
+      "searchText": "sonic mania sonic mania"
     },
     {
       "folder": "Sort the Court",
@@ -5222,9 +5222,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "sort the court sort the court",
-      "coverPart": 2
+      "searchText": "sort the court sort the court"
     },
     {
       "folder": "Soundboard",
@@ -5233,9 +5233,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "soundboard soundboard",
-      "coverPart": 11
+      "searchText": "soundboard soundboard"
     },
     {
       "folder": "Spacebar Clicker",
@@ -5244,9 +5244,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "spacebar clicker spacebar clicker",
-      "coverPart": 3
+      "searchText": "spacebar clicker spacebar clicker"
     },
     {
       "folder": "Speed Stars",
@@ -5255,9 +5255,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "speed stars speed stars",
-      "coverPart": 11
+      "searchText": "speed stars speed stars"
     },
     {
       "folder": "Spiderdoll",
@@ -5266,9 +5266,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "spiderdoll spiderdoll",
-      "coverPart": 12
+      "searchText": "spiderdoll spiderdoll"
     },
     {
       "folder": "SpongeBob WereSquirrel",
@@ -5277,9 +5277,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "spongebob weresquirrel spongebob weresquirrel",
-      "coverPart": 11
+      "searchText": "spongebob weresquirrel spongebob weresquirrel"
     },
     {
       "folder": "Stack",
@@ -5288,9 +5288,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "stack stack",
-      "coverPart": 11
+      "searchText": "stack stack"
     },
     {
       "folder": "Stacky Dash",
@@ -5299,9 +5299,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "stacky dash stacky dash",
-      "coverPart": 9
+      "searchText": "stacky dash stacky dash"
     },
     {
       "folder": "State.io",
@@ -5310,9 +5310,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "state.io state.io",
-      "coverPart": 3
+      "searchText": "state.io state.io"
     },
     {
       "folder": "Station 141",
@@ -5321,9 +5321,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "station 141 station 141",
-      "coverPart": 4
+      "searchText": "station 141 station 141"
     },
     {
       "folder": "Station Saturn",
@@ -5332,9 +5332,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "station saturn station saturn",
-      "coverPart": 4
+      "searchText": "station saturn station saturn"
     },
     {
       "folder": "Steal A Brainrot",
@@ -5343,9 +5343,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "steal a brainrot steal a brainrot",
-      "coverPart": 2
+      "searchText": "steal a brainrot steal a brainrot"
     },
     {
       "folder": "Stick With It",
@@ -5354,9 +5354,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "stick with it stick with it",
-      "coverPart": 4
+      "searchText": "stick with it stick with it"
     },
     {
       "folder": "Stickman and Guns",
@@ -5365,9 +5365,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "stickman and guns stickman and guns",
-      "coverPart": 11
+      "searchText": "stickman and guns stickman and guns"
     },
     {
       "folder": "Stickman Boost",
@@ -5376,9 +5376,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "stickman boost stickman boost",
-      "coverPart": 3
+      "searchText": "stickman boost stickman boost"
     },
     {
       "folder": "Stickman Climb",
@@ -5387,9 +5387,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "stickman climb stickman climb",
-      "coverPart": 4
+      "searchText": "stickman climb stickman climb"
     },
     {
       "folder": "Stickman Fight Ragdoll",
@@ -5398,9 +5398,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "stickman fight ragdoll stickman fight ragdoll",
-      "coverPart": 11
+      "searchText": "stickman fight ragdoll stickman fight ragdoll"
     },
     {
       "folder": "Stickman Golf",
@@ -5409,9 +5409,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "stickman golf stickman golf",
-      "coverPart": 12
+      "searchText": "stickman golf stickman golf"
     },
     {
       "folder": "Stickman Hook",
@@ -5420,9 +5420,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "stickman hook stickman hook",
-      "coverPart": 8
+      "searchText": "stickman hook stickman hook"
     },
     {
       "folder": "Subway Surfers",
@@ -5431,9 +5431,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "subway surfers subway surfers",
-      "coverPart": 8
+      "searchText": "subway surfers subway surfers"
     },
     {
       "folder": "Subway Surfers Barcelona",
@@ -5442,9 +5442,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "subway surfers barcelona subway surfers barcelona",
-      "coverPart": 10
+      "searchText": "subway surfers barcelona subway surfers barcelona"
     },
     {
       "folder": "Subway Surfers Beijing",
@@ -5453,9 +5453,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "subway surfers beijing subway surfers beijing",
-      "coverPart": 11
+      "searchText": "subway surfers beijing subway surfers beijing"
     },
     {
       "folder": "Subway Surfers Berlin",
@@ -5464,9 +5464,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "subway surfers berlin subway surfers berlin",
-      "coverPart": 3
+      "searchText": "subway surfers berlin subway surfers berlin"
     },
     {
       "folder": "Subway Surfers Buenos Aires",
@@ -5475,9 +5475,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "subway surfers buenos aires subway surfers buenos aires",
-      "coverPart": 12
+      "searchText": "subway surfers buenos aires subway surfers buenos aires"
     },
     {
       "folder": "Subway Surfers Havana",
@@ -5486,9 +5486,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "subway surfers havana subway surfers havana",
-      "coverPart": 12
+      "searchText": "subway surfers havana subway surfers havana"
     },
     {
       "folder": "Subway Surfers Houston",
@@ -5497,9 +5497,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "subway surfers houston subway surfers houston",
-      "coverPart": 7
+      "searchText": "subway surfers houston subway surfers houston"
     },
     {
       "folder": "Subway Surfers Iceland",
@@ -5508,9 +5508,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "subway surfers iceland subway surfers iceland",
-      "coverPart": 6
+      "searchText": "subway surfers iceland subway surfers iceland"
     },
     {
       "folder": "Subway Surfers London",
@@ -5519,9 +5519,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "subway surfers london subway surfers london",
-      "coverPart": 10
+      "searchText": "subway surfers london subway surfers london"
     },
     {
       "folder": "Subway Surfers Mexico",
@@ -5530,9 +5530,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "subway surfers mexico subway surfers mexico",
-      "coverPart": 2
+      "searchText": "subway surfers mexico subway surfers mexico"
     },
     {
       "folder": "Subway Surfers Miami",
@@ -5541,9 +5541,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "subway surfers miami subway surfers miami",
-      "coverPart": 10
+      "searchText": "subway surfers miami subway surfers miami"
     },
     {
       "folder": "Subway Surfers Monaco",
@@ -5552,9 +5552,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "subway surfers monaco subway surfers monaco",
-      "coverPart": 4
+      "searchText": "subway surfers monaco subway surfers monaco"
     },
     {
       "folder": "Subway Surfers New Orleans",
@@ -5563,9 +5563,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "subway surfers new orleans subway surfers new orleans",
-      "coverPart": 11
+      "searchText": "subway surfers new orleans subway surfers new orleans"
     },
     {
       "folder": "Subway Surfers San Francisco",
@@ -5574,9 +5574,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "subway surfers san francisco subway surfers san francisco",
-      "coverPart": 7
+      "searchText": "subway surfers san francisco subway surfers san francisco"
     },
     {
       "folder": "Subway Surfers St Petersburg",
@@ -5585,9 +5585,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "subway surfers st petersburg subway surfers st petersburg",
-      "coverPart": 8
+      "searchText": "subway surfers st petersburg subway surfers st petersburg"
     },
     {
       "folder": "Subway Surfers Winter Holiday",
@@ -5596,9 +5596,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "subway surfers winter holiday subway surfers winter holiday",
-      "coverPart": 3
+      "searchText": "subway surfers winter holiday subway surfers winter holiday"
     },
     {
       "folder": "Subway Surfers Zurich",
@@ -5607,9 +5607,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "subway surfers zurich subway surfers zurich",
-      "coverPart": 2
+      "searchText": "subway surfers zurich subway surfers zurich"
     },
     {
       "folder": "Super Mario 63",
@@ -5618,9 +5618,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "super mario 63 super mario 63",
-      "coverPart": 10
+      "searchText": "super mario 63 super mario 63"
     },
     {
       "folder": "Super Mario 64",
@@ -5634,9 +5634,9 @@
         "ubg235.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "super mario 64 super mario 64",
-      "coverPart": 3
+      "searchText": "super mario 64 super mario 64"
     },
     {
       "folder": "Super Mario 64 on the Web",
@@ -5645,9 +5645,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "super mario 64 on the web super mario 64 on the web",
-      "coverPart": 4
+      "searchText": "super mario 64 on the web super mario 64 on the web"
     },
     {
       "folder": "Super Mario Bros",
@@ -5656,9 +5656,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "super mario bros super mario bros",
-      "coverPart": 6
+      "searchText": "super mario bros super mario bros"
     },
     {
       "folder": "Superhot",
@@ -5667,9 +5667,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "superhot superhot",
-      "coverPart": 8
+      "searchText": "superhot superhot"
     },
     {
       "folder": "Supermarket 3D",
@@ -5678,9 +5678,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "supermarket 3d supermarket 3d",
-      "coverPart": 11
+      "searchText": "supermarket 3d supermarket 3d"
     },
     {
       "folder": "Supreme Duelist",
@@ -5689,9 +5689,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "supreme duelist supreme duelist",
-      "coverPart": 8
+      "searchText": "supreme duelist supreme duelist"
     },
     {
       "folder": "Survival Race",
@@ -5700,9 +5700,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "survival race survival race",
-      "coverPart": 2
+      "searchText": "survival race survival race"
     },
     {
       "folder": "Sushi Roll",
@@ -5711,9 +5711,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "sushi roll sushi roll",
-      "coverPart": 6
+      "searchText": "sushi roll sushi roll"
     },
     {
       "folder": "Swords and Souls",
@@ -5722,9 +5722,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "swords and souls swords and souls",
-      "coverPart": 11
+      "searchText": "swords and souls swords and souls"
     },
     {
       "folder": "Tall Man Run",
@@ -5733,9 +5733,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "tall man run tall man run",
-      "coverPart": 8
+      "searchText": "tall man run tall man run"
     },
     {
       "folder": "Tank Bat",
@@ -5744,9 +5744,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "tank bat tank bat",
-      "coverPart": 12
+      "searchText": "tank bat tank bat"
     },
     {
       "folder": "Tanuki Sunset",
@@ -5755,9 +5755,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "tanuki sunset tanuki sunset",
-      "coverPart": 12
+      "searchText": "tanuki sunset tanuki sunset"
     },
     {
       "folder": "Tasty Pastry Party",
@@ -5766,9 +5766,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "tasty pastry party tasty pastry party",
-      "coverPart": 10
+      "searchText": "tasty pastry party tasty pastry party"
     },
     {
       "folder": "Tattletail",
@@ -5777,9 +5777,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "tattletail tattletail",
-      "coverPart": 9
+      "searchText": "tattletail tattletail"
     },
     {
       "folder": "Telekinesis",
@@ -5788,9 +5788,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "telekinesis telekinesis",
-      "coverPart": 6
+      "searchText": "telekinesis telekinesis"
     },
     {
       "folder": "Telekinesis Car",
@@ -5799,9 +5799,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "telekinesis car telekinesis car",
-      "coverPart": 3
+      "searchText": "telekinesis car telekinesis car"
     },
     {
       "folder": "Telekinesis Drive",
@@ -5810,9 +5810,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "telekinesis drive telekinesis drive",
-      "coverPart": 10
+      "searchText": "telekinesis drive telekinesis drive"
     },
     {
       "folder": "Temple Run 2",
@@ -5821,9 +5821,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "temple run 2 temple run 2",
-      "coverPart": 3
+      "searchText": "temple run 2 temple run 2"
     },
     {
       "folder": "Territorial.io",
@@ -5832,9 +5832,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "territorial.io territorial.io",
-      "coverPart": 4
+      "searchText": "territorial.io territorial.io"
     },
     {
       "folder": "Thats Not My Neighbor",
@@ -5843,9 +5843,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "thats not my neighbor thats not my neighbor",
-      "coverPart": 11
+      "searchText": "thats not my neighbor thats not my neighbor"
     },
     {
       "folder": "The Binding of Isaac",
@@ -5854,9 +5854,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "the binding of isaac the binding of isaac",
-      "coverPart": 4
+      "searchText": "the binding of isaac the binding of isaac"
     },
     {
       "folder": "The Final Earth 2",
@@ -5865,9 +5865,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "the final earth 2 the final earth 2",
-      "coverPart": 12
+      "searchText": "the final earth 2 the final earth 2"
     },
     {
       "folder": "The Kahrahtay Squid",
@@ -5876,9 +5876,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "the kahrahtay squid the kahrahtay squid",
-      "coverPart": 3
+      "searchText": "the kahrahtay squid the kahrahtay squid"
     },
     {
       "folder": "The Man In The Window",
@@ -5887,9 +5887,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "the man in the window the man in the window",
-      "coverPart": 6
+      "searchText": "the man in the window the man in the window"
     },
     {
       "folder": "The Oregon Trail",
@@ -5898,9 +5898,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "the oregon trail the oregon trail",
-      "coverPart": 12
+      "searchText": "the oregon trail the oregon trail"
     },
     {
       "folder": "The World's Hardest Game",
@@ -5909,9 +5909,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "the world's hardest game the world's hardest game",
-      "coverPart": 7
+      "searchText": "the world's hardest game the world's hardest game"
     },
     {
       "folder": "The World's Hardest Game 3",
@@ -5920,9 +5920,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "the world's hardest game 3 the world's hardest game 3",
-      "coverPart": 11
+      "searchText": "the world's hardest game 3 the world's hardest game 3"
     },
     {
       "folder": "The World's Hardest Game 4",
@@ -5931,9 +5931,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "the world's hardest game 4 the world's hardest game 4",
-      "coverPart": 2
+      "searchText": "the world's hardest game 4 the world's hardest game 4"
     },
     {
       "folder": "They Are Coming",
@@ -5942,9 +5942,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "they are coming they are coming",
-      "coverPart": 8
+      "searchText": "they are coming they are coming"
     },
     {
       "folder": "This Is The Only Level",
@@ -5953,9 +5953,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "this is the only level this is the only level",
-      "coverPart": 12
+      "searchText": "this is the only level this is the only level"
     },
     {
       "folder": "This Is the Only Level 2",
@@ -5964,9 +5964,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "this is the only level 2 this is the only level 2",
-      "coverPart": 4
+      "searchText": "this is the only level 2 this is the only level 2"
     },
     {
       "folder": "Three Goblets",
@@ -5975,9 +5975,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "three goblets three goblets",
-      "coverPart": 9
+      "searchText": "three goblets three goblets"
     },
     {
       "folder": "Tic Tac Toe",
@@ -5986,9 +5986,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "tic tac toe tic tac toe",
-      "coverPart": 12
+      "searchText": "tic tac toe tic tac toe"
     },
     {
       "folder": "Tiletopia",
@@ -5997,9 +5997,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "tiletopia tiletopia",
-      "coverPart": 2
+      "searchText": "tiletopia tiletopia"
     },
     {
       "folder": "Time Shooter",
@@ -6008,9 +6008,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "time shooter time shooter",
-      "coverPart": 11
+      "searchText": "time shooter time shooter"
     },
     {
       "folder": "Time Shooter 2",
@@ -6019,9 +6019,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "time shooter 2 time shooter 2",
-      "coverPart": 10
+      "searchText": "time shooter 2 time shooter 2"
     },
     {
       "folder": "Time Shooter 3",
@@ -6030,9 +6030,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "time shooter 3 time shooter 3",
-      "coverPart": 8
+      "searchText": "time shooter 3 time shooter 3"
     },
     {
       "folder": "Time Shooter 3 Swat",
@@ -6041,9 +6041,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "time shooter 3 swat time shooter 3 swat",
-      "coverPart": 11
+      "searchText": "time shooter 3 swat time shooter 3 swat"
     },
     {
       "folder": "Tiny Fishing",
@@ -6052,9 +6052,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "tiny fishing tiny fishing",
-      "coverPart": 12
+      "searchText": "tiny fishing tiny fishing"
     },
     {
       "folder": "Tomb of the Mask",
@@ -6063,9 +6063,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "tomb of the mask tomb of the mask",
-      "coverPart": 12
+      "searchText": "tomb of the mask tomb of the mask"
     },
     {
       "folder": "Tosstheturtle",
@@ -6074,9 +6074,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "tosstheturtle tosstheturtle",
-      "coverPart": 6
+      "searchText": "tosstheturtle tosstheturtle"
     },
     {
       "folder": "Tower Crash 3D",
@@ -6085,9 +6085,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "tower crash 3d tower crash 3d",
-      "coverPart": 8
+      "searchText": "tower crash 3d tower crash 3d"
     },
     {
       "folder": "Triple Match 3D",
@@ -6096,9 +6096,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "triple match 3d triple match 3d",
-      "coverPart": 10
+      "searchText": "triple match 3d triple match 3d"
     },
     {
       "folder": "Trivia Crack",
@@ -6107,9 +6107,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "trivia crack trivia crack",
-      "coverPart": 7
+      "searchText": "trivia crack trivia crack"
     },
     {
       "folder": "Ttg",
@@ -6118,9 +6118,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "ttg ttg",
-      "coverPart": 7
+      "searchText": "ttg ttg"
     },
     {
       "folder": "Tube Jumpers",
@@ -6129,9 +6129,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "tube jumpers tube jumpers",
-      "coverPart": 6
+      "searchText": "tube jumpers tube jumpers"
     },
     {
       "folder": "Tug of War with Cars",
@@ -6140,9 +6140,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "tug of war with cars tug of war with cars",
-      "coverPart": 9
+      "searchText": "tug of war with cars tug of war with cars"
     },
     {
       "folder": "Turbo Stars",
@@ -6151,9 +6151,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "turbo stars turbo stars",
-      "coverPart": 11
+      "searchText": "turbo stars turbo stars"
     },
     {
       "folder": "Twerk Race 3D",
@@ -6162,9 +6162,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "twerk race 3d twerk race 3d",
-      "coverPart": 6
+      "searchText": "twerk race 3d twerk race 3d"
     },
     {
       "folder": "Twiddlefinger",
@@ -6173,9 +6173,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "twiddlefinger twiddlefinger",
-      "coverPart": 2
+      "searchText": "twiddlefinger twiddlefinger"
     },
     {
       "folder": "Twisted Rope 3D",
@@ -6184,9 +6184,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "twisted rope 3d twisted rope 3d",
-      "coverPart": 9
+      "searchText": "twisted rope 3d twisted rope 3d"
     },
     {
       "folder": "Ultrakill",
@@ -6195,9 +6195,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "ultrakill ultrakill",
-      "coverPart": 10
+      "searchText": "ultrakill ultrakill"
     },
     {
       "folder": "Undertale",
@@ -6206,9 +6206,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "undertale undertale",
-      "coverPart": 7
+      "searchText": "undertale undertale"
     },
     {
       "folder": "Undertale Last Breath Phase 3",
@@ -6217,9 +6217,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "undertale last breath phase 3 undertale last breath phase 3",
-      "coverPart": 8
+      "searchText": "undertale last breath phase 3 undertale last breath phase 3"
     },
     {
       "folder": "Undertale Last Breath Phase One",
@@ -6228,9 +6228,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "undertale last breath phase one undertale last breath phase one",
-      "coverPart": 4
+      "searchText": "undertale last breath phase one undertale last breath phase one"
     },
     {
       "folder": "Undertale Yellow",
@@ -6239,9 +6239,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "undertale yellow undertale yellow",
-      "coverPart": 7
+      "searchText": "undertale yellow undertale yellow"
     },
     {
       "folder": "unidentified-114",
@@ -6250,9 +6250,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "unidentified-114 unidentified 114",
-      "coverPart": 9
+      "searchText": "unidentified-114 unidentified 114"
     },
     {
       "folder": "Unity Webgl Player Gg Kart",
@@ -6261,9 +6261,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "unity webgl player gg kart unity webgl player gg kart",
-      "coverPart": 7
+      "searchText": "unity webgl player gg kart unity webgl player gg kart"
     },
     {
       "folder": "Unity Webgl Player Rerun",
@@ -6272,9 +6272,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "unity webgl player rerun unity webgl player rerun",
-      "coverPart": 2
+      "searchText": "unity webgl player rerun unity webgl player rerun"
     },
     {
       "folder": "Unity Webgl Player Rolling Sky",
@@ -6283,9 +6283,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "unity webgl player rolling sky unity webgl player rolling sky",
-      "coverPart": 6
+      "searchText": "unity webgl player rolling sky unity webgl player rolling sky"
     },
     {
       "folder": "Unity Webgl Player Speed Stars",
@@ -6294,9 +6294,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "unity webgl player speed stars unity webgl player speed stars",
-      "coverPart": 10
+      "searchText": "unity webgl player speed stars unity webgl player speed stars"
     },
     {
       "folder": "Unity Webgl Player Stick with It",
@@ -6305,9 +6305,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "unity webgl player stick with it unity webgl player stick with it",
-      "coverPart": 2
+      "searchText": "unity webgl player stick with it unity webgl player stick with it"
     },
     {
       "folder": "Vex",
@@ -6316,9 +6316,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "vex vex",
-      "coverPart": 6
+      "searchText": "vex vex"
     },
     {
       "folder": "Vex 2",
@@ -6327,9 +6327,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "vex 2 vex 2",
-      "coverPart": 10
+      "searchText": "vex 2 vex 2"
     },
     {
       "folder": "Vex 6",
@@ -6338,9 +6338,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 3,
       "coverManifestKnown": true,
-      "searchText": "vex 6 vex 6",
-      "coverPart": 3
+      "searchText": "vex 6 vex 6"
     },
     {
       "folder": "Volley Random",
@@ -6349,9 +6349,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "volley random volley random",
-      "coverPart": 9
+      "searchText": "volley random volley random"
     },
     {
       "folder": "Vs Qt Mod",
@@ -6360,9 +6360,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "vs qt mod vs qt mod",
-      "coverPart": 6
+      "searchText": "vs qt mod vs qt mod"
     },
     {
       "folder": "waflash",
@@ -6371,9 +6371,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "waflash waflash",
-      "coverPart": 8
+      "searchText": "waflash waflash"
     },
     {
       "folder": "War Regions",
@@ -6382,9 +6382,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 9,
       "coverManifestKnown": true,
-      "searchText": "war regions war regions",
-      "coverPart": 9
+      "searchText": "war regions war regions"
     },
     {
       "folder": "War The Knights",
@@ -6393,9 +6393,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "war the knights war the knights",
-      "coverPart": 10
+      "searchText": "war the knights war the knights"
     },
     {
       "folder": "Weapon Craft Run",
@@ -6404,9 +6404,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "weapon craft run weapon craft run",
-      "coverPart": 10
+      "searchText": "weapon craft run weapon craft run"
     },
     {
       "folder": "Weapon Scale",
@@ -6415,9 +6415,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 2,
       "coverManifestKnown": true,
-      "searchText": "weapon scale weapon scale",
-      "coverPart": 2
+      "searchText": "weapon scale weapon scale"
     },
     {
       "folder": "Web Fishing",
@@ -6426,9 +6426,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "web fishing web fishing",
-      "coverPart": 10
+      "searchText": "web fishing web fishing"
     },
     {
       "folder": "Wheely",
@@ -6437,9 +6437,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "wheely wheely",
-      "coverPart": 8
+      "searchText": "wheely wheely"
     },
     {
       "folder": "Wheely 2",
@@ -6448,9 +6448,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "wheely 2 wheely 2",
-      "coverPart": 6
+      "searchText": "wheely 2 wheely 2"
     },
     {
       "folder": "Wheely 3",
@@ -6459,9 +6459,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "wheely 3 wheely 3",
-      "coverPart": 10
+      "searchText": "wheely 3 wheely 3"
     },
     {
       "folder": "Wheely 4",
@@ -6470,9 +6470,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 4,
       "coverManifestKnown": true,
-      "searchText": "wheely 4 wheely 4",
-      "coverPart": 4
+      "searchText": "wheely 4 wheely 4"
     },
     {
       "folder": "Wheely 5",
@@ -6481,9 +6481,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "wheely 5 wheely 5",
-      "coverPart": 7
+      "searchText": "wheely 5 wheely 5"
     },
     {
       "folder": "Wheely 6",
@@ -6492,9 +6492,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "wheely 6 wheely 6",
-      "coverPart": 12
+      "searchText": "wheely 6 wheely 6"
     },
     {
       "folder": "Wheely 7",
@@ -6503,9 +6503,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "wheely 7 wheely 7",
-      "coverPart": 8
+      "searchText": "wheely 7 wheely 7"
     },
     {
       "folder": "Wheely 8",
@@ -6514,9 +6514,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "wheely 8 wheely 8",
-      "coverPart": 11
+      "searchText": "wheely 8 wheely 8"
     },
     {
       "folder": "Winding Road",
@@ -6525,9 +6525,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "winding road winding road",
-      "coverPart": 11
+      "searchText": "winding road winding road"
     },
     {
       "folder": "Witch Heart",
@@ -6536,9 +6536,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "witch heart witch heart",
-      "coverPart": 8
+      "searchText": "witch heart witch heart"
     },
     {
       "folder": "Wordle",
@@ -6547,9 +6547,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "wordle wordle",
-      "coverPart": 11
+      "searchText": "wordle wordle"
     },
     {
       "folder": "World Box",
@@ -6558,9 +6558,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 10,
       "coverManifestKnown": true,
-      "searchText": "world box world box",
-      "coverPart": 10
+      "searchText": "world box world box"
     },
     {
       "folder": "Wounded Summer Baby",
@@ -6569,9 +6569,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 12,
       "coverManifestKnown": true,
-      "searchText": "wounded summer baby wounded summer baby",
-      "coverPart": 12
+      "searchText": "wounded summer baby wounded summer baby"
     },
     {
       "folder": "Yandere Simulator",
@@ -6580,9 +6580,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "yandere simulator yandere simulator",
-      "coverPart": 8
+      "searchText": "yandere simulator yandere simulator"
     },
     {
       "folder": "Yohoho.io",
@@ -6592,9 +6592,9 @@
         "privacypolicy.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 11,
       "coverManifestKnown": true,
-      "searchText": "yohoho.io yohoho.io",
-      "coverPart": 11
+      "searchText": "yohoho.io yohoho.io"
     },
     {
       "folder": "Yomih",
@@ -6603,9 +6603,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 8,
       "coverManifestKnown": true,
-      "searchText": "yomih yomih",
-      "coverPart": 8
+      "searchText": "yomih yomih"
     },
     {
       "folder": "Youhou Mother",
@@ -6614,9 +6614,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 7,
       "coverManifestKnown": true,
-      "searchText": "youhou mother youhou mother",
-      "coverPart": 7
+      "searchText": "youhou mother youhou mother"
     },
     {
       "folder": "Yume Nikki",
@@ -6625,9 +6625,9 @@
         "index.html"
       ],
       "coverPath": "cover.png",
+      "coverPart": 6,
       "coverManifestKnown": true,
-      "searchText": "yume nikki yume nikki",
-      "coverPart": 6
+      "searchText": "yume nikki yume nikki"
     }
   ]
 }
