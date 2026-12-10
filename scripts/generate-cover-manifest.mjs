@@ -4,6 +4,7 @@ import { join } from 'node:path';
 const ignoredDirectories = new Set([
   '.github',
   '.cdn',
+  'cloudflare',
   'repair-reports',
   'scripts',
   'third-party-licenses',
