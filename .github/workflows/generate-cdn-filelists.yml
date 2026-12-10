@@ -45,19 +45,25 @@ jobs:
             const skipped = [];
             let cursor = 0;
             let completed = 0;
-            const workers = Array.from({ length: 4 }, async () => {
+            const workers = Array.from({ length: 2 }, async () => {
               while (cursor < records.length) {
                 const index = cursor++;
                 const record = records[index];
                 if (!record || typeof record.folder !== 'string' ||
-                    !/^[0-9a-f]{40}$/i.test(record.sha || '') ||
                     !Number.isSafeInteger(record.files) || record.files < 0 ||
                     !Number.isSafeInteger(record.bytes) || record.bytes < 0) {
                   throw new Error('Invalid pinned folder inventory record at index ' + index + '.');
                 }
+                if (!/^[0-9a-f]{40}$/i.test(record.sha || '')) {
+                  skipped.push({ folder:record.folder, reason:'External folder has no Git tree SHA.' });
+                  core.warning('Skipped "' + record.folder + '": external folder has no Git tree SHA.');
+                  continue;
+                }
 
                 let tree;
                 try {
+                  // Stay under GitHub's secondary request-rate limit.
+                  await new Promise(resolve => setTimeout(resolve, 1000));
                   const treeResponse = await github.rest.git.getTree({
                     owner, repo, tree_sha: record.sha, recursive: '1'
                   });
@@ -92,19 +98,16 @@ jobs:
                   treeSha: record.sha,
                   files
                 };
-                const blob = await github.rest.git.createBlob({
-                  owner, repo,
-                  content: JSON.stringify(fileList),
-                  encoding: 'utf-8'
-                });
+                // Inline the small JSON file in one Git tree request instead of creating
+                // hundreds of separate blobs, which triggers GitHub's secondary API limit.
                 elements[index] = {
                   path: '.cdn/file-lists/' + record.sha + '.json',
                   mode: '100644',
                   type: 'blob',
-                  sha: blob.data.sha
+                  content: JSON.stringify(fileList)
                 };
                 completed++;
-                if (completed % 25 === 0 || completed === records.length) {
+                if (completed % 25 === 0 || completed === records.length - skipped.length) {
                   core.info('Created verified file lists: ' + completed + ' / ' + records.length);
                 }
               }
