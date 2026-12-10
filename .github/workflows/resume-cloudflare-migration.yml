@@ -1,4 +1,4 @@
-name: Resume Cloudflare game migration
+name: Resume pending CDN partitions
 
 on:
   workflow_dispatch:
@@ -12,33 +12,23 @@ permissions:
   contents: read
 
 jobs:
-  resume-part-5:
+  resume-pending:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 8
     steps:
-      - name: Resume Part 5 and monitor upload completion
+      - name: Re-arm all pending partition Durable Objects
         shell: bash
         run: |
           set -euo pipefail
           base="https://cdn-pt5-transfer.humming6ird-9.workers.dev"
-          echo "Requesting a safe resume of Part 5..."
-          curl --fail --silent --show-error --retry 3 --retry-all-errors \
-            "$base/api/resume?part=5&confirm=1"
-          echo
-          for attempt in $(seq 1 120); do
-            status="$(curl --fail --silent --show-error "$base/api/status?part=5")"
-            echo "[$attempt/120] Part 5 status: $status"
-            phase="$(printf '%s' "$status" | jq -r '.phase // "unknown"')"
-            state="$(printf '%s' "$status" | jq -r '.status // "unknown"')"
-            if [ "$state" = "error" ]; then
-              echo "::error::Part 5 stopped with an upload error."
-              exit 1
-            fi
-            if [ "$phase" = "awaiting-deploy" ] || [ "$phase" = "done" ]; then
-              echo "Part 5 reached $phase."
-              exit 0
-            fi
-            sleep 10
+          for part in $(seq 1 12); do
+            echo "Resuming or re-arming Part $part..."
+            curl --fail --silent --show-error --retry 3 --retry-all-errors \
+              "$base/api/resume?part=$part&confirm=1"
+            echo
           done
-          echo "::error::Part 5 did not reach the deployment handoff during the monitoring window."
-          exit 1
+          echo "Current migration status:"
+          for part in $(seq 1 12); do
+            status="$(curl --fail --silent --show-error "$base/api/status?part=$part")"
+            echo "Part $part: $status"
+          done
