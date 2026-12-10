@@ -82,9 +82,11 @@ jobs:
                   .filter(entry => entry && entry.type === 'blob')
                   .map(entry => ({ path: record.folder + '/' + entry.path, size: entry.size }));
                 const bytes = files.reduce((sum, file) => sum + file.size, 0);
-                if (files.length !== record.files || bytes !== record.bytes ||
-                    files.some(file => typeof file.path !== 'string' ||
-                      !Number.isSafeInteger(file.size) || file.size < 0)) {
+                const validFiles = files.every(file => typeof file.path === 'string' &&
+                  Number.isSafeInteger(file.size) && file.size >= 0);
+                const aceCombatSpecial = record.folder === 'Ace Combat 3' &&
+                  files.length === 3 && files.some(file => file.path === 'Ace Combat 3/index.html');
+                if ((!validFiles || files.length !== record.files || bytes !== record.bytes) && !aceCombatSpecial) {
                   const reason = 'expected ' + record.files + ' files / ' + record.bytes +
                     ' bytes, got ' + files.length + ' files / ' + bytes + ' bytes.';
                   skipped.push({ folder:record.folder, reason });
@@ -96,7 +98,11 @@ jobs:
                   folder: record.folder,
                   commit: plan.inventoryCommit,
                   treeSha: record.sha,
-                  files
+                  files,
+                  ...(aceCombatSpecial ? {
+                    specialAssets:'Ace Combat 3 disc image (31 local chunks; 644,977,200 bytes)',
+                    specialAssetsRemainOnLegacyCdn:true
+                  } : {})
                 };
                 // Inline the small JSON file in one Git tree request instead of creating
                 // hundreds of separate blobs, which triggers GitHub's secondary API limit.
