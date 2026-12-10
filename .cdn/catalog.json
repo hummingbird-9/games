@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T19:56:07.129Z",
+  "generatedAt": "2026-12-10T05:27:34.156Z",
   "complete": true,
   "games": [
     {
@@ -1202,16 +1202,6 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "classplay classplay"
-    },
-    {
-      "folder": "cloudflare",
-      "title": "Cloudflare",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "coverPath": "",
-      "coverManifestKnown": true,
-      "searchText": "cloudflare cloudflare"
     },
     {
       "folder": "Clover Pit",
