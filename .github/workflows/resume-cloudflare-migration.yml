@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           base="https://cdn-pt5-transfer.humming6ird-9.workers.dev"
-          echo "Requesting a safe resume of Part 5..."
+          echo "Requesting a safe resume of Part 5 (current small-batch uploader)..."
           curl --fail --silent --show-error --retry 3 --retry-all-errors \
             "$base/api/resume?part=5&confirm=1"
           echo
