@@ -64,27 +64,32 @@ jobs:
               while (cursor < folders.length) {
                 const folder = folders[cursor++];
                 try {
-                  const response = await github.rest.repos.getContent({
-                    owner, repo, path: folder.path, ref: branch
+                  // Read the complete folder tree instead of the Contents API, which caps large folders.
+                  const response = await github.rest.git.getTree({
+                    owner, repo, tree_sha: folder.sha
                   });
-                  if (!Array.isArray(response.data)) continue;
-                  const hasEntryPage = response.data.some(entry =>
-                    entry.type === 'file' && entry.name.toLowerCase() === 'index.html'
-                  );
-                  if (!hasEntryPage) {
-                    core.notice(`Skipped non-game folder "${folder.name}": no root index.html.`);
+                  const entries = response.data.tree;
+                  if (!Array.isArray(entries) || response.data.truncated) {
+                    throw new Error(`Git tree for "${folder.name}" was incomplete.`);
+                  }
+                  const htmlFiles = entries
+                    .filter(entry => entry.type === 'blob' && /\\.html?$/i.test(entry.path))
+                    .map(entry => entry.path)
+                    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+                  if (!htmlFiles.length) {
+                    core.notice(`Skipped non-game folder "${folder.name}": no root HTML entry file.`);
                     continue;
                   }
-                  gameFolders.push(folder);
-                  const candidates = response.data
-                    .filter(entry => entry.type === 'file' && pattern.test(entry.name))
+                  gameFolders.push({ folder, htmlFiles });
+                  const candidates = entries
+                    .filter(entry => entry.type === 'blob' && pattern.test(entry.path))
                     .sort((a, b) => {
-                      const extA = a.name.split('.').pop().toLowerCase();
-                      const extB = b.name.split('.').pop().toLowerCase();
+                      const extA = a.path.split('.').pop().toLowerCase();
+                      const extB = b.path.split('.').pop().toLowerCase();
                       return priorities.indexOf(extA) - priorities.indexOf(extB) ||
-                        a.name.localeCompare(b.name);
+                        a.path.localeCompare(b.path);
                     });
-                  if (candidates.length) covers[folder.name] = candidates[0].name;
+                  if (candidates.length) covers[folder.name] = candidates[0].path;
                 } catch (error) {
                   if (error.status === 404) {
                     core.warning(`Folder disappeared during scan: ${folder.path}`);
@@ -109,12 +114,13 @@ jobs:
               .trim()
               .replace(/\b([a-z])/g, letter => letter.toUpperCase());
 
-            const catalogGames = gameFolders.map(folder => {
+            const catalogGames = gameFolders.map(record => {
+              const folder = record.folder;
               const title = titleFor(folder.name);
               return {
                 folder: folder.name,
                 title,
-                htmlFiles: ['index.html'],
+                htmlFiles: record.htmlFiles,
                 coverPath: covers[folder.name] || '',
                 coverManifestKnown: true,
                 searchText: (folder.name + ' ' + title).toLowerCase()
