@@ -14,31 +14,31 @@ permissions:
 jobs:
   resume-part-5:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - name: Resume Part 5 and verify upload starts
+      - name: Resume Part 5 and monitor upload completion
         shell: bash
         run: |
           set -euo pipefail
           base="https://cdn-pt5-transfer.humming6ird-9.workers.dev"
-          echo "Requesting a safe resume of Part 5 (current small-batch uploader)..."
+          echo "Requesting a safe resume of Part 5..."
           curl --fail --silent --show-error --retry 3 --retry-all-errors \
             "$base/api/resume?part=5&confirm=1"
           echo
-          for attempt in $(seq 1 36); do
+          for attempt in $(seq 1 120); do
             status="$(curl --fail --silent --show-error "$base/api/status?part=5")"
-            echo "Part 5 status: $status"
+            echo "[$attempt/120] Part 5 status: $status"
             phase="$(printf '%s' "$status" | jq -r '.phase // "unknown"')"
             state="$(printf '%s' "$status" | jq -r '.status // "unknown"')"
             if [ "$state" = "error" ]; then
-              echo "::error::Part 5 failed while resuming."
+              echo "::error::Part 5 stopped with an upload error."
               exit 1
             fi
-            if [ "$phase" = "upload" ] || [ "$phase" = "awaiting-deploy" ] || [ "$phase" = "done" ]; then
-              echo "Part 5 has moved into $phase."
+            if [ "$phase" = "awaiting-deploy" ] || [ "$phase" = "done" ]; then
+              echo "Part 5 reached $phase."
               exit 0
             fi
-            sleep 5
+            sleep 10
           done
-          echo "::error::Part 5 did not leave the waiting phase during this verification window."
+          echo "::error::Part 5 did not reach the deployment handoff during the monitoring window."
           exit 1
