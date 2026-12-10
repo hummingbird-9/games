@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T06:35:35.993Z",
+  "generatedAt": "2026-12-10T06:56:32.660Z",
   "complete": true,
   "games": [
     {
@@ -3886,10 +3886,10 @@
         "index.html"
       ],
       "cdnPart": 5,
-      "cdnPartReady": false,
+      "cdnPartReady": true,
       "coverPath": "cover.webp",
       "coverPart": 5,
-      "coverPartReady": false,
+      "coverPartReady": true,
       "coverManifestKnown": true,
       "searchText": "gta san andreas grand theft auto san andreas gta sa"
     },
@@ -4967,10 +4967,10 @@
         "index.html"
       ],
       "cdnPart": 5,
-      "cdnPartReady": false,
+      "cdnPartReady": true,
       "coverPath": "cover.png",
       "coverPart": 5,
-      "coverPartReady": false,
+      "coverPartReady": true,
       "coverManifestKnown": true,
       "searchText": "mr. mine mr. mine"
     },
