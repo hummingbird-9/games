@@ -15,6 +15,7 @@ on:
       - '**/cover.bmp'
       - 'scripts/generate-cover-manifest.mjs'
       - '.cdn/partition-plan.json'
+      - '.cdn/partition-state.json'
       - '.github/workflows/update-cover-manifest.yml'
 
 concurrency:
@@ -66,6 +67,17 @@ jobs:
             }
             const partitionPlan = JSON.parse(Buffer.from(partitionFile.data.content, 'base64').toString('utf8'));
             const folderParts = partitionPlan.folderParts || {};
+            const partitionStateFile = await github.rest.repos.getContent({
+              owner, repo, path: '.cdn/partition-state.json', ref: branch
+            });
+            if (Array.isArray(partitionStateFile.data) || typeof partitionStateFile.data.content !== 'string') {
+              throw new Error('The partition readiness state is missing or invalid.');
+            }
+            const partitionState = JSON.parse(Buffer.from(partitionStateFile.data.content, 'base64').toString('utf8'));
+            const readyParts = new Set(
+              (Array.isArray(partitionState.readyParts) ? partitionState.readyParts : [])
+                .filter(part => Number.isInteger(part) && part >= 1 && part <= 12)
+            );
 
             const covers = {};
             const gameFolders = [];
@@ -142,7 +154,7 @@ jobs:
                 title,
                 htmlFiles: record.htmlFiles,
                 coverPath: covers[folder.name] || '',
-                ...(covers[folder.name] ? { coverPart: folderParts[folder.name] } : {}),
+                ...(covers[folder.name] ? { coverPart: folderParts[folder.name], coverPartReady: readyParts.has(folderParts[folder.name]) } : {}),
                 coverManifestKnown: true,
                 searchText: (folder.name + ' ' + title).toLowerCase()
               };
@@ -155,6 +167,7 @@ jobs:
                 htmlFiles: ['index.html'],
                 coverPath: 'cover.webp',
                 coverPart: folderParts['GTA-San-Andreas'],
+                coverPartReady: readyParts.has(folderParts['GTA-San-Andreas']),
                 coverManifestKnown: true,
                 searchText: 'gta san andreas grand theft auto san andreas gta sa'
               });
@@ -165,7 +178,7 @@ jobs:
             );
 
             const generatedAt = new Date().toISOString();
-            const manifest = { version: 1, generatedAt, complete: true, covers, coverParts };
+            const manifest = { version: 1, generatedAt, complete: true, covers, coverParts, readyParts: [...readyParts].sort((a, b) => a - b) };
             const catalog = { version: 1, generatedAt, complete: true, games: catalogGames };
 
             async function saveJson(path, value, message) {
