@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T05:27:34.156Z",
+  "generatedAt": "2026-12-10T05:28:05.406Z",
   "complete": true,
   "games": [
     {
@@ -562,16 +562,6 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "bendy and the ink machine bendy and the ink machine"
-    },
-    {
-      "folder": "Bergentruck",
-      "title": "Bergentruck",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "coverPath": "cover.png",
-      "coverManifestKnown": true,
-      "searchText": "bergentruck bergentruck"
     },
     {
       "folder": "Big Ice Tower Tiny Square",
@@ -3394,16 +3384,6 @@
       "searchText": "minesweeper mania minesweeper mania"
     },
     {
-      "folder": "Minesweeper Plus",
-      "title": "Minesweeper Plus",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "coverPath": "cover.png",
-      "coverManifestKnown": true,
-      "searchText": "minesweeper plus minesweeper plus"
-    },
-    {
       "folder": "MiSide",
       "title": "MiSide",
       "htmlFiles": [
@@ -3672,16 +3652,6 @@
       "coverPath": "cover.png",
       "coverManifestKnown": true,
       "searchText": "one way ticket 2 one way ticket 2"
-    },
-    {
-      "folder": "Outertale",
-      "title": "Outertale",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "coverPath": "cover.png",
-      "coverManifestKnown": true,
-      "searchText": "outertale outertale"
     },
     {
       "folder": "OvO",
