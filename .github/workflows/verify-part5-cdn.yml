@@ -1,0 +1,39 @@
+name: Verify Part 5 CDN routes
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/verify-part5-cdn.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Part 5 asset and special routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://cdn-pt5.humming6ird-9.workers.dev"
+          check_head() {
+            local path="$1"
+            local code
+            code="$(curl --fail-with-body --silent --show-error --output /dev/null --write-out '%{http_code}' --head "$base$path")"
+            echo "HEAD $path -> $code"
+            test "$code" = "200"
+          }
+          check_head "/Mr%20Mine/index.html"
+          check_head "/.cdn/file-list/Mr%20Mine"
+          check_head "/GTA-San-Andreas/index.html"
+          check_head "/GTA-San-Andreas/cover.webp"
+          check_head "/GTA-San-Andreas/pkg/sa_game_bg.wasm"
+          code="$(curl --silent --show-error --range 0-0 --output /dev/null --write-out '%{http_code}' "$base/Ace-Combat-3-USA.bin")"
+          echo "RANGE /Ace-Combat-3-USA.bin -> $code"
+          test "$code" = "206"
+          echo "Part 5 CDN route verification passed."
