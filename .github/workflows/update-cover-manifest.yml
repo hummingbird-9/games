@@ -130,6 +130,13 @@ jobs:
             covers['GTA-San-Andreas'] = 'cover.webp';
             covers['Undertale'] = 'cover.png';
 
+            const unassignedGameFolders = gameFolders
+              .map(record => record.folder.name)
+              .filter(folder => !Number.isInteger(folderParts[folder]) || folderParts[folder] < 1 || folderParts[folder] > 12);
+            if (unassignedGameFolders.length) {
+              throw new Error('Game folders missing from the 12-part plan: ' + unassignedGameFolders.join(', '));
+            }
+
             const coverParts = Object.fromEntries(
               Object.keys(covers)
                 .filter(folder => Number.isInteger(folderParts[folder]))
@@ -153,6 +160,8 @@ jobs:
                 folder: folder.name,
                 title,
                 htmlFiles: record.htmlFiles,
+                cdnPart: folderParts[folder.name],
+                cdnPartReady: readyParts.has(folderParts[folder.name]),
                 coverPath: covers[folder.name] || '',
                 ...(covers[folder.name] ? { coverPart: folderParts[folder.name], coverPartReady: readyParts.has(folderParts[folder.name]) } : {}),
                 coverManifestKnown: true,
@@ -165,6 +174,8 @@ jobs:
                 folder: 'GTA-San-Andreas',
                 title: 'GTA San Andreas',
                 htmlFiles: ['index.html'],
+                cdnPart: folderParts['GTA-San-Andreas'],
+                cdnPartReady: readyParts.has(folderParts['GTA-San-Andreas']),
                 coverPath: 'cover.webp',
                 coverPart: folderParts['GTA-San-Andreas'],
                 coverPartReady: readyParts.has(folderParts['GTA-San-Andreas']),
