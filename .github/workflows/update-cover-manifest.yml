@@ -36,6 +36,7 @@ jobs:
             const ignored = new Set([
               '.github',
               '.cdn',
+              'cloudflare',
               'repair-reports',
               'scripts',
               'third-party-licenses',
@@ -57,6 +58,7 @@ jobs:
             );
 
             const covers = {};
+            const gameFolders = [];
             let cursor = 0;
             const workers = Array.from({ length: 8 }, async () => {
               while (cursor < folders.length) {
@@ -66,6 +68,14 @@ jobs:
                     owner, repo, path: folder.path, ref: branch
                   });
                   if (!Array.isArray(response.data)) continue;
+                  const hasEntryPage = response.data.some(entry =>
+                    entry.type === 'file' && entry.name.toLowerCase() === 'index.html'
+                  );
+                  if (!hasEntryPage) {
+                    core.notice(`Skipped non-game folder "${folder.name}": no root index.html.`);
+                    continue;
+                  }
+                  gameFolders.push(folder);
                   const candidates = response.data
                     .filter(entry => entry.type === 'file' && pattern.test(entry.name))
                     .sort((a, b) => {
@@ -99,7 +109,7 @@ jobs:
               .trim()
               .replace(/\b([a-z])/g, letter => letter.toUpperCase());
 
-            const catalogGames = folders.map(folder => {
+            const catalogGames = gameFolders.map(folder => {
               const title = titleFor(folder.name);
               return {
                 folder: folder.name,
@@ -176,4 +186,4 @@ jobs:
               content: Buffer.from(JSON.stringify(manifest, null, 2) + '\n').toString('base64'),
               ...(sha ? { sha } : {})
             });
-            core.info(`Indexed ${Object.keys(covers).length} exact cover paths across ${folders.length} game folders.`);
+            core.info(`Indexed ${Object.keys(covers).length} exact cover paths across ${gameFolders.length} playable game folders.`);
