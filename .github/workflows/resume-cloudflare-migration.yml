@@ -1,4 +1,4 @@
-name: Resume pending CDN partitions
+name: Resume upload-session handoff
 
 on:
   workflow_dispatch:
@@ -12,23 +12,20 @@ permissions:
   contents: read
 
 jobs:
-  resume-pending:
+  resume-session:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Probe and resume completed manifests
+      - name: Re-arm completed hash phases
         shell: bash
         run: |
-          set -u
+          set -euo pipefail
           base="https://cdn-pt5-transfer.humming6ird-9.workers.dev"
-          echo "Transfer Worker health:"
-          curl --silent --show-error --max-time 10 --write-out "\\nHTTP %{http_code}\\n" "$base/api/health" || true
           for part in 2 3 10; do
-            echo "Resuming Part $part..."
-            curl --silent --show-error --max-time 10 --write-out "\\nHTTP %{http_code}\\n" "$base/api/resume?part=$part&confirm=1" || true
-          done
-          echo "Current migration status:"
-          for part in $(seq 1 12); do
-            echo "Part $part:"
-            curl --silent --show-error --max-time 10 --write-out "\\nHTTP %{http_code}\\n" "$base/api/status?part=$part" || true
+            echo "Re-arming Part $part..."
+            curl --fail --silent --show-error --retry 3 --retry-all-errors \
+              "$base/api/resume?part=$part&confirm=1"
+            echo
+            status="$(curl --fail --silent --show-error "$base/api/status?part=$part")"
+            echo "Part $part: $status"
           done
