@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T05:49:40.199Z",
+  "readyParts": [],
+  "notes": "A part is ready only after all assigned assets are uploaded, its Worker version is deployed, and its routes are verified."
+}
