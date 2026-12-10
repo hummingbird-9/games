@@ -161,9 +161,14 @@ jobs:
                 title,
                 htmlFiles: record.htmlFiles,
                 cdnPart: folderParts[folder.name],
-                cdnPartReady: readyParts.has(folderParts[folder.name]),
+                // Ace Combat 3 has custom disc chunks not included in the normal folder transfer.
+                // Keep the whole game on the legacy CDN until those chunks get their own verified route.
+                cdnPartReady: folder.name === 'Ace Combat 3' ? false : readyParts.has(folderParts[folder.name]),
                 coverPath: covers[folder.name] || '',
-                ...(covers[folder.name] ? { coverPart: folderParts[folder.name], coverPartReady: readyParts.has(folderParts[folder.name]) } : {}),
+                ...(covers[folder.name] ? {
+                  coverPart: folderParts[folder.name],
+                  coverPartReady: folder.name === 'Ace Combat 3' ? false : readyParts.has(folderParts[folder.name])
+                } : {}),
                 coverManifestKnown: true,
                 searchText: (folder.name + ' ' + title).toLowerCase()
               };
