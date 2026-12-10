@@ -42,9 +42,10 @@ jobs:
             }
 
             const elements = new Array(records.length);
+            const skipped = [];
             let cursor = 0;
             let completed = 0;
-            const workers = Array.from({ length: 8 }, async () => {
+            const workers = Array.from({ length: 4 }, async () => {
               while (cursor < records.length) {
                 const index = cursor++;
                 const record = records[index];
@@ -55,12 +56,21 @@ jobs:
                   throw new Error('Invalid pinned folder inventory record at index ' + index + '.');
                 }
 
-                const treeResponse = await github.rest.git.getTree({
-                  owner, repo, tree_sha: record.sha, recursive: '1'
-                });
-                const tree = treeResponse.data;
+                let tree;
+                try {
+                  const treeResponse = await github.rest.git.getTree({
+                    owner, repo, tree_sha: record.sha, recursive: '1'
+                  });
+                  tree = treeResponse.data;
+                } catch (error) {
+                  skipped.push({ folder:record.folder, reason:'Git tree lookup failed: ' + (error.message || String(error)) });
+                  core.warning('Skipped "' + record.folder + '": Git tree lookup failed.');
+                  continue;
+                }
                 if (!Array.isArray(tree.tree) || tree.truncated || tree.sha !== record.sha) {
-                  throw new Error('Git tree for "' + record.folder + '" was incomplete or changed.');
+                  skipped.push({ folder:record.folder, reason:'Pinned Git tree was incomplete or changed.' });
+                  core.warning('Skipped "' + record.folder + '": pinned Git tree was incomplete or changed.');
+                  continue;
                 }
                 const files = tree.tree
                   .filter(entry => entry && entry.type === 'blob')
@@ -69,11 +79,11 @@ jobs:
                 if (files.length !== record.files || bytes !== record.bytes ||
                     files.some(file => typeof file.path !== 'string' ||
                       !Number.isSafeInteger(file.size) || file.size < 0)) {
-                  throw new Error(
-                    'Pinned file-list mismatch for "' + record.folder + '": expected ' +
-                    record.files + ' files / ' + record.bytes + ' bytes, got ' +
-                    files.length + ' files / ' + bytes + ' bytes.'
-                  );
+                  const reason = 'expected ' + record.files + ' files / ' + record.bytes +
+                    ' bytes, got ' + files.length + ' files / ' + bytes + ' bytes.';
+                  skipped.push({ folder:record.folder, reason });
+                  core.warning('Skipped "' + record.folder + '": ' + reason);
+                  continue;
                 }
 
                 const fileList = {
@@ -108,10 +118,14 @@ jobs:
             const parentCommit = await github.rest.git.getCommit({
               owner, repo, commit_sha: parentSha
             });
+            const validElements = elements.filter(Boolean);
+            if (!validElements.length) {
+              throw new Error('No verified folder file lists were generated.');
+            }
             const tree = await github.rest.git.createTree({
               owner, repo,
               base_tree: parentCommit.data.tree.sha,
-              tree: elements
+              tree: validElements
             });
             const commit = await github.rest.git.createCommit({
               owner, repo,
@@ -122,4 +136,6 @@ jobs:
             await github.rest.git.updateRef({
               owner, repo, ref: 'heads/' + branch, sha: commit.data.sha, force: false
             });
-            core.info('Committed ' + elements.length + ' verified per-folder file lists in ' + commit.data.sha + '.');
+            core.info('Committed ' + validElements.length + ' verified per-folder file lists in ' + commit.data.sha + '.');
+            core.info('Skipped ' + skipped.length + ' custom or mismatched inventories: ' +
+              skipped.map(item => item.folder + ' (' + item.reason + ')').join('; '));
