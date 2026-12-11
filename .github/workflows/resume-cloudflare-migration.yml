@@ -1,4 +1,4 @@
-name: Resume upload-session handoff
+name: Diagnose and resume CDN partitions
 
 on:
   workflow_dispatch:
@@ -14,18 +14,23 @@ permissions:
 jobs:
   resume-session:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Re-arm completed hash phases
+      - name: Capture resume errors and re-arm completed hash phases
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           base="https://cdn-pt5-transfer.humming6ird-9.workers.dev"
           for part in 2 3 10; do
-            echo "Re-arming Part $part..."
-            curl --fail --silent --show-error --retry 3 --retry-all-errors \
-              "$base/api/resume?part=$part&confirm=1"
+            echo "::group::Part $part"
+            echo "Before:"
+            curl --silent --show-error "$base/api/status?part=$part" || true
             echo
-            status="$(curl --fail --silent --show-error "$base/api/status?part=$part")"
-            echo "Part $part: $status"
+            echo "Resume response:"
+            curl --silent --show-error --include --request POST "$base/api/resume?part=$part&confirm=1" || true
+            echo
+            echo "After:"
+            curl --silent --show-error "$base/api/status?part=$part" || true
+            echo
+            echo "::endgroup::"
           done
