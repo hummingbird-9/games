@@ -16,21 +16,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Capture resume errors and re-arm completed hash phases
+      - name: Check all partition progress and re-arm session phases
         shell: bash
         run: |
           set -uo pipefail
           base="https://cdn-pt5-transfer.humming6ird-9.workers.dev"
-          for part in 2 3 10; do
-            echo "::group::Part $part"
-            echo "Before:"
-            curl --silent --show-error "$base/api/status?part=$part" || true
-            echo
-            echo "Resume response:"
-            curl --silent --show-error --include --request POST "$base/api/resume?part=$part&confirm=1" || true
-            echo
-            echo "After:"
-            curl --silent --show-error "$base/api/status?part=$part" || true
-            echo
-            echo "::endgroup::"
+          for part in 1 2 3 4 6 7 8 9 10 11 12; do
+            echo "Part $part before: $(curl --silent --show-error "$base/api/status?part=$part" || true)"
+            if [ "$part" = 2 ] || [ "$part" = 3 ] || [ "$part" = 10 ]; then
+              echo "Re-arming Part $part..."
+              curl --silent --show-error --include --request POST "$base/api/resume?part=$part&confirm=1" || true
+              echo
+            fi
+          done
+          sleep 20
+          echo "=== Status after 20 seconds ==="
+          for part in 1 2 3 4 6 7 8 9 10 11 12; do
+            echo "Part $part after: $(curl --silent --show-error "$base/api/status?part=$part" || true)"
           done
