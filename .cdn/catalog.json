@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T23:36:56.997Z",
+  "generatedAt": "2026-12-17T21:37:53.425Z",
   "complete": true,
   "games": [
     {
@@ -4473,21 +4473,6 @@
       "searchText": "krabby katch krabby katch"
     },
     {
-      "folder": "Krillion",
-      "title": "Krillion",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "externalLaunch": true,
-      "cdnPart": 5,
-      "cdnPartReady": true,
-      "coverPath": "",
-      "coverPart": 5,
-      "coverPartReady": true,
-      "coverManifestKnown": true,
-      "searchText": "krillion daily dive trivia"
-    },
-    {
       "folder": "Lacy's Flash Games",
       "title": "Lacy'S Flash Games",
       "htmlFiles": [
@@ -5170,6 +5155,20 @@
       "coverPartReady": false,
       "coverManifestKnown": true,
       "searchText": "one way ticket 2 one way ticket 2"
+    },
+    {
+      "folder": "OpenKrillion",
+      "title": "OpenKrillion",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "cdnPart": 5,
+      "cdnPartReady": true,
+      "coverPath": "cover.svg",
+      "coverPart": 5,
+      "coverPartReady": true,
+      "coverManifestKnown": true,
+      "searchText": "openkrillion open krillion trivia daily dive rare answers offline sample word game"
     },
     {
       "folder": "Outertale",
