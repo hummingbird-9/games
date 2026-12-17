@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T23:16:01.379Z",
+  "generatedAt": "2026-12-17T23:16:33.509Z",
   "complete": true,
   "games": [
     {
@@ -8498,6 +8498,20 @@
       "coverPartReady": false,
       "coverManifestKnown": true,
       "searchText": "yume nikki yume nikki"
+    },
+    {
+      "folder": "Popcat Classic",
+      "title": "Popcat Classic",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "cdnPart": 12,
+      "cdnPartReady": false,
+      "coverPath": "cover.png",
+      "coverPart": 12,
+      "coverPartReady": false,
+      "coverManifestKnown": true,
+      "searchText": "popcat classic popcat classic"
     }
   ]
 }
