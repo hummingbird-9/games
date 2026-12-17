@@ -1,7 +1,7 @@
 (function() {
   var Engine = window.Engine = {
 
-    SITE_URL: encodeURIComponent("http://adarkroom.doublespeakgames.com"),
+    SITE_URL: encodeURIComponent("#"),
     VERSION: 1.3,
     MAX_STORE: 99999999999999,
     SAVE_DISPLAY: 30 * 1000,
@@ -197,7 +197,7 @@
       $('<span>')
         .addClass('menuBtn')
         .text(_('github.'))
-        .click(function() { window.open('https://github.com/doublespeakgames/adarkroom'); })
+        .click(function() { window.open('#'); })
         .appendTo(menu);
 
       // Register keypress handlers
@@ -448,14 +448,14 @@
                 text: _('ios'),
                 nextScene: 'end',
                 onChoose: function () {
-                  window.open('https://itunes.apple.com/app/apple-store/id736683061?pt=2073437&ct=adrproper&mt=8');
+                  window.open('#');
                 }
               },
               'android': {
                 text: _('android'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('https://play.google.com/store/apps/details?id=com.yourcompany.adarkroom');
+                  window.open('#');
                 }
               },
               'close': {
@@ -479,28 +479,28 @@
                 text: _('facebook'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('https://www.facebook.com/sharer/sharer.php?u=' + Engine.SITE_URL, 'sharer', 'width=626,height=436,location=no,menubar=no,resizable=no,scrollbars=no,status=no,toolbar=no');
+                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=626,height=436,location=no,menubar=no,resizable=no,scrollbars=no,status=no,toolbar=no');
                 }
               },
               'google': {
                 text:_('google+'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('https://plus.google.com/share?url=' + Engine.SITE_URL, 'sharer', 'width=480,height=436,location=no,menubar=no,resizable=no,scrollbars=no,status=no,toolbar=no');
+                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=480,height=436,location=no,menubar=no,resizable=no,scrollbars=no,status=no,toolbar=no');
                 }
               },
               'twitter': {
                 text: _('twitter'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('https://twitter.com/intent/tweet?text=A%20Dark%20Room&url=' + Engine.SITE_URL, 'sharer', 'width=660,height=260,location=no,menubar=no,resizable=no,scrollbars=yes,status=no,toolbar=no');
+                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=660,height=260,location=no,menubar=no,resizable=no,scrollbars=yes,status=no,toolbar=no');
                 }
               },
               'reddit': {
                 text: _('reddit'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('http://www.reddit.com/submit?url=' + Engine.SITE_URL, 'sharer', 'width=960,height=700,location=no,menubar=no,resizable=no,scrollbars=yes,status=no,toolbar=no');
+                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=960,height=700,location=no,menubar=no,resizable=no,scrollbars=yes,status=no,toolbar=no');
                 }
               },
               'close': {
