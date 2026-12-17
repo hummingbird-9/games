@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>OpenKrillion — Offline Sample Dive</title>
+<style>
+:root{color-scheme:dark;--ink:#e8f1ff;--muted:#8ca3bd;--cyan:#4de3ff;--pink:#ff5d8f;--gold:#ffd166;--panel:#091626;--line:#29445f;--tier:#8fa3c4;font-family:"Courier New",monospace;background:#050a14;color:var(--ink)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%;background:#050a14}
+body{min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer;color:var(--ink);border:1px solid #3b607e;background:#10233a;padding:12px 16px;letter-spacing:.05em}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--cyan);background:#173451;outline:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+#game{position:relative;isolation:isolate;min-height:100vh;overflow:hidden;background:linear-gradient(#102d46 0%,#0c2138 27%,#071323 62%,#050a14 100%)}
+#ocean{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.top{max-width:960px;margin:0 auto;padding:30px 18px 8px;text-align:center}
+.kicker{margin:0 0 8px;font-size:12px;letter-spacing:.26em;color:var(--cyan)}
+h1{margin:0;color:#f2f6ff;font-size:clamp(34px,8vw,74px);line-height:.98;letter-spacing:.09em;text-shadow:3px 3px 0 #ff5d8f,-3px -2px 0 #4de3ff}
+.tagline{margin:12px 0 4px;color:var(--gold);font-size:15px;letter-spacing:.35em}
+.subline{margin:0;color:#b2c7db;font-size:13px;letter-spacing:.06em}
+.hud{display:flex;justify-content:center;align-items:center;gap:clamp(8px,4vw,40px);margin:22px auto 16px;padding:0 12px;max-width:680px}
+.pod{min-width:88px;padding:9px 12px;border:1px solid #36526d;background:#071626d9;text-align:center}
+.pod span{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}
+.pod strong{display:block;margin-top:4px;color:var(--cyan);font-size:22px}
+.progress{flex:1;max-width:260px;text-align:center}
+.dots{display:flex;justify-content:center;gap:7px;margin-bottom:7px}
+.dots i{display:block;width:13px;height:13px;border:1px solid #49617a;background:#0a1727}
+.dots i.done{background:var(--gold);border-color:var(--gold)}
+.dots i.active{border-color:var(--cyan);box-shadow:0 0 9px #4de3ff88}
+.progress-label{font-size:11px;color:#b4c8da;letter-spacing:.12em}
+main{position:relative;width:min(720px,calc(100% - 28px));margin:0 auto 44px}
+.screen{border:1px solid #33516e;background:linear-gradient(155deg,#0a1b2deF,#071323ed);box-shadow:0 14px 55px #0008;padding:clamp(18px,4vw,34px);text-align:center}
+.screen[hidden]{display:none}
+.eyebrow{margin:0 0 10px;color:var(--cyan);font-size:12px;letter-spacing:.2em}
+h2{margin:0 0 12px;font-size:clamp(22px,5vw,36px);line-height:1.15}
+.copy{max-width:540px;margin:10px auto 20px;color:#c0d0df;line-height:1.7;font-size:14px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.primary{border-color:var(--cyan);background:#12364c;color:#eaffff;font-weight:bold}
+.gold{border-color:#c69d46;background:#4b3a1c;color:#fff0c4}
+.small-note{margin:22px 0 0;color:#91a6bb;font-size:11px;line-height:1.6}
+.question{min-height:120px;display:grid;place-items:center;padding:12px 0}
+.question h2{max-width:560px;font-size:clamp(24px,5.5vw,40px)}
+.hint{color:var(--gold);font-size:12px;letter-spacing:.11em}
+.timer-row{display:flex;justify-content:center;align-items:center;gap:16px;margin:12px 0 16px}
+.timer{width:62px;height:62px;display:grid;place-items:center;border:2px solid var(--cyan);color:var(--cyan);font-size:25px;background:#06111f}
+.timer.hot{border-color:var(--pink);color:var(--pink);animation:pulse .55s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 20px #ff5d8f88}}
+.answer-form{display:flex;gap:9px;max-width:540px;margin:0 auto}
+.answer-form input{min-width:0;flex:1;border:1px solid #58718b;background:#030b15;color:var(--ink);padding:14px 13px;font-size:16px;outline:none}
+.answer-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #4de3ff22}
+.answer-form button{min-width:90px;border-color:var(--cyan)}
+.status{min-height:28px;color:var(--pink);font-size:13px;margin:12px 0 0}
+.status.good{color:var(--gold)}
+.land-tier{font-size:13px;letter-spacing:.22em;color:var(--tier);margin:0 0 7px}
+.land-answer{font-size:clamp(25px,6vw,44px);margin:0 0 8px}
+.points{color:var(--gold);font-size:19px}
+.quip{color:#b9cadd;line-height:1.6}
+.tier-list{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:18px 0 0}
+.tier-chip{padding:5px 8px;border:1px solid #354b61;color:#aebed0;font-size:10px}
+.results-score{font-size:clamp(44px,10vw,72px);color:var(--gold);margin:8px}
+.results-depth{color:#a9c0d5}
+.result-list{list-style:none;padding:0;margin:20px 0 0;text-align:left}
+.result-list li{padding:12px 0;border-top:1px solid #294058}
+.result-list strong{display:block;color:var(--cyan);font-size:13px;margin-bottom:5px}
+.result-list span{color:#c7d4e2;font-size:13px}
+.answer-bank{margin:8px 0 0;color:#91a6bb;font-size:12px;line-height:1.6}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left;margin:18px 0}
+.guide-grid div{padding:12px;border:1px solid #263f59;background:#071423}
+.guide-grid b{display:block;margin-bottom:6px}
+.guide-grid span{font-size:12px;color:#a9bdcf;line-height:1.5}
+.footer{padding:0 14px 22px;text-align:center;color:#7d93ad;font-size:11px;line-height:1.7}
+.footer strong{color:#a9c6d7}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#10243a;border:1px solid #4de3ff;padding:10px 14px;color:#effaff;z-index:10}
+#toast[hidden]{display:none}
+@media(max-width:520px){.top{padding-top:22px}.hud{gap:6px}.pod{min-width:72px;padding:7px 8px}.pod strong{font-size:18px}.progress{min-width:105px}.dots{gap:4px}.dots i{width:10px;height:10px}.answer-form{flex-direction:column}.answer-form button{min-height:48px}.guide-grid{grid-template-columns:1fr}.screen{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="game">
+<canvas id="ocean" aria-hidden="true"></canvas>
+<header class="top">
+<p class="kicker">KRILLION · INDEPENDENT OPEN EDITION</p>
+<h1>OPENKRILLION</h1>
+<p class="tagline">THE DAILY DIVE</p>
+<p class="subline">7 PROMPTS · 25 SECONDS EACH · RARER ANSWERS SINK DEEPER</p>
+</header>
+<section class="hud" aria-label="Dive progress">
+<div class="pod"><span>DEPTH</span><strong id="depth">0m</strong></div>
+<div class="progress"><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="progress-label" id="progressLabel">SURFACE</div></div>
+<div class="pod"><span>SCORE</span><strong id="score">0</strong></div>
+</section>
+<main>
+<section class="screen" id="welcome">
+<p class="eyebrow">AN OFFLINE, SELF-CONTAINED BUILD</p>
+<h2>Think rare. Dive deeper.</h2>
+<p class="copy">Name one answer for each prompt. Familiar answers stay near the surface; unusual answers sink toward the trench. Find the rarest answer you can before the clock runs out.</p>
+<div class="tier-list"><span class="tier-chip">PLANKTON · 10</span><span class="tier-chip">SCHOOLER · 30</span><span class="tier-chip">RARE · 60</span><span class="tier-chip">DEEP CUT · 85</span><span class="tier-chip">KRILLION · 100</span></div>
+<div class="actions"><button class="primary" id="dailyButton">▼ BEGIN DAILY DIVE ▼</button><button class="gold" id="practiceButton">PRACTICE ∞</button></div>
+<div class="actions"><button id="guideButton">HOW TO PLAY</button><button id="logbookButton">LOGBOOK ⟲</button><button id="soundButton">SOUND: ON</button></div>
+<p class="small-note">OFFLINE SAMPLE BANK · 7 INCLUDED PROMPTS · SCORES STAY IN THIS BROWSER<br>Daily mode is a local sample challenge, not a shared live leaderboard.</p>
+</section>
+<section class="screen" id="roundScreen" hidden>
+<p class="eyebrow" id="roundNumber">PROMPT 1 OF 7</p>
+<div class="question"><h2 id="promptText"></h2></div>
+<p class="hint">▼ RARER ANSWERS SINK DEEPER ▼</p>
+<div class="timer-row"><div class="timer" id="timer">3</div><span class="progress-label" id="timerMessage">DESCENDING…</span></div>
+<form class="answer-form" id="answerForm"><input id="answerInput" aria-label="Your answer" placeholder="type one answer…" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" disabled><button type="submit" id="submitButton" disabled>DIVE</button></form>
+<p class="status" id="answerStatus" role="status"></p>
+</section>
+<section class="screen" id="landingScreen" hidden>
+<p class="eyebrow" id="landRound">PROMPT COMPLETE</p>
+<p class="land-tier" id="landTier">NOTHING LANDED</p>
+<h2 class="land-answer" id="landAnswer">—</h2>
+<p class="points" id="landPoints">+0 PTS</p>
+<p class="quip" id="landQuip"></p>
+<div class="actions"><button class="primary" id="nextButton">DESCEND ▼</button><button id="homeButton">SURFACE</button></div>
+</section>
+<section class="screen" id="resultsScreen" hidden>
+<p class="eyebrow">DIVE COMPLETE</p>
+<h2>YOUR SOUNDING</h2>
+<div class="results-score" id="finalScore">0</div>
+<p class="results-depth" id="finalDepth">0 metres below the surface</p>
+<p class="copy" id="finalBand"></p>
+<ul class="result-list" id="resultList"></ul>
+<div class="actions"><button class="primary" id="copyButton">COPY RESULT</button><button id="againButton">PRACTICE AGAIN</button><button id="resultsHomeButton">HOME</button></div>
+<p class="small-note">Your result is stored locally. No account, network connection, or external service is used.</p>
+</section>
+<section class="screen" id="guideScreen" hidden>
+<p class="eyebrow">THE DIVER’S HANDBOOK</p><h2>HOW TO PLAY</h2>
+<div class="guide-grid">
+<div><b>01 · SEVEN PROMPTS</b><span>Each dive has seven different questions. The offline edition includes a fixed sample set.</span></div>
+<div><b>02 · TWENTY-FIVE SECONDS</b><span>After the short descent countdown, type one answer before the timer reaches zero.</span></div>
+<div><b>03 · RARITY COUNTS</b><span>Common answers score less. The unusual answers score more and take you deeper.</span></div>
+<div><b>04 · KEEP DIVING</b><span>Daily mode allows one local sample run per date. Practice can be replayed at any time.</span></div>
+</div>
+<p class="copy">This build contains only the independently assembled sample question bank. It does not include OpenKrillion’s optional live reference snapshots, server database, online comparisons, or cross-device sync.</p>
+<div class="actions"><button class="primary" id="guideBack">BACK TO SURFACE</button></div>
+</section>
+<section class="screen" id="logbookScreen" hidden>
+<p class="eyebrow">YOUR DIVER’S LOGBOOK</p><h2>LOCAL DIVE HISTORY</h2>
+<div id="logbookContent" class="copy"></div>
+<div class="actions"><button class="primary" id="logbookBack">BACK TO SURFACE</button><button id="exportButton">EXPORT HISTORY ↓</button></div>
+</section>
+</main>
+<footer class="footer"><strong>OPENKRILLION OFFLINE SAMPLE EDITION</strong><br>Independent, self-hosted adaptation · MIT-licensed sample data and project attribution included<br>Not affiliated with the original Krillion creator.</footer>
+<div id="toast" role="status" hidden></div>
+</div>
+<script>
+(function(){
+'use strict';
+const PROMPTS=[
+{text:'Name a way to prepare potatoes',answers:[
+{answer:'Mashed potatoes',tier:'plankton',aliases:['mashed','mash']},
+{answer:'French fries',tier:'plankton',aliases:['fries','chips']},
+{answer:'Baked potato',tier:'schooler',aliases:['baked']},
+{answer:'Gnocchi',tier:'rare',aliases:[]},
+{answer:'Aligot',tier:'deepcut',aliases:[]},
+{answer:'Pommes soufflées',tier:'krillion',aliases:['pommes souffle']}
+]},
+{text:'Name an animal whose name is exactly four letters long',answers:[
+{answer:'Lion',tier:'plankton',aliases:[]},{answer:'Bear',tier:'plankton',aliases:[]},
+{answer:'Wolf',tier:'schooler',aliases:[]},{answer:'Ibex',tier:'rare',aliases:[]},
+{answer:'Tahr',tier:'deepcut',aliases:[]},{answer:'Mara',tier:'krillion',aliases:[]}
+]},
+{text:'Name someone who has won an NBA Most Valuable Player award',answers:[
+{answer:'Michael Jordan',tier:'plankton',aliases:['jordan']},
+{answer:'LeBron James',tier:'plankton',aliases:['lebron']},
+{answer:'Stephen Curry',tier:'schooler',aliases:['steph curry']},
+{answer:'Dirk Nowitzki',tier:'rare',aliases:[]},{answer:'Dave Cowens',tier:'deepcut',aliases:[]},
+{answer:'Bob Pettit',tier:'krillion',aliases:[]}
+]},
+{text:'Name a chemical element whose symbol is one letter',answers:[
+{answer:'Hydrogen',tier:'plankton',aliases:['h']},{answer:'Carbon',tier:'plankton',aliases:['c']},
+{answer:'Oxygen',tier:'plankton',aliases:['o']},{answer:'Sulfur',tier:'schooler',aliases:['s','sulphur']},
+{answer:'Boron',tier:'rare',aliases:['b']},{answer:'Tungsten',tier:'deepcut',aliases:['w']},
+{answer:'Yttrium',tier:'krillion',aliases:['y']}
+]},
+{text:'Name a type of station',answers:[
+{answer:'Train station',tier:'plankton',aliases:['railway station']},
+{answer:'Police station',tier:'schooler',aliases:[]},{answer:'Weather station',tier:'rare',aliases:[]},
+{answer:'Tracking station',tier:'deepcut',aliases:[]},{answer:'Ghost station',tier:'krillion',aliases:[]}
+]},
+{text:'Name a country whose English name ends in the letter E',answers:[
+{answer:'France',tier:'plankton',aliases:[]},{answer:'Greece',tier:'plankton',aliases:[]},
+{answer:'Chile',tier:'schooler',aliases:[]},{answer:'Singapore',tier:'rare',aliases:[]},
+{answer:'Belize',tier:'deepcut',aliases:[]},{answer:'São Tomé and Príncipe',tier:'krillion',aliases:['sao tome and principe']}
+]},
+{text:'Name a superhero team',answers:[
+{answer:'Avengers',tier:'plankton',aliases:['the avengers']},
+{answer:'Justice League',tier:'schooler',aliases:['the justice league']},
+{answer:'Teen Titans',tier:'rare',aliases:[]},{answer:'Alpha Flight',tier:'deepcut',aliases:[]},
+{answer:'Great Lakes Avengers',tier:'krillion',aliases:[]}
+]}
+];
+const TIERS={
+plankton:{name:'PLANKTON',score:10,color:'#8fa3c4',quip:'The answer everyone blurts out.'},
+schooler:{name:'SCHOOLER',score:30,color:'#4de3ff',quip:'Solid — swimming with the school.'},
+rare:{name:'RARE',score:60,color:'#ff5252',quip:'An uncommon answer. Nice pull.'},
+deepcut:{name:'DEEP CUT',score:85,color:'#9d7bff',quip:'True obscurity. You went deep.'},
+krillion:{name:'ONE IN A KRILLION',score:100,color:'#ffd166',quip:'Trench-floor rarity. Absurd.'}
+};
+const $=id=>document.getElementById(id);
+const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
+const safeWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}};
+const etDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const dayNumber=date=>Math.floor((Date.parse(date)-Date.parse('2026-07-16'))/86400000)+1;
+const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let run=null,stage='welcome',clock=null,submitLock=false,soundOn=true,audio=null;
+const screens=['welcome','roundScreen','landingScreen','resultsScreen','guideScreen','logbookScreen'];
+function screen(name){stage=name;screens.forEach(id=>$(id).hidden=id!==name);}
+function total(){return run?run.results.reduce((n,r)=>n+r.score,0):0;}
+function updateHud(){
+const score=total();$('score').textContent=score;$('depth').textContent=(score*10).toLocaleString('en-US')+'m';
+$('progressLabel').textContent=run?(run.completed?'DIVE COMPLETE':'PROMPT '+Math.min(7,run.round+1)+' OF 7'):'SURFACE';
+Array.from($('dots').children).forEach((dot,i)=>{dot.className=run&&run.results.some(r=>r.round===i)?'done':run&&run.round===i?'active':'';});
+}
+function dailyKey(date){return 'openkrillion.offline.daily.'+date;}
+function newRun(mode,date){return {id:'ok-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),mode:mode,date:date,dayNumber:dayNumber(date),round:0,roundStart:0,results:[],completed:false};}
+function persistRun(){if(run&&run.mode==='daily')safeWrite(dailyKey(run.date),run);}
+function startGame(practice){
+const date=etDate();
+if(practice){run=newRun('practice',date);}
+else{run=safeRead(dailyKey(date),null)||newRun('daily',date);}
+submitLock=false;updateHud();
+if(run.completed){showResults();return;}
+if(run.results.length&&run.roundStart===0){showLanding(run.results[run.results.length-1]);return;}
+startRound();
+}
+function startRound(){
+clearInterval(clock);submitLock=false;
+if(!run||run.round>=PROMPTS.length){showResults();return;}
+run.roundStart=Date.now()+3000;persistRun();
+$('roundNumber').textContent='PROMPT '+(run.round+1)+' OF 7';
+$('promptText').textContent=PROMPTS[run.round].text;
+$('answerInput').value='';$('answerInput').disabled=true;$('submitButton').disabled=true;
+$('answerStatus').textContent='';$('answerStatus').className='status';
+screen('roundScreen');updateHud();tick();clock=setInterval(tick,100);
+}
+function tick(){
+if(!run||stage!=='roundScreen'||submitLock)return;
+const start=run.roundStart,now=Date.now();
+if(now<start){
+const seconds=Math.max(1,Math.ceil((start-now)/1000));
+$('timer').textContent=seconds;$('timer').classList.remove('hot');
+$('timerMessage').textContent='DESCENDING…';
+$('answerInput').disabled=true;$('submitButton').disabled=true;
+return;
+}
+if($('answerInput').disabled){$('answerInput').disabled=false;$('answerInput').focus({preventScroll:true});}
+const remaining=Math.max(0,start+25000-now),seconds=Math.ceil(remaining/1000);
+$('timer').textContent=seconds;$('timer').classList.toggle('hot',remaining<=3000);
+$('timerMessage').textContent=remaining<=3000?'THE TRENCH IS CLOSE':'TIME REMAINING';
+$('submitButton').disabled=!$('answerInput').value.trim();
+if(remaining<=0)submitAnswer(true);
+}
+function findMatch(raw){
+const key=normalize(raw);if(!key)return null;
+const list=PROMPTS[run.round].answers;
+for(const item of list){const candidates=[item.answer].concat(item.aliases||[]);for(const value of candidates){if(normalize(value)===key)return item;}}
+return null;
+}
+function playTone(freq,duration,type){
+if(!soundOn)return;
+try{
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+audio=audio||new AC();if(audio.state==='suspended')audio.resume();
+const osc=audio.createOscillator(),gain=audio.createGain();osc.type=type||'sine';osc.frequency.value=freq;
+gain.gain.setValueAtTime(.0001,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audio.currentTime+.02);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+duration);
+osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(audio.currentTime+duration+.03);
+}catch(e){}
+}
+function submitAnswer(timeout){
+if(!run||stage!=='roundScreen'||submitLock)return;
+const raw=$('answerInput').value.trim();
+if(!raw&&!timeout)return;
+const match=findMatch(raw);
+if(!match&&raw&&!timeout){
+$('answerStatus').textContent='“'+raw+'”: no echo. Try another answer.';
+$('answerStatus').className='status';playTone(145,.14,'triangle');$('answerInput').focus();return;
+}
+submitLock=true;clearInterval(clock);
+const score=match?TIERS[match.tier].score:0;
+const result={round:run.round,rawAnswer:raw||null,answer:match?match.answer:null,tier:match?match.tier:null,score:score};
+run.results.push(result);run.roundStart=0;
+if(run.round===6)run.completed=true;
+persistRun();updateHud();playTone(match?440:120,.2,match?'sine':'triangle');showLanding(result);
+}
+function showLanding(result){
+clearInterval(clock);screen('landingScreen');
+const tier=result.tier?TIERS[result.tier]:null;
+$('landRound').textContent='PROMPT '+(result.round+1)+' OF 7';
+$('landTier').textContent=tier?tier.name:'NOTHING LANDED';
+$('landTier').style.color=tier?tier.color:'#8ca3bd';
+$('landAnswer').textContent=result.answer?'“'+result.answer+'”':'—';
+$('landPoints').textContent='+'+result.score+' PTS'+(result.score?' · SINK '+(result.score*10).toLocaleString('en-US')+'m':'');
+$('landQuip').textContent=tier?tier.quip:(result.rawAnswer?'That answer is not in this sample set.':'The clock beat you to it.');
+$('nextButton').textContent=run.completed?'SURFACE ▲':'DESCEND ▼';
+updateHud();
+}
+function advance(){
+if(!run)return;
+if(run.completed){showResults();return;}
+run.round++;
+startRound();
+}
+function bandFor(score){
+if(score>=450)return 'Trench dweller — one in a krillion.';
+if(score>=351)return 'Deep-cut diver. Seriously deep.';
+if(score>=251)return 'Rare find. Nice descent.';
+if(score>=151)return 'Swimming with the school.';
+return 'Plenty of ocean left down there.';
+}
+function showResults(){
+if(!run)return;
+clearInterval(clock);run.completed=true;persistRun();
+screen('resultsScreen');const score=total();
+$('finalScore').textContent=score+'/700';$('finalDepth').textContent=(score*10).toLocaleString('en-US')+' metres below the surface';
+$('finalBand').textContent=bandFor(score);
+$('resultList').innerHTML=run.results.map((r,i)=>'<li><strong>'+(i+1)+'. '+escapeHtml(PROMPTS[i].text)+'</strong><span>'+(r.answer?escapeHtml(r.answer):'No answer')+' · '+r.score+' points</span><p class="answer-bank">Sample accepted answers: '+PROMPTS[i].answers.map(a=>escapeHtml(a.answer)+' ('+TIERS[a.tier].score+')').join(' · ')+'</p></li>').join('');
+const history=safeRead('openkrillion.offline.history',{});history[run.mode==='daily'?run.date:run.id]={date:run.date,mode:run.mode,score:score,results:run.results};safeWrite('openkrillion.offline.history',history);
+updateHud();playTone(660,.24,'sine');
+}
+function showGuide(){screen('guideScreen');}
+function showLogbook(){
+const history=Object.values(safeRead('openkrillion.offline.history',{})).filter(x=>x.mode==='daily').sort((a,b)=>a.date.localeCompare(b.date));
+const scores=history.map(x=>x.score),best=scores.length?Math.max.apply(null,scores):0,avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+let streak=0,bestStreak=0,last=null;
+history.forEach(x=>{streak=last&&Date.parse(x.date)-Date.parse(last)===86400000?streak+1:1;bestStreak=Math.max(bestStreak,streak);last=x.date;});
+const current=last&&Math.abs(Date.parse(etDate())-Date.parse(last))<=86400000?streak:0;
+$('logbookContent').innerHTML='<b>'+current+'</b> current streak · <b>'+bestStreak+'</b> best streak · <b>'+history.length+'</b> daily dives · <b>'+avg+'</b> average · <b>'+best+'</b> best<br><br>'+
+(history.length?history.slice().reverse().map(x=>escapeHtml(x.date)+' — '+x.score+'/700').join('<br>'):'Your next daily dive starts your logbook.');
+screen('logbookScreen');
+}
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,2100);}
+function shareText(){
+const score=total();return 'OpenKrillion Offline #'+run.dayNumber+'\n'+score+'/700 · '+(score*10)+'m\n'+run.results.map(r=>r.tier?({'plankton':'🫧','schooler':'🐟','rare':'🦑','deepcut':'🏮','krillion':'🌟'}[r.tier]):'⬛').join('');
+}
+function copyResult(){
+const text=shareText();
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('Result copied.')).catch(()=>toast(text));}
+else{toast(text);}
+}
+$('dailyButton').addEventListener('click',()=>startGame(false));
+$('practiceButton').addEventListener('click',()=>startGame(true));
+$('guideButton').addEventListener('click',showGuide);
+$('logbookButton').addEventListener('click',showLogbook);
+$('soundButton').addEventListener('click',()=>{soundOn=!soundOn;$('soundButton').textContent='SOUND: '+(soundOn?'ON':'OFF');if(soundOn)playTone(520,.1,'sine');});
+$('answerForm').addEventListener('submit',e=>{e.preventDefault();submitAnswer(false);});
+$('answerInput').addEventListener('input',()=>{if(stage==='roundScreen')$('submitButton').disabled=!$('answerInput').value.trim();});
+$('nextButton').addEventListener('click',advance);
+$('homeButton').addEventListener('click',()=>{clearInterval(clock);screen('welcome');updateHud();});
+$('guideBack').addEventListener('click',()=>{screen('welcome');updateHud();});
+$('logbookBack').addEventListener('click',()=>{screen('welcome');updateHud();});
+$('copyButton').addEventListener('click',copyResult);
+$('againButton').addEventListener('click',()=>startGame(true));
+$('resultsHomeButton').addEventListener('click',()=>{screen('welcome');updateHud();});
+$('exportButton').addEventListener('click',()=>{
+const blob=new Blob([JSON.stringify(safeRead('openkrillion.offline.history',{}),null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='openkrillion-history.json';link.click();URL.revokeObjectURL(url);
+});
+$('homeButton').addEventListener('focus',()=>{});
+updateHud();
+const c=$('ocean'),ctx=c.getContext('2d');let w=0,h=0,dpr=1,t=0,bubbles=[];
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);w=window.innerWidth;h=window.innerHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);bubbles=Array.from({length:Math.max(25,Math.round(w/24))},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.6,v:.15+Math.random()*.55}));}
+function paint(){
+if(!document.hidden){
+t+=.01;const sea=h*.26;
+const sky=ctx.createLinearGradient(0,0,0,sea);sky.addColorStop(0,'#6bb1d1');sky.addColorStop(1,'#d3eefa');ctx.fillStyle=sky;ctx.fillRect(0,0,w,sea);
+ctx.fillStyle='#ffe6a2';ctx.fillRect(w*.78,sea*.28,Math.min(74,w*.1),Math.min(74,w*.1));
+const water=ctx.createLinearGradient(0,sea,0,h);water.addColorStop(0,'#174e70');water.addColorStop(.25,'#0b2946');water.addColorStop(1,'#030812');ctx.fillStyle=water;ctx.fillRect(0,sea,w,h-sea);
+ctx.beginPath();ctx.moveTo(0,sea);for(let x=0;x<=w;x+=10)ctx.lineTo(x,sea+Math.sin(x*.012+t*2)*3+Math.sin(x*.026-t)*2);ctx.lineTo(w,sea+15);ctx.lineTo(0,sea+15);ctx.fillStyle='#4d9bb8';ctx.fill();
+for(const b of bubbles){b.y-=b.v;if(b.y<sea)b.y=h+Math.random()*60;ctx.strokeStyle='rgba(183,226,246,.25)';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.stroke();}
+ctx.fillStyle='rgba(206,237,255,.17)';for(let i=0;i<65;i++){const x=(i*83+t*8)%Math.max(w,1),y=sea+((i*149+t*21)%(h-sea));ctx.fillRect(x,y,2,2);}
+}
+requestAnimationFrame(paint);
+}
+resize();window.addEventListener('resize',resize);requestAnimationFrame(paint);
+})();
+</script>
+</body>
+</html>
