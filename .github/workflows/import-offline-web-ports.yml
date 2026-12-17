@@ -1,0 +1,309 @@
+name: Import offline web ports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-offline-web-ports.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-offline-web-ports
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out game inventory and destination folders
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          sparse-checkout: |
+            .cdn
+            .github/workflows
+            HexGL
+            Hextris
+            A Dark Room
+            shapez
+          sparse-checkout-cone-mode: true
+
+      - name: Set up build tools
+        uses: actions/setup-node@v4
+        with:
+          node-version: 16.20.2
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+
+      - name: Install native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg rsync
+          npm install --global yarn@1.22.22
+
+      - name: Fetch pinned upstream sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ports"
+          clone_at() {
+            local repo="$1" sha="$2" dest="$3"
+            mkdir -p "$dest"
+            git -C "$dest" init
+            git -C "$dest" remote add origin "https://github.com/$repo.git"
+            git -C "$dest" fetch --depth=1 origin "$sha"
+            git -C "$dest" checkout --detach FETCH_HEAD
+            test "$(git -C "$dest" rev-parse HEAD)" = "$sha"
+          }
+          clone_at BKcore/HexGL 6addc95a2fce3bf05f4d751823cc054c61a16d68 "$RUNNER_TEMP/ports/HexGL"
+          clone_at Hextris/hextris 3f4847dc8fd7dab3d1c87e6324b9159d92fbd396 "$RUNNER_TEMP/ports/Hextris"
+          clone_at doublespeakgames/adarkroom 1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7 "$RUNNER_TEMP/ports/A-Dark-Room"
+          clone_at tobspr-games/shapez.io 8a79de5255fb6756f3a1d26579b1e9bc36e0c811 "$RUNNER_TEMP/ports/shapez"
+
+      - name: Import locally playable static ports
+        shell: bash
+        run: |
+          set -euo pipefail
+          for folder in "HexGL" "Hextris" "A Dark Room"; do
+            if [ -e "$folder" ]; then
+              echo "::error::Refusing to overwrite existing folder: $folder"
+              exit 1
+            fi
+          done
+
+          mkdir -p HexGL Hextris "A Dark Room"
+
+          rsync -a --delete \
+            --exclude='.git/' --exclude='textures.full/' --exclude='package.zip' \
+            --exclude='cache.appcache' --exclude='.htaccess' \
+            --exclude='manifest.webapp' --exclude='package.webapp' --exclude='README.md' \
+            "$RUNNER_TEMP/ports/HexGL/" HexGL/
+          cp HexGL/icon_256.png HexGL/cover.png
+          cat > HexGL/SOURCE_NOTICE.md <<'EOF'
+          # HexGL source and notices
+          Source: https://github.com/BKcore/HexGL
+          Pinned revision: 6addc95a2fce3bf05f4d751823cc054c61a16d68
+
+          Code/resources use the MIT license; see LICENSE. Sound-specific
+          licenses and attribution are preserved in audio/LICENSE. The optional
+          textures.full/ replacement set and packaged ZIP were omitted.
+          EOF
+
+          rsync -a --delete \
+            --exclude='.git/' --exclude='.github/' --exclude='CNAME' --exclude='README.md' \
+            "$RUNNER_TEMP/ports/Hextris/" Hextris/
+          cp Hextris/images/facebook-opengraph.png Hextris/cover.png
+          cat > Hextris/SOURCE_NOTICE.md <<'EOF'
+          # Hextris source and license
+          Source: https://github.com/Hextris/hextris
+          Pinned revision: 3f4847dc8fd7dab3d1c87e6324b9159d92fbd396
+
+          GPL-3.0 terms and copyright notices are preserved in LICENSE.md.
+          Local scripts, styles, fonts and images are included in this folder.
+          EOF
+
+          rsync -a --delete \
+            --exclude='.git/' --exclude='README.md' --exclude='contributing.md' \
+            --exclude='doc/' --exclude='dev-server.js' --exclude='package.json' \
+            --exclude='yarn.lock' --exclude='.jshintrc' \
+            "$RUNNER_TEMP/ports/A-Dark-Room/" "A Dark Room/"
+          cat > "A Dark Room/SOURCE_NOTICE.md" <<'EOF'
+          # A Dark Room source and license
+          Source: https://github.com/doublespeakgames/adarkroom
+          Pinned revision: 1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7
+
+          Distributed under MPL-2.0. The original LICENSE.md and notices are
+          preserved, along with the browser assets.
+          EOF
+
+      - name: Build shapez static browser version
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ports/shapez"
+          yarn install --frozen-lockfile --non-interactive
+          cd gulp
+          yarn install --frozen-lockfile --non-interactive
+          yarn gulp build.web-shapezio
+          test -s ../build/index.html
+          test -s ../build/bundle.js
+          cd "$GITHUB_WORKSPACE"
+          test ! -e shapez
+          mkdir -p shapez
+          rsync -a --delete "$RUNNER_TEMP/ports/shapez/build/" shapez/
+          cp "$RUNNER_TEMP/ports/shapez/LICENSE" shapez/LICENSE
+          cp "$RUNNER_TEMP/ports/shapez/res/logo.png" shapez/cover.png
+          cat > shapez/SOURCE_NOTICE.md <<'EOF'
+          # shapez source and license
+          Source: https://github.com/tobspr-games/shapez.io
+          Pinned revision: 8a79de5255fb6756f3a1d26579b1e9bc36e0c811
+
+          This static browser build was generated from upstream source.
+          The upstream LICENSE is included; it identifies the GPL-3.0 terms.
+          EOF
+
+      - name: Localize browser resources and validate entry pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+          import re
+
+          folders = [Path("HexGL"), Path("Hextris"), Path("A Dark Room")]
+          if Path("shapez/index.html").is_file():
+              folders.append(Path("shapez"))
+
+          class Refs(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.paths = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key not in ("src", "href") or not value:
+                          continue
+                      p = urlsplit(value.strip())
+                      if p.scheme or p.netloc or value.startswith(("#", "data:", "blob:", "javascript:")):
+                          continue
+                      if p.path:
+                          self.paths.append(unquote(p.path))
+
+          for folder in folders:
+              page = folder / "index.html"
+              if not page.is_file():
+                  raise SystemExit(f"Missing game entry: {page}")
+              html = page.read_text(encoding="utf-8", errors="replace")
+
+              # Remove analytics, ad and remotely hosted script/style tags.
+              html = re.sub(r"<script\b(?=[^>]*(?:google-analytics|googletagmanager|googlesyndication|doubleclick))[^>]*>.*?</script\s*>", "", html, flags=re.I|re.S)
+              html = re.sub(r"<script\b(?=[^>]*\bsrc\s*=\s*['\"]https?://)[^>]*>.*?</script\s*>", "", html, flags=re.I|re.S)
+              html = re.sub(r"<link\b(?=[^>]*\bhref\s*=\s*['\"]https?://)[^>]*>", "", html, flags=re.I|re.S)
+              html = re.sub(r"<meta\b(?=[^>]*(?:property\s*=\s*['\"]og:|name\s*=\s*['\"]twitter:))[^>]*>", "", html, flags=re.I|re.S)
+              html = re.sub(r"\s+on[a-z]+\s*=\s*(['\"])[^'\"]*(?:window\.open|https?://)[^'\"]*\1", "", html, flags=re.I)
+              html = re.sub(r"\s+href\s*=\s*(['\"])https?://.*?\1", "", html, flags=re.I)
+
+              if folder.name == "HexGL":
+                  html = html.replace("http://hexgl.bkcore.com/favicon.png", "favicon.png")
+              if folder.name == "A Dark Room":
+                  html = re.sub(r"<script\s+src=['\"]https://ajax\.googleapis\.com/ajax/libs/jquery/1\.10\.1/jquery\.min\.js['\"]\s*></script>", '<script src="lib/jquery.min.js"></script>', html, flags=re.I)
+                  html = re.sub(r"<script>\s*if\s*\(!window\.jQuery\).*?</script>", "", html, flags=re.I|re.S)
+                  html = re.sub(r"<script>.*?(?:dataLayer|gtag\(|GoogleAnalyticsObject).*?</script>", "", html, flags=re.I|re.S)
+              page.write_text(html, encoding="utf-8")
+
+              refs = Refs()
+              refs.feed(html)
+              for path in refs.paths:
+                  local = path.lstrip("/")
+                  if not (folder / local).exists():
+                      raise SystemExit(f"{folder}: missing local HTML asset: {path}")
+              if re.search(r"<script\b[^>]*\bsrc\s*=\s*['\"]https?://|<link\b[^>]*\bhref\s*=\s*['\"]https?://", html, re.I):
+                  raise SystemExit(f"{folder}: remote script/style reference remains")
+              print(f"Checked {folder}: {len(refs.paths)} local HTML asset references.")
+          PY
+
+      - name: Commit games and refresh CDN inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -s shapez/index.html ]; then
+            echo "::warning::shapez build failed; adding HexGL, Hextris, and A Dark Room only."
+            rm -rf shapez
+          fi
+
+          for folder in HexGL Hextris "A Dark Room"; do
+            test -s "$folder/index.html"
+            test -s "$folder/cover.png"
+          done
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import offline browser game ports"
+          GAME_COMMIT="$(git rev-parse HEAD)"
+          export GAME_COMMIT
+
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          folders = ["HexGL", "Hextris", "A Dark Room"]
+          if Path("shapez/index.html").is_file():
+              folders.append("shapez")
+
+          path = Path(".cdn/partition-plan.json")
+          plan = json.loads(path.read_text(encoding="utf-8"))
+          inventory = plan["folderInventory"]
+          existing = {item["folder"] for item in inventory}
+          if existing.intersection(folders):
+              raise SystemExit("A selected folder already exists in the CDN inventory.")
+
+          part_number = 12
+          part = next((x for x in plan["parts"] if x["part"] == part_number), None)
+          if part is None:
+              raise SystemExit("Missing Part 12 in partition plan.")
+
+          records = []
+          for folder in folders:
+              sha = subprocess.check_output(["git", "rev-parse", f'{os.environ["GAME_COMMIT"]}:{folder}'], text=True).strip()
+              output = subprocess.check_output(["git", "ls-tree", "-r", "-l", os.environ["GAME_COMMIT"], "--", folder], text=True)
+              files, total = [], 0
+              for line in output.splitlines():
+                  if not line:
+                      continue
+                  meta, file_path = line.split("\t", 1)
+                  mode, kind, blob, size = meta.split()
+                  if kind == "blob":
+                      size = int(size)
+                      files.append({"path": file_path, "size": size})
+                      total += size
+              if not any(x["path"] == f"{folder}/index.html" for x in files):
+                  raise SystemExit(f"{folder} has no root index.html.")
+              records.append({"folder": folder, "part": part_number, "sha": sha, "files": len(files), "bytes": total})
+
+          add_files = sum(x["files"] for x in records)
+          add_bytes = sum(x["bytes"] for x in records)
+          if part["files"] + add_files > 20000 or part["bytes"] + add_bytes > 2500000000:
+              raise SystemExit("Part 12 has insufficient capacity for the imported games.")
+
+          inventory.extend(records)
+          inventory.sort(key=lambda x: x["folder"].casefold())
+          for record in records:
+              plan["folderParts"][record["folder"]] = part_number
+              plan["coverParts"][record["folder"]] = part_number
+          part["folderCount"] += len(records)
+          part["files"] += add_files
+          part["bytes"] += add_bytes
+          part["folders"] = sorted(set(part["folders"] + folders), key=str.casefold)
+          plan["folderCount"] += len(records)
+          plan["gameCount"] += len(records)
+          plan["coverCount"] += len(records)
+          plan["inventoryCommit"] = os.environ["GAME_COMMIT"]
+          plan["updatedAt"] = "2026-12-17"
+          path.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+          print(f"Added {len(records)} games / {add_files} files / {add_bytes} bytes to Part 12.")
+          PY
+
+          git add .cdn/partition-plan.json
+          git commit -m "Update CDN inventory for offline web ports"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Game imports and CDN inventory pushed."
+              exit 0
+            fi
+            echo "Concurrent main update on attempt $attempt; retrying."
+          done
+          echo "::error::Failed to push game import."
+          exit 1
