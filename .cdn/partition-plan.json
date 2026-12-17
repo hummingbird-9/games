@@ -2,9 +2,9 @@
   "version": 1,
   "createdAt": "2026-12-09T06:03:16.288Z",
   "algorithm": "largest-processing-time-first; GTA-San-Andreas pinned to Part 5; Mr. Mine moved to Part 5 to keep Part 12 below the 20,000-file asset limit",
-  "folderCount": 603,
-  "gameCount": 600,
-  "coverCount": 598,
+  "folderCount": 606,
+  "gameCount": 603,
+  "coverCount": 601,
   "parts": [
     {
       "part": 8,
@@ -418,12 +418,13 @@
     },
     {
       "part": 12,
-      "folderCount": 61,
-      "files": 16412,
-      "bytes": 2408688889,
+      "folderCount": 64,
+      "files": 16863,
+      "bytes": 2432308432,
       "folders": [
-        "8 Ball Classic",
         "10 Minutes Till Dawn",
+        "8 Ball Classic",
+        "A Dark Room",
         "Andys Apple Farm",
         "Baldi Remastered",
         "Basketball Stars",
@@ -452,6 +453,8 @@
         "GTA-Vice-City",
         "Guess Their Answer",
         "Gunspin",
+        "HexGL",
+        "Hextris",
         "Idle Breakout",
         "Idle Mining Empire",
         "Kerbal Space Program",
@@ -1309,7 +1312,10 @@
     "World Box": 10,
     "Omori": 1,
     "GTA-San-Andreas": 5,
-    "Mr. Mine": 5
+    "Mr. Mine": 5,
+    "HexGL": 12,
+    "Hextris": 12,
+    "A Dark Room": 12
   },
   "coverParts": {
     "2048": 2,
@@ -1909,9 +1915,12 @@
     "unidentified-114": 9,
     "waflash": 8,
     "play-chess-against-stockfish-10-online-for-free": 9,
-    "GTA-San-Andreas": 5
+    "GTA-San-Andreas": 5,
+    "HexGL": 12,
+    "Hextris": 12,
+    "A Dark Room": 12
   },
-  "inventoryCommit": "45959dbb35898d7f4838fbce3d49ec69f97950b2",
+  "inventoryCommit": "0e606454ce09994b05c917da6c9defddf2c0b115",
   "folderInventory": [
     {
       "folder": "1 on 1 Soccer",
@@ -1919,34 +1928,6 @@
       "sha": "28a8ad4368e3c245cc429f78b1543615c5eb56f2",
       "files": 5,
       "bytes": 1377638
-    },
-    {
-      "folder": "1v1 LOL",
-      "part": 7,
-      "sha": "2a7231fd4b02845e4387a9f2e66a51f1170284fd",
-      "files": 3,
-      "bytes": 382506
-    },
-    {
-      "folder": "3D Bowling",
-      "part": 11,
-      "sha": "0ada0b3d67f9e4aacedc14aa0739a7a14cb7109f",
-      "files": 11,
-      "bytes": 5250880
-    },
-    {
-      "folder": "8 Ball Classic",
-      "part": 12,
-      "sha": "d5777f599a12fa4aa1406c8ed1c82152f3e7e7b7",
-      "files": 3,
-      "bytes": 348360
-    },
-    {
-      "folder": "8 Ball Pool",
-      "part": 3,
-      "sha": "77f5f97939222970867a050e251e4b07b3a223eb",
-      "files": 5,
-      "bytes": 298666
     },
     {
       "folder": "10 Minutes Till Dawn",
@@ -1970,18 +1951,18 @@
       "bytes": 47148
     },
     {
+      "folder": "1v1 LOL",
+      "part": 7,
+      "sha": "2a7231fd4b02845e4387a9f2e66a51f1170284fd",
+      "files": 3,
+      "bytes": 382506
+    },
+    {
       "folder": "20 Minutes Till Dawn",
       "part": 7,
       "sha": "750b599a8f28e19f6adec6fa2718bbd7ca4ed816",
       "files": 19,
       "bytes": 58394186
-    },
-    {
-      "folder": "99 Balls",
-      "part": 7,
-      "sha": "c2dbfe3b0f6b55e52a0d167c94c053d0bd0d43d7",
-      "files": 3,
-      "bytes": 75722
     },
     {
       "folder": "2048",
@@ -1998,6 +1979,34 @@
       "bytes": 1485301
     },
     {
+      "folder": "3D Bowling",
+      "part": 11,
+      "sha": "0ada0b3d67f9e4aacedc14aa0739a7a14cb7109f",
+      "files": 11,
+      "bytes": 5250880
+    },
+    {
+      "folder": "8 Ball Classic",
+      "part": 12,
+      "sha": "d5777f599a12fa4aa1406c8ed1c82152f3e7e7b7",
+      "files": 3,
+      "bytes": 348360
+    },
+    {
+      "folder": "8 Ball Pool",
+      "part": 3,
+      "sha": "77f5f97939222970867a050e251e4b07b3a223eb",
+      "files": 5,
+      "bytes": 298666
+    },
+    {
+      "folder": "99 Balls",
+      "part": 7,
+      "sha": "c2dbfe3b0f6b55e52a0d167c94c053d0bd0d43d7",
+      "files": 3,
+      "bytes": 75722
+    },
+    {
       "folder": "A Bite at Freddy's",
       "part": 11,
       "sha": "e43f324a2aa87b2b640f5aea8a8a19aee49becb2",
@@ -2010,6 +2019,13 @@
       "sha": "21674eed40491aa5414bac6019a7bc7b68a9ffd1",
       "files": 3,
       "bytes": 346254
+    },
+    {
+      "folder": "A Dark Room",
+      "part": 12,
+      "sha": "2c2982153973a9094785d834cb0824cf1712076f",
+      "files": 223,
+      "bytes": 10185845
     },
     {
       "folder": "A Small World Cup",
@@ -3125,18 +3141,18 @@
       "bytes": 86416
     },
     {
-      "folder": "Eaglercraft 1.8.8 u53",
-      "part": 7,
-      "sha": "7b7dc60d17fe3c9b13c64c3fb41643f8117f4b00",
-      "files": 2,
-      "bytes": 15249586
-    },
-    {
       "folder": "Eaglercraft 1.12.2 u3",
       "part": 10,
       "sha": "1feef476aa847a243f1e76e00d34275d3342e5ee",
       "files": 2,
       "bytes": 25182594
+    },
+    {
+      "folder": "Eaglercraft 1.8.8 u53",
+      "part": 7,
+      "sha": "7b7dc60d17fe3c9b13c64c3fb41643f8117f4b00",
+      "files": 2,
+      "bytes": 15249586
     },
     {
       "folder": "Eaglercraft 26.2",
@@ -3920,6 +3936,20 @@
       "sha": "1a4d990b3f2d7dbb26a1269df418e489ef6b5daf",
       "files": 2,
       "bytes": 564088
+    },
+    {
+      "folder": "HexGL",
+      "part": 12,
+      "sha": "f8b2da3adb553709b0e6ab021a4db64964acea54",
+      "files": 155,
+      "bytes": 11898841
+    },
+    {
+      "folder": "Hextris",
+      "part": 12,
+      "sha": "1d4c9256637adfd987415917b36d2525ff2a38eb",
+      "files": 73,
+      "bytes": 1534857
     },
     {
       "folder": "Hide N Seek",
@@ -6133,5 +6163,6 @@
       "files": 2772,
       "bytes": 107780304
     }
-  ]
+  ],
+  "updatedAt": "2026-12-17"
 }
