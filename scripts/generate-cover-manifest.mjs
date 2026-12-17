@@ -10,8 +10,8 @@ const ignoredDirectories = new Set([
   'third-party-licenses',
   'PolyTrack  0.6.3 Ranked'
 ]);
-const extensionPriority = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp'];
-const coverPattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp)$/i;
+const extensionPriority = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp', 'svg'];
+const coverPattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp|svg)$/i;
 const covers = {};
 
 const rootEntries = await readdir('.', { withFileTypes: true });
