@@ -2,9 +2,9 @@
   "version": 1,
   "createdAt": "2026-12-09T06:03:16.288Z",
   "algorithm": "largest-processing-time-first; GTA-San-Andreas pinned to Part 5; Mr. Mine moved to Part 5 to keep Part 12 below the 20,000-file asset limit",
-  "folderCount": 606,
-  "gameCount": 603,
-  "coverCount": 601,
+  "folderCount": 607,
+  "gameCount": 604,
+  "coverCount": 602,
   "parts": [
     {
       "part": 8,
@@ -418,9 +418,9 @@
     },
     {
       "part": 12,
-      "folderCount": 64,
-      "files": 16863,
-      "bytes": 2432308432,
+      "folderCount": 65,
+      "files": 16918,
+      "bytes": 2483869852,
       "folders": [
         "10 Minutes Till Dawn",
         "8 Ball Classic",
@@ -471,6 +471,7 @@
         "Raft Wars 2",
         "repair-reports",
         "Sandboxels",
+        "shapez",
         "Sonic Mania",
         "Spiderdoll",
         "Stickman Golf",
@@ -1315,7 +1316,8 @@
     "Mr. Mine": 5,
     "HexGL": 12,
     "Hextris": 12,
-    "A Dark Room": 12
+    "A Dark Room": 12,
+    "shapez": 12
   },
   "coverParts": {
     "2048": 2,
@@ -1918,9 +1920,10 @@
     "GTA-San-Andreas": 5,
     "HexGL": 12,
     "Hextris": 12,
-    "A Dark Room": 12
+    "A Dark Room": 12,
+    "shapez": 12
   },
-  "inventoryCommit": "0e606454ce09994b05c917da6c9defddf2c0b115",
+  "inventoryCommit": "8910dc6ef725693acd04bcd5314a8f38d78f4652",
   "folderInventory": [
     {
       "folder": "1 on 1 Soccer",
@@ -5133,6 +5136,13 @@
       "sha": "ef3ddae5753f1bb42cc192b83850044310e1595a",
       "files": 2,
       "bytes": 287571
+    },
+    {
+      "folder": "shapez",
+      "part": 12,
+      "sha": "3352961a3f1e1a654e573b3271a3b11b9d36787c",
+      "files": 55,
+      "bytes": 51561420
     },
     {
       "folder": "Shipo.io",
