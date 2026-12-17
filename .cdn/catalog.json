@@ -4473,6 +4473,21 @@
       "searchText": "krabby katch krabby katch"
     },
     {
+      "folder": "Krillion",
+      "title": "Krillion",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "externalLaunch": true,
+      "cdnPart": 5,
+      "cdnPartReady": true,
+      "coverPath": "",
+      "coverPart": 5,
+      "coverPartReady": true,
+      "coverManifestKnown": true,
+      "searchText": "krillion daily dive trivia"
+    },
+    {
       "folder": "Lacy's Flash Games",
       "title": "Lacy'S Flash Games",
       "htmlFiles": [
