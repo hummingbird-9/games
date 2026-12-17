@@ -2,9 +2,9 @@
   "version": 1,
   "createdAt": "2026-12-09T06:03:16.288Z",
   "algorithm": "largest-processing-time-first; GTA-San-Andreas pinned to Part 5; Mr. Mine moved to Part 5 to keep Part 12 below the 20,000-file asset limit",
-  "folderCount": 607,
-  "gameCount": 604,
-  "coverCount": 602,
+  "folderCount": 608,
+  "gameCount": 605,
+  "coverCount": 603,
   "parts": [
     {
       "part": 8,
@@ -418,9 +418,9 @@
     },
     {
       "part": 12,
-      "folderCount": 65,
-      "files": 16918,
-      "bytes": 2483862286,
+      "folderCount": 66,
+      "files": 16922,
+      "bytes": 2483891925,
       "folders": [
         "10 Minutes Till Dawn",
         "8 Ball Classic",
@@ -462,6 +462,7 @@
         "Madalin Stunt Cars 3",
         "Magic Tiles 3",
         "New Project",
+        "OpenKrillion",
         "Papa's Burgeria",
         "Papa's Hot Doggeria",
         "Papa's Pancakeria",
@@ -1317,7 +1318,8 @@
     "HexGL": 12,
     "Hextris": 12,
     "A Dark Room": 12,
-    "shapez": 12
+    "shapez": 12,
+    "OpenKrillion": 12
   },
   "coverParts": {
     "2048": 2,
@@ -1921,9 +1923,10 @@
     "HexGL": 12,
     "Hextris": 12,
     "A Dark Room": 12,
-    "shapez": 12
+    "shapez": 12,
+    "OpenKrillion": 12
   },
-  "inventoryCommit": "71d34e6e33476d4869e0f0e4e7f0caadcfa56564",
+  "inventoryCommit": "01d3bd96b67d906e457bc37a1bb946806d09d8c8",
   "folderInventory": [
     {
       "folder": "1 on 1 Soccer",
@@ -4520,6 +4523,13 @@
       "sha": "c1460668ef42d8fcb2a5deecc0f4cc5d90626af2",
       "files": 5,
       "bytes": 87304262
+    },
+    {
+      "folder": "OpenKrillion",
+      "part": 12,
+      "sha": "33c1979a03d94fd1371d888d5f8a6ea229506681",
+      "files": 4,
+      "bytes": 29639
     },
     {
       "folder": "Outertale",
