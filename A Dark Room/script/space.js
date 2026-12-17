@@ -553,7 +553,7 @@ var Space = {
 		$('<span>')
 			.addClass('endGame endGameOption')
 			.text(_('iOS.'))
-			.click(function() { window.open('#'); })
+			.click(function() { void 0; })
 			.appendTo('.centerCont')
 			.animate({opacity:1},1500);
 		$('<br />')
@@ -561,7 +561,7 @@ var Space = {
 		$('<span>')
 				.addClass('endGame endGameOption')
 				.text(_('android.'))
-				.click(function() { window.open('#'); })
+				.click(function() { void 0; })
 				.appendTo('.centerCont')
 				.animate({opacity:1},1500);
 	},
