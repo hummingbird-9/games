@@ -45,7 +45,7 @@ jobs:
               'PolyTrack  0.6.3 Ranked'
             ]);
             const priorities = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp'];
-            const pattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp)$/i;
+            const pattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp|svg)$/i;
 
             const root = await github.paginate(github.rest.repos.getContent, {
               owner, repo, path: '', ref: branch, per_page: 100
