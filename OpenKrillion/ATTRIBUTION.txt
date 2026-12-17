@@ -1,0 +1,12 @@
+OpenKrillion Offline Sample Edition
+
+This self-contained browser edition is an independent offline adaptation inspired by OpenKrillion, an MIT-licensed Krillion-inspired daily trivia project by OpenKrillion contributors.
+
+The seven-prompt sample question bank and associated answer/tier data are adapted from:
+VulcanEon/openkrillion.com-service
+
+The upstream project license is included in LICENSE.txt. This build contains no proprietary original game JavaScript, production puzzle snapshots, player database, or live reference sync. It uses a small independently assembled sample bank and stores progress only in this browser.
+
+All gameplay code, styles, and visuals in this offline edition are bundled in index.html. cover.svg is a local catalogue image. There are no iframes, redirects, remote scripts, remote stylesheets, remote fonts, remote images, or runtime network requests.
+
+OpenKrillion is independent and is not affiliated with the original Krillion creator.
