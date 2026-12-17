@@ -2,9 +2,9 @@
   "version": 1,
   "createdAt": "2026-12-09T06:03:16.288Z",
   "algorithm": "largest-processing-time-first; GTA-San-Andreas pinned to Part 5; Mr. Mine moved to Part 5 to keep Part 12 below the 20,000-file asset limit",
-  "folderCount": 608,
-  "gameCount": 605,
-  "coverCount": 603,
+  "folderCount": 609,
+  "gameCount": 606,
+  "coverCount": 604,
   "parts": [
     {
       "part": 8,
@@ -418,12 +418,12 @@
     },
     {
       "part": 12,
-      "folderCount": 66,
-      "files": 16922,
-      "bytes": 2483891925,
+      "folderCount": 67,
+      "files": 16947,
+      "bytes": 2485269530,
       "folders": [
-        "10 Minutes Till Dawn",
         "8 Ball Classic",
+        "10 Minutes Till Dawn",
         "A Dark Room",
         "Andys Apple Farm",
         "Baldi Remastered",
@@ -468,6 +468,7 @@
         "Papa's Pancakeria",
         "Pixel Gun Survival",
         "Polytrack 4",
+        "Popcat Classic",
         "R.E.P.O",
         "Raft Wars 2",
         "repair-reports",
@@ -1319,7 +1320,8 @@
     "Hextris": 12,
     "A Dark Room": 12,
     "shapez": 12,
-    "OpenKrillion": 12
+    "OpenKrillion": 12,
+    "Popcat Classic": 12
   },
   "coverParts": {
     "2048": 2,
@@ -1924,9 +1926,10 @@
     "Hextris": 12,
     "A Dark Room": 12,
     "shapez": 12,
-    "OpenKrillion": 12
+    "OpenKrillion": 12,
+    "Popcat Classic": 12
   },
-  "inventoryCommit": "01d3bd96b67d906e457bc37a1bb946806d09d8c8",
+  "inventoryCommit": "acb0442524903e08d7c4c8eb675d916f1c5ba92f",
   "folderInventory": [
     {
       "folder": "1 on 1 Soccer",
@@ -1936,53 +1939,11 @@
       "bytes": 1377638
     },
     {
-      "folder": "10 Minutes Till Dawn",
-      "part": 12,
-      "sha": "38ad3eecd7983d624695e306c185dd2c66c29d5e",
-      "files": 3,
-      "bytes": 50091
-    },
-    {
-      "folder": "12 Mini Battles",
-      "part": 7,
-      "sha": "71d4a093e7d8b70723c38c65f8bbaf9325f17829",
-      "files": 3,
-      "bytes": 138298
-    },
-    {
-      "folder": "17Bucks",
-      "part": 6,
-      "sha": "33838e22dce9f89b79eb972c13d1a6b3d0f71ff7",
-      "files": 3,
-      "bytes": 47148
-    },
-    {
       "folder": "1v1 LOL",
       "part": 7,
       "sha": "2a7231fd4b02845e4387a9f2e66a51f1170284fd",
       "files": 3,
       "bytes": 382506
-    },
-    {
-      "folder": "20 Minutes Till Dawn",
-      "part": 7,
-      "sha": "750b599a8f28e19f6adec6fa2718bbd7ca4ed816",
-      "files": 19,
-      "bytes": 58394186
-    },
-    {
-      "folder": "2048",
-      "part": 2,
-      "sha": "74363a56fe15329f41425e82a2b9121d309791fb",
-      "files": 36,
-      "bytes": 632565
-    },
-    {
-      "folder": "2048-cupcakes",
-      "part": 6,
-      "sha": "7c42b6566890a693828fa8085b595d0b2cde55da",
-      "files": 48,
-      "bytes": 1485301
     },
     {
       "folder": "3D Bowling",
@@ -2006,11 +1967,53 @@
       "bytes": 298666
     },
     {
+      "folder": "10 Minutes Till Dawn",
+      "part": 12,
+      "sha": "38ad3eecd7983d624695e306c185dd2c66c29d5e",
+      "files": 3,
+      "bytes": 50091
+    },
+    {
+      "folder": "12 Mini Battles",
+      "part": 7,
+      "sha": "71d4a093e7d8b70723c38c65f8bbaf9325f17829",
+      "files": 3,
+      "bytes": 138298
+    },
+    {
+      "folder": "17Bucks",
+      "part": 6,
+      "sha": "33838e22dce9f89b79eb972c13d1a6b3d0f71ff7",
+      "files": 3,
+      "bytes": 47148
+    },
+    {
+      "folder": "20 Minutes Till Dawn",
+      "part": 7,
+      "sha": "750b599a8f28e19f6adec6fa2718bbd7ca4ed816",
+      "files": 19,
+      "bytes": 58394186
+    },
+    {
       "folder": "99 Balls",
       "part": 7,
       "sha": "c2dbfe3b0f6b55e52a0d167c94c053d0bd0d43d7",
       "files": 3,
       "bytes": 75722
+    },
+    {
+      "folder": "2048",
+      "part": 2,
+      "sha": "74363a56fe15329f41425e82a2b9121d309791fb",
+      "files": 36,
+      "bytes": 632565
+    },
+    {
+      "folder": "2048-cupcakes",
+      "part": 6,
+      "sha": "7c42b6566890a693828fa8085b595d0b2cde55da",
+      "files": 48,
+      "bytes": 1485301
     },
     {
       "folder": "A Bite at Freddy's",
@@ -3147,18 +3150,18 @@
       "bytes": 86416
     },
     {
-      "folder": "Eaglercraft 1.12.2 u3",
-      "part": 10,
-      "sha": "1feef476aa847a243f1e76e00d34275d3342e5ee",
-      "files": 2,
-      "bytes": 25182594
-    },
-    {
       "folder": "Eaglercraft 1.8.8 u53",
       "part": 7,
       "sha": "7b7dc60d17fe3c9b13c64c3fb41643f8117f4b00",
       "files": 2,
       "bytes": 15249586
+    },
+    {
+      "folder": "Eaglercraft 1.12.2 u3",
+      "part": 10,
+      "sha": "1feef476aa847a243f1e76e00d34275d3342e5ee",
+      "files": 2,
+      "bytes": 25182594
     },
     {
       "folder": "Eaglercraft 26.2",
@@ -4824,6 +4827,13 @@
       "sha": "29344abb0ad5b018a778d062389fc49480a372f9",
       "files": 4,
       "bytes": 3784002
+    },
+    {
+      "folder": "Popcat Classic",
+      "part": 12,
+      "sha": "f3dde43e21d869ca5b7eca649eff3b932baa6629",
+      "files": 25,
+      "bytes": 1377605
     },
     {
       "folder": "Portal",
