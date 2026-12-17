@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T21:37:53.425Z",
+  "generatedAt": "2026-12-17T23:16:01.379Z",
   "complete": true,
   "games": [
     {
@@ -198,6 +198,22 @@
       "coverPartReady": false,
       "coverManifestKnown": true,
       "searchText": "a dance of fire and ice a dance of fire and ice"
+    },
+    {
+      "folder": "A Dark Room",
+      "title": "A Dark Room",
+      "htmlFiles": [
+        "browserWarning.html",
+        "index.html",
+        "mobileWarning.html"
+      ],
+      "cdnPart": 12,
+      "cdnPartReady": false,
+      "coverPath": "cover.png",
+      "coverPart": 12,
+      "coverPartReady": false,
+      "coverManifestKnown": true,
+      "searchText": "a dark room a dark room"
     },
     {
       "folder": "A Small World Cup",
@@ -543,7 +559,7 @@
       ],
       "cdnPart": 4,
       "cdnPartReady": false,
-      "coverPath": "cover.png",
+      "coverPath": "cover.svg",
       "coverPart": 4,
       "coverPartReady": false,
       "coverManifestKnown": true,
@@ -3159,7 +3175,7 @@
       ],
       "cdnPart": 3,
       "cdnPartReady": false,
-      "coverPath": "cover.png",
+      "coverPath": "cover.svg",
       "coverPart": 3,
       "coverPartReady": false,
       "coverManifestKnown": true,
@@ -3677,7 +3693,7 @@
       ],
       "cdnPart": 12,
       "cdnPartReady": false,
-      "coverPath": "cover.png",
+      "coverPath": "cover.svg",
       "coverPart": 12,
       "coverPartReady": false,
       "coverManifestKnown": true,
@@ -3691,7 +3707,7 @@
       ],
       "cdnPart": 6,
       "cdnPartReady": false,
-      "coverPath": "cover.png",
+      "coverPath": "cover.svg",
       "coverPart": 6,
       "coverPartReady": false,
       "coverManifestKnown": true,
@@ -4020,6 +4036,34 @@
       "coverPartReady": false,
       "coverManifestKnown": true,
       "searchText": "harvest.io harvest.io"
+    },
+    {
+      "folder": "HexGL",
+      "title": "HexGL",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "cdnPart": 12,
+      "cdnPartReady": false,
+      "coverPath": "cover.png",
+      "coverPart": 12,
+      "coverPartReady": false,
+      "coverManifestKnown": true,
+      "searchText": "hexgl hexgl"
+    },
+    {
+      "folder": "Hextris",
+      "title": "Hextris",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "cdnPart": 12,
+      "cdnPartReady": false,
+      "coverPath": "cover.png",
+      "coverPart": 12,
+      "coverPartReady": false,
+      "coverManifestKnown": true,
+      "searchText": "hextris hextris"
     },
     {
       "folder": "Hide N Seek",
@@ -5162,13 +5206,13 @@
       "htmlFiles": [
         "index.html"
       ],
-      "cdnPart": 5,
-      "cdnPartReady": true,
+      "cdnPart": 12,
+      "cdnPartReady": false,
       "coverPath": "cover.svg",
-      "coverPart": 5,
-      "coverPartReady": true,
+      "coverPart": 12,
+      "coverPartReady": false,
       "coverManifestKnown": true,
-      "searchText": "openkrillion open krillion trivia daily dive rare answers offline sample word game"
+      "searchText": "openkrillion openkrillion"
     },
     {
       "folder": "Outertale",
@@ -5753,7 +5797,7 @@
       ],
       "cdnPart": 9,
       "cdnPartReady": false,
-      "coverPath": "cover.png",
+      "coverPath": "cover.svg",
       "coverPart": 9,
       "coverPartReady": false,
       "coverManifestKnown": true,
@@ -6375,6 +6419,20 @@
       "coverPartReady": false,
       "coverManifestKnown": true,
       "searchText": "seat jam 3d seat jam 3d"
+    },
+    {
+      "folder": "shapez",
+      "title": "Shapez",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "cdnPart": 12,
+      "cdnPartReady": false,
+      "coverPath": "cover.png",
+      "coverPart": 12,
+      "coverPartReady": false,
+      "coverManifestKnown": true,
+      "searchText": "shapez shapez"
     },
     {
       "folder": "Shipo.io",
@@ -7314,7 +7372,7 @@
       ],
       "cdnPart": 12,
       "cdnPartReady": false,
-      "coverPath": "cover.png",
+      "coverPath": "cover.svg",
       "coverPart": 12,
       "coverPartReady": false,
       "coverManifestKnown": true,
@@ -8393,7 +8451,7 @@
       ],
       "cdnPart": 11,
       "cdnPartReady": false,
-      "coverPath": "cover.png",
+      "coverPath": "cover.svg",
       "coverPart": 11,
       "coverPartReady": false,
       "coverManifestKnown": true,
