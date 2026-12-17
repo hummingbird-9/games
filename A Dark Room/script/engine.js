@@ -197,7 +197,7 @@
       $('<span>')
         .addClass('menuBtn')
         .text(_('github.'))
-        .click(function() { window.open('#'); })
+        .click(function() { void 0; })
         .appendTo(menu);
 
       // Register keypress handlers
@@ -448,14 +448,14 @@
                 text: _('ios'),
                 nextScene: 'end',
                 onChoose: function () {
-                  window.open('#');
+                  void 0;
                 }
               },
               'android': {
                 text: _('android'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('#');
+                  void 0;
                 }
               },
               'close': {
@@ -479,28 +479,28 @@
                 text: _('facebook'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=626,height=436,location=no,menubar=no,resizable=no,scrollbars=no,status=no,toolbar=no');
+                  void 0;
                 }
               },
               'google': {
                 text:_('google+'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=480,height=436,location=no,menubar=no,resizable=no,scrollbars=no,status=no,toolbar=no');
+                  void 0;
                 }
               },
               'twitter': {
                 text: _('twitter'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=660,height=260,location=no,menubar=no,resizable=no,scrollbars=yes,status=no,toolbar=no');
+                  void 0;
                 }
               },
               'reddit': {
                 text: _('reddit'),
                 nextScene: 'end',
                 onChoose: function() {
-                  window.open('#' + Engine.SITE_URL, 'sharer', 'width=960,height=700,location=no,menubar=no,resizable=no,scrollbars=yes,status=no,toolbar=no');
+                  void 0;
                 }
               },
               'close': {
