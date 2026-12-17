@@ -72,22 +72,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for folder in "HexGL" "Hextris" "A Dark Room"; do
-            if [ -e "$folder" ]; then
-              echo "::error::Refusing to overwrite existing folder: $folder"
-              exit 1
-            fi
-          done
+          SOURCE="$RUNNER_TEMP/ports"
 
-          mkdir -p HexGL Hextris "A Dark Room"
-
-          rsync -a --delete \
-            --exclude='.git/' --exclude='textures.full/' --exclude='package.zip' \
-            --exclude='cache.appcache' --exclude='.htaccess' \
-            --exclude='manifest.webapp' --exclude='package.webapp' --exclude='README.md' \
-            "$RUNNER_TEMP/ports/HexGL/" HexGL/
-          cp HexGL/icon_256.png HexGL/cover.png
-          cat > HexGL/SOURCE_NOTICE.md <<'EOF'
+          if [ ! -e "HexGL" ]; then
+            mkdir -p HexGL
+            rsync -a --delete \
+              --exclude='.git/' --exclude='textures.full/' --exclude='package.zip' \
+              --exclude='cache.appcache' --exclude='.htaccess' \
+              --exclude='manifest.webapp' --exclude='package.webapp' --exclude='README.md' \
+              "$SOURCE/HexGL/" HexGL/
+            cp HexGL/icon_256.png HexGL/cover.png
+            cat > HexGL/SOURCE_NOTICE.md <<'EOF'
           # HexGL source and notices
           Source: https://github.com/BKcore/HexGL
           Pinned revision: 6addc95a2fce3bf05f4d751823cc054c61a16d68
@@ -96,12 +91,15 @@ jobs:
           licenses and attribution are preserved in audio/LICENSE. The optional
           textures.full/ replacement set and packaged ZIP were omitted.
           EOF
+          fi
 
-          rsync -a --delete \
-            --exclude='.git/' --exclude='.github/' --exclude='CNAME' --exclude='README.md' \
-            "$RUNNER_TEMP/ports/Hextris/" Hextris/
-          cp Hextris/images/facebook-opengraph.png Hextris/cover.png
-          cat > Hextris/SOURCE_NOTICE.md <<'EOF'
+          if [ ! -e "Hextris" ]; then
+            mkdir -p Hextris
+            rsync -a --delete \
+              --exclude='.git/' --exclude='.github/' --exclude='CNAME' --exclude='README.md' \
+              "$SOURCE/Hextris/" Hextris/
+            cp Hextris/images/facebook-opengraph.png Hextris/cover.png
+            cat > Hextris/SOURCE_NOTICE.md <<'EOF'
           # Hextris source and license
           Source: https://github.com/Hextris/hextris
           Pinned revision: 3f4847dc8fd7dab3d1c87e6324b9159d92fbd396
@@ -109,14 +107,21 @@ jobs:
           GPL-3.0 terms and copyright notices are preserved in LICENSE.md.
           Local scripts, styles, fonts and images are included in this folder.
           EOF
+          fi
 
-          rsync -a --delete \
-            --exclude='.git/' --exclude='README.md' --exclude='contributing.md' \
-            --exclude='doc/' --exclude='dev-server.js' --exclude='package.json' \
-            --exclude='yarn.lock' --exclude='.jshintrc' \
-            "$RUNNER_TEMP/ports/A-Dark-Room/" "A Dark Room/"
-          cp "A Dark Room/img/adr.png" "A Dark Room/cover.png"
-          cat > "A Dark Room/SOURCE_NOTICE.md" <<'EOF'
+          if [ ! -e "A Dark Room" ]; then
+            mkdir -p "A Dark Room"
+            rsync -a --delete \
+              --exclude='.git/' --exclude='README.md' --exclude='contributing.md' \
+              --exclude='doc/' --exclude='dev-server.js' --exclude='package.json' \
+              --exclude='yarn.lock' --exclude='.jshintrc' \
+              "$SOURCE/A-Dark-Room/" "A Dark Room/"
+          fi
+          if [ ! -s "A Dark Room/cover.png" ]; then
+            cp "A Dark Room/img/adr.png" "A Dark Room/cover.png"
+          fi
+          if [ ! -s "A Dark Room/SOURCE_NOTICE.md" ]; then
+            cat > "A Dark Room/SOURCE_NOTICE.md" <<'EOF'
           # A Dark Room source and license
           Source: https://github.com/doublespeakgames/adarkroom
           Pinned revision: 1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7
@@ -124,26 +129,31 @@ jobs:
           Distributed under MPL-2.0. The original LICENSE.md and notices are
           preserved, along with the browser assets.
           EOF
+          fi
 
       - name: Build shapez static browser version
         shell: bash
         continue-on-error: true
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/ports/shapez"
-          yarn install --frozen-lockfile --non-interactive
-          cd gulp
-          yarn install --frozen-lockfile --non-interactive
-          yarn gulp build.web-shapezio
-          test -s ../build/index.html
-          test -s ../build/bundle.js
-          cd "$GITHUB_WORKSPACE"
-          test ! -e shapez
-          mkdir -p shapez
-          rsync -a --delete "$RUNNER_TEMP/ports/shapez/build/" shapez/
-          cp "$RUNNER_TEMP/ports/shapez/LICENSE" shapez/LICENSE
-          cp "$RUNNER_TEMP/ports/shapez/res/logo.png" shapez/cover.png
-          cat > shapez/SOURCE_NOTICE.md <<'EOF'
+          if [ -s "$GITHUB_WORKSPACE/shapez/index.html" ]; then
+            echo "shapez is already present; keeping the existing local build."
+          else
+            rm -rf "$GITHUB_WORKSPACE/shapez"
+            cd "$RUNNER_TEMP/ports/shapez"
+            yarn install --frozen-lockfile --non-interactive
+            cd gulp
+            yarn install --frozen-lockfile --non-interactive
+            yarn gulp localConfig.findOrCreate
+            yarn gulp build.web-shapezio
+            test -s ../build/index.html
+            test -s ../build/bundle.js
+            cd "$GITHUB_WORKSPACE"
+            mkdir -p shapez
+            rsync -a --delete "$RUNNER_TEMP/ports/shapez/build/" shapez/
+            cp "$RUNNER_TEMP/ports/shapez/LICENSE" shapez/LICENSE
+            cp "$RUNNER_TEMP/ports/shapez/res/logo.png" shapez/cover.png
+            cat > shapez/SOURCE_NOTICE.md <<'EOF'
           # shapez source and license
           Source: https://github.com/tobspr-games/shapez.io
           Pinned revision: 8a79de5255fb6756f3a1d26579b1e9bc36e0c811
@@ -151,6 +161,7 @@ jobs:
           This static browser build was generated from upstream source.
           The upstream LICENSE is included; it identifies the GPL-3.0 terms.
           EOF
+          fi
 
       - name: Localize browser resources and validate entry pages
         shell: bash
@@ -221,14 +232,28 @@ jobs:
         run: |
           set -euo pipefail
           if [ ! -s shapez/index.html ]; then
-            echo "::warning::shapez build failed; adding HexGL, Hextris, and A Dark Room only."
+            echo "::warning::shapez build is unavailable; the static game imports will still be added."
             rm -rf shapez
           fi
 
-          for folder in HexGL Hextris "A Dark Room"; do
+          # Only commit folders that exist locally but are not already in the inventory.
+          python3 - <<'PY' > "$RUNNER_TEMP/new-folders.txt"
+          import json
+          from pathlib import Path
+          plan = json.loads(Path(".cdn/partition-plan.json").read_text(encoding="utf-8"))
+          existing = {item["folder"] for item in plan["folderInventory"]}
+          for folder in ["HexGL", "Hextris", "A Dark Room", "shapez"]:
+              if folder not in existing and (Path(folder) / "index.html").is_file():
+                  print(folder)
+          PY
+          if [ ! -s "$RUNNER_TEMP/new-folders.txt" ]; then
+            echo "All available ports are already present in the catalog; nothing to import."
+            exit 0
+          fi
+          while IFS= read -r folder; do
             test -s "$folder/index.html"
             test -s "$folder/cover.png"
-          done
+          done < "$RUNNER_TEMP/new-folders.txt"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -236,21 +261,18 @@ jobs:
           git commit -m "Import offline browser game ports"
           GAME_COMMIT="$(git rev-parse HEAD)"
           export GAME_COMMIT
+          export NEW_FOLDERS_FILE="$RUNNER_TEMP/new-folders.txt"
 
           python3 - <<'PY'
           import json, os, subprocess
           from pathlib import Path
 
-          folders = ["HexGL", "Hextris", "A Dark Room"]
-          if Path("shapez/index.html").is_file():
-              folders.append("shapez")
-
-          path = Path(".cdn/partition-plan.json")
-          plan = json.loads(path.read_text(encoding="utf-8"))
-          inventory = plan["folderInventory"]
-          existing = {item["folder"] for item in inventory}
-          if existing.intersection(folders):
-              raise SystemExit("A selected folder already exists in the CDN inventory.")
+          folders = Path(os.environ["NEW_FOLDERS_FILE"]).read_text(encoding="utf-8").splitlines()
+          plan_path = Path(".cdn/partition-plan.json")
+          plan = json.loads(plan_path.read_text(encoding="utf-8"))
+          existing = {item["folder"] for item in plan["folderInventory"]}
+          if any(folder in existing for folder in folders):
+              raise SystemExit("A new import folder already exists in the CDN inventory.")
 
           part_number = 12
           part = next((x for x in plan["parts"] if x["part"] == part_number), None)
@@ -280,8 +302,8 @@ jobs:
           if part["files"] + add_files > 20000 or part["bytes"] + add_bytes > 2500000000:
               raise SystemExit("Part 12 has insufficient capacity for the imported games.")
 
-          inventory.extend(records)
-          inventory.sort(key=lambda x: x["folder"].casefold())
+          plan["folderInventory"].extend(records)
+          plan["folderInventory"].sort(key=lambda x: x["folder"].casefold())
           for record in records:
               plan["folderParts"][record["folder"]] = part_number
               plan["coverParts"][record["folder"]] = part_number
@@ -294,7 +316,7 @@ jobs:
           plan["coverCount"] += len(records)
           plan["inventoryCommit"] = os.environ["GAME_COMMIT"]
           plan["updatedAt"] = "2026-12-17"
-          path.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
+          plan_path.write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
           print(f"Added {len(records)} games / {add_files} files / {add_bytes} bytes to Part 12.")
           PY
 
@@ -303,6 +325,18 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
+            # The inventory's commit pointer must remain reachable after a rebase.
+            export REBASED_GAME_COMMIT="$(git rev-parse HEAD^)"
+            python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(".cdn/partition-plan.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          data["inventoryCommit"] = os.environ["REBASED_GAME_COMMIT"]
+          p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          PY
+            git add .cdn/partition-plan.json
+            git commit --amend --no-edit
             if git push origin HEAD:main; then
               echo "Game imports and CDN inventory pushed."
               exit 0
