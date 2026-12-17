@@ -553,7 +553,7 @@ var Space = {
 		$('<span>')
 			.addClass('endGame endGameOption')
 			.text(_('iOS.'))
-			.click(function() { window.open('https://itunes.apple.com/app/apple-store/id736683061?pt=2073437&ct=gameover&mt=8'); })
+			.click(function() { window.open('#'); })
 			.appendTo('.centerCont')
 			.animate({opacity:1},1500);
 		$('<br />')
@@ -561,7 +561,7 @@ var Space = {
 		$('<span>')
 				.addClass('endGame endGameOption')
 				.text(_('android.'))
-				.click(function() { window.open('https://play.google.com/store/apps/details?id=com.yourcompany.adarkroom'); })
+				.click(function() { window.open('#'); })
 				.appendTo('.centerCont')
 				.animate({opacity:1},1500);
 	},
