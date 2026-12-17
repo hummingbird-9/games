@@ -115,6 +115,7 @@ jobs:
             --exclude='doc/' --exclude='dev-server.js' --exclude='package.json' \
             --exclude='yarn.lock' --exclude='.jshintrc' \
             "$RUNNER_TEMP/ports/A-Dark-Room/" "A Dark Room/"
+          cp "A Dark Room/img/adr.png" "A Dark Room/cover.png"
           cat > "A Dark Room/SOURCE_NOTICE.md" <<'EOF'
           # A Dark Room source and license
           Source: https://github.com/doublespeakgames/adarkroom
@@ -185,6 +186,11 @@ jobs:
                   raise SystemExit(f"Missing game entry: {page}")
               html = page.read_text(encoding="utf-8", errors="replace")
 
+              # Keep A Dark Room's bundled jQuery, but remove its online fallback.
+              if folder.name == "A Dark Room":
+                  html = re.sub(r"<script\s+src=['\"]https://ajax\.googleapis\.com/ajax/libs/jquery/1\.10\.1/jquery\.min\.js['\"]\s*></script>", '<script src="lib/jquery.min.js"></script>', html, flags=re.I)
+                  html = re.sub(r"<script>\s*if\s*\(!window\.jQuery\).*?</script>", "", html, flags=re.I|re.S)
+
               # Remove analytics, ad and remotely hosted script/style tags.
               html = re.sub(r"<script\b(?=[^>]*(?:google-analytics|googletagmanager|googlesyndication|doubleclick))[^>]*>.*?</script\s*>", "", html, flags=re.I|re.S)
               html = re.sub(r"<script\b(?=[^>]*\bsrc\s*=\s*['\"]https?://)[^>]*>.*?</script\s*>", "", html, flags=re.I|re.S)
@@ -196,8 +202,6 @@ jobs:
               if folder.name == "HexGL":
                   html = html.replace("http://hexgl.bkcore.com/favicon.png", "favicon.png")
               if folder.name == "A Dark Room":
-                  html = re.sub(r"<script\s+src=['\"]https://ajax\.googleapis\.com/ajax/libs/jquery/1\.10\.1/jquery\.min\.js['\"]\s*></script>", '<script src="lib/jquery.min.js"></script>', html, flags=re.I)
-                  html = re.sub(r"<script>\s*if\s*\(!window\.jQuery\).*?</script>", "", html, flags=re.I|re.S)
                   html = re.sub(r"<script>.*?(?:dataLayer|gtag\(|GoogleAnalyticsObject).*?</script>", "", html, flags=re.I|re.S)
               page.write_text(html, encoding="utf-8")
 
