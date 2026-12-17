@@ -151,9 +151,29 @@ jobs:
             cd "$GITHUB_WORKSPACE"
             mkdir -p shapez
             rsync -a --delete "$RUNNER_TEMP/ports/shapez/build/" shapez/
+            # The production build prefixes asset URLs with the root-absolute
+            # /v/<commit>/ cache-bust path used by shapez.io. Convert those to
+            # local paths so the game works from this repository subfolder.
+            SHAPEZ_REV="$(git -C "$RUNNER_TEMP/ports/shapez" rev-parse --short HEAD)"
+            export SHAPEZ_REV
+            python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root = Path("shapez")
+          marker = ("/v/" + os.environ["SHAPEZ_REV"] + "/").encode()
+          for path in root.rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in {".html", ".css", ".js", ".json", ".webmanifest", ".svg", ".map"}:
+                  continue
+              data = path.read_bytes()
+              if marker in data:
+                  path.write_bytes(data.replace(marker, b"./"))
+          PY
             # The upstream web index references favicon.ico, but Gulp omits this
             # file from the browser bundle. Supply the original local favicon.
             cp "$RUNNER_TEMP/ports/shapez/electron/favicon.ico" shapez/favicon.ico
+            test -s shapez/main.css
+            test -s shapez/bundle.js
+            ! grep -R -F "/v/$SHAPEZ_REV/" shapez --include='*.html' --include='*.css' --include='*.js'
             cp "$RUNNER_TEMP/ports/shapez/LICENSE" shapez/LICENSE
             cp "$RUNNER_TEMP/ports/shapez/res/logo.png" shapez/cover.png
             cat > shapez/SOURCE_NOTICE.md <<'EOF'
