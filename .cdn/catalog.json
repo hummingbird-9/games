@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T05:46:31.667Z",
+  "generatedAt": "2026-12-19T05:59:57.372Z",
   "complete": true,
   "games": [
     {
@@ -8521,7 +8521,7 @@
       ],
       "cdnPart": 12,
       "cdnPartReady": false,
-      "coverPath": "cover.svg",
+      "coverPath": "cover.webp",
       "coverPart": 12,
       "coverPartReady": false,
       "coverManifestKnown": true,

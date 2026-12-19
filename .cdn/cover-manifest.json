@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T23:17:52.785Z",
+  "generatedAt": "2026-12-19T05:59:57.372Z",
   "complete": true,
   "covers": {
     "2048": "cover.png",
@@ -606,7 +606,8 @@
     "unidentified-114": "cover.png",
     "shapez": "cover.png",
     "waflash": "cover.png",
-    "GTA-San-Andreas": "cover.webp"
+    "GTA-San-Andreas": "cover.webp",
+    "Krillion": "cover.webp"
   },
   "coverParts": {
     "2048": 2,
@@ -1212,7 +1213,8 @@
     "unidentified-114": 9,
     "shapez": 12,
     "waflash": 8,
-    "GTA-San-Andreas": 5
+    "GTA-San-Andreas": 5,
+    "Krillion": 12
   },
   "readyParts": [
     5

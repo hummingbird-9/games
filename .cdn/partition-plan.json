@@ -2,9 +2,9 @@
   "version": 1,
   "createdAt": "2026-12-09T06:03:16.288Z",
   "algorithm": "largest-processing-time-first; GTA-San-Andreas pinned to Part 5; Mr. Mine moved to Part 5 to keep Part 12 below the 20,000-file asset limit",
-  "folderCount": 609,
-  "gameCount": 606,
-  "coverCount": 604,
+  "folderCount": 610,
+  "gameCount": 607,
+  "coverCount": 605,
   "parts": [
     {
       "part": 8,
@@ -418,9 +418,9 @@
     },
     {
       "part": 12,
-      "folderCount": 67,
-      "files": 16947,
-      "bytes": 2485269530,
+      "folderCount": 68,
+      "files": 16950,
+      "bytes": 2485280587,
       "folders": [
         "8 Ball Classic",
         "10 Minutes Till Dawn",
@@ -458,6 +458,7 @@
         "Idle Breakout",
         "Idle Mining Empire",
         "Kerbal Space Program",
+        "Krillion",
         "Madalin Stunt Cars 2",
         "Madalin Stunt Cars 3",
         "Magic Tiles 3",
@@ -1321,7 +1322,8 @@
     "A Dark Room": 12,
     "shapez": 12,
     "OpenKrillion": 12,
-    "Popcat Classic": 12
+    "Popcat Classic": 12,
+    "Krillion": 12
   },
   "coverParts": {
     "2048": 2,
@@ -1927,7 +1929,8 @@
     "A Dark Room": 12,
     "shapez": 12,
     "OpenKrillion": 12,
-    "Popcat Classic": 12
+    "Popcat Classic": 12,
+    "Krillion": 12
   },
   "inventoryCommit": "acb0442524903e08d7c4c8eb675d916f1c5ba92f",
   "folderInventory": [
@@ -4185,6 +4188,13 @@
       "bytes": 92381
     },
     {
+      "folder": "Krillion",
+      "part": 12,
+      "sha": "fcb090b8c76214cffbc26178b1dde6a76901014d",
+      "files": 3,
+      "bytes": 11057
+    },
+    {
       "folder": "Lacy's Flash Games",
       "part": 9,
       "sha": "4ef12961d9351a900229b6fda50f61f440145ac1",
@@ -6194,5 +6204,5 @@
       "bytes": 107780304
     }
   ],
-  "updatedAt": "2026-12-17"
+  "updatedAt": "2026-12-19T05:59:57.372Z"
 }

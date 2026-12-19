@@ -170,6 +170,7 @@ jobs:
                   coverPartReady: folder.name === 'Ace Combat 3' ? false : readyParts.has(folderParts[folder.name])
                 } : {}),
                 coverManifestKnown: true,
+                ...(folder.name === 'Krillion' ? { proxyWorker: 'krillion' } : {}),
                 searchText: (folder.name + ' ' + title).toLowerCase()
               };
             });
