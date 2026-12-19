@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T05:59:57.372Z",
+  "generatedAt": "2026-12-19T06:00:41.822Z",
   "complete": true,
   "games": [
     {
@@ -4517,6 +4517,21 @@
       "searchText": "krabby katch krabby katch"
     },
     {
+      "folder": "Krillion",
+      "title": "Krillion",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "cdnPart": 12,
+      "cdnPartReady": false,
+      "coverPath": "cover.svg",
+      "coverPart": 12,
+      "coverPartReady": false,
+      "coverManifestKnown": true,
+      "proxyWorker": "krillion",
+      "searchText": "krillion krillion"
+    },
+    {
       "folder": "Lacy's Flash Games",
       "title": "Lacy'S Flash Games",
       "htmlFiles": [
@@ -8512,21 +8527,6 @@
       "coverPartReady": false,
       "coverManifestKnown": true,
       "searchText": "yume nikki yume nikki"
-    },
-    {
-      "folder": "Krillion",
-      "title": "Krillion",
-      "htmlFiles": [
-        "index.html"
-      ],
-      "cdnPart": 12,
-      "cdnPartReady": false,
-      "coverPath": "cover.webp",
-      "coverPart": 12,
-      "coverPartReady": false,
-      "coverManifestKnown": true,
-      "searchText": "krillion daily dive trivia seven prompts rare answers",
-      "proxyWorker": "krillion"
     }
   ]
 }
