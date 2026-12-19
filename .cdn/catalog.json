@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T23:17:52.785Z",
+  "generatedAt": "2026-12-19T05:46:31.667Z",
   "complete": true,
   "games": [
     {
@@ -8512,6 +8512,21 @@
       "coverPartReady": false,
       "coverManifestKnown": true,
       "searchText": "yume nikki yume nikki"
+    },
+    {
+      "folder": "Krillion",
+      "title": "Krillion",
+      "htmlFiles": [
+        "index.html"
+      ],
+      "cdnPart": 12,
+      "cdnPartReady": false,
+      "coverPath": "cover.svg",
+      "coverPart": 12,
+      "coverPartReady": false,
+      "coverManifestKnown": true,
+      "searchText": "krillion daily dive trivia seven prompts rare answers",
+      "proxyWorker": "krillion"
     }
   ]
 }
