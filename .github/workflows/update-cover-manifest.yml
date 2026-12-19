@@ -44,7 +44,7 @@ jobs:
               'third-party-licenses',
               'PolyTrack  0.6.3 Ranked'
             ]);
-            const priorities = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp'];
+            const priorities = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif', 'bmp', 'svg'];
             const pattern = /^cover\.(png|jpe?g|avif|webp|gif|bmp|svg)$/i;
 
             const root = await github.paginate(github.rest.repos.getContent, {
